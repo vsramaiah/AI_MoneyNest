@@ -10,7 +10,6 @@
     if (nav) nav.style.display = "flex";
     if (id === "dash") deps.renderDash();
     if (id === "hist") {
-      deps.renderHSF();
       deps.renderHist();
     }
     if (id === "ins") deps.renderIns();
@@ -63,15 +62,6 @@
     document.getElementById("sub-cal")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function closeCalendarView(deps) {
-    showSubTab("sess", deps);
-  }
-
-  function setDashRangeFromMore(value, deps) {
-    deps.setDashRange(value);
-    goTab("dash", document.getElementById("navDash"), deps);
-  }
-
   function openCatBudget(deps) {
     const monthCatBudgets = deps.getCategoryBudgetsForMonth(deps.getBudgetCursor());
     document.getElementById("catBudFields").innerHTML = deps.CATS.map((cat) => `
@@ -113,8 +103,6 @@
     showSubTab,
     openListSessions,
     openCalendarView,
-    closeCalendarView,
-    setDashRangeFromMore,
     openCatBudget,
     closeCatBudget,
     openCategoriesManager,

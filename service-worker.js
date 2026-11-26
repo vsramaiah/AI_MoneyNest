@@ -1,6 +1,8 @@
-const VERSION = "moneynest-v2.0-offline-r128";
+const VERSION = "moneynest-v2.0-offline-r148";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
+const FONT_CACHE = 'moneynest-fonts-v2';
+const FONT_ASSETS = ['./fonts/Inter-Variable.ttf','./fonts/MaterialSymbolsRounded-MoneyNest-v1.woff2'];
 const OFFLINE_FALLBACK_URL = "./offline.html";
 const APP_SHELL = [
   "./",
@@ -18,8 +20,7 @@ const APP_SHELL = [
   "./icon-512.png",
   "./icon-maskable.png",
   "./screenshot-wide.svg",
-  "./screenshot-narrow.svg",
-  "./.nojekyll"
+  "./screenshot-narrow.svg"
 ];
 
 const NETWORK_FIRST_PATTERNS = [
@@ -56,7 +57,14 @@ function isCacheableResponse(response) {
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL.map((asset) => new Request(asset, { cache: "reload" }))))
+    Promise.all([
+      caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL.map((asset) => new Request(asset, { cache: "reload" })))),
+      caches.open(FONT_CACHE).then(async (cache) => {
+        for(const asset of FONT_ASSETS){
+          if(!await cache.match(asset)) await cache.add(asset);
+        }
+      })
+    ])
   );
 });
 
@@ -65,7 +73,7 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => ![STATIC_CACHE, RUNTIME_CACHE].includes(key))
+        .filter((key) => key.startsWith('moneynest-') && ![STATIC_CACHE, RUNTIME_CACHE, FONT_CACHE].includes(key))
         .map((key) => caches.delete(key))
     );
     await self.clients.claim();
@@ -123,7 +131,7 @@ async function staleWhileRevalidate(request) {
     })
     .catch(() => cached);
 
-  return cached || fetchPromise || new Response("Offline", { status: 503, statusText: "Service Unavailable" });
+  return cached || (await fetchPromise) || new Response("Offline", { status: 503, statusText: "Service Unavailable" });
 }
 
 self.addEventListener("fetch", (event) => {
@@ -140,6 +148,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (FONT_ASSETS.some((asset) => url.href === new URL(asset, self.registration.scope).href)) {
+    event.respondWith(cacheFirst(request));
     return;
   }
 

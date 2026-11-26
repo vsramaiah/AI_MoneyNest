@@ -49,6 +49,8 @@ http://localhost:8080
 
 - MoneyNest has no login, account, server sync, analytics, ads, or third-party tracking.
 - Data is saved in browser `localStorage` on the current device.
+- Inter and Material Symbols fonts are bundled locally for offline use; their license texts are in `fonts/`.
+- The Material Symbols WOFF2 is a subset of app icon names. Regenerate it and update the font cache version when adding icon names.
 - Data leaves the device only when you export a backup file or manually share files.
 - Clearing browser site data, resetting the app, or uninstalling the PWA can remove local data.
 - Export a JSON backup regularly if the data matters.
@@ -197,4 +199,4 @@ Personal and family use. Not for redistribution.
 
 Built by VISIRA.
 
-App version: 2.1.1
+App version: 2.0

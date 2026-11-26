@@ -14,6 +14,13 @@ function normalizeCloudState(data){
 }
 function applyCloudState(data){
   const state=normalizeCloudState(data);
+  state.purchases=normalizePurchaseStores(state.purchases);
+  try {
+    window.MoneyNestLocalStore.saveLocalState(state,{uniq});
+  } catch(err) {
+    toast(err.message||'Local save failed. Export a backup and free browser storage.',4500);
+    return false;
+  }
   purchases=state.purchases;
   expenses=state.expenses;
   incomes=state.incomes;
@@ -22,12 +29,11 @@ function applyCloudState(data){
   catBudgetsByMonth=state.catBudgetsByMonth;
   deletedIds=state.deletedIds;
   categoryLabels=state.categoryLabels;
-  normalizePurchaseStores();
   serverVersion=state.version;
-  saveLocal();
   _buildPriceCache();
   renderDash();
   renderHist();
+  return true;
 }
 function saveLocal(){
   try{
@@ -50,10 +56,10 @@ function saveLocal(){
   }
 }
 function getProfileName(){
-  return (localStorage.getItem(PROFILE_NAME_KEY) || 'Varun').trim() || 'Varun';
+  return (localStorage.getItem(PROFILE_NAME_KEY) || 'User').trim() || 'User';
 }
 function setProfileName(name){
-  localStorage.setItem(PROFILE_NAME_KEY, (name || 'Varun').trim() || 'Varun');
+  localStorage.setItem(PROFILE_NAME_KEY, (name || 'User').trim() || 'User');
 }
 function renderProfileName(){
   const greetingNameEl=document.getElementById('homeGreetingName');
@@ -114,17 +120,17 @@ function updateBackupInfo(){
   if(!lastBackupAt){
     backupInfoEl.classList.add('warn');
     backupInfoEl.textContent=hasAnyLocalData()
-      ?'Backup reminder: No backup exported yet. Download one now to protect your data.'
-      :'Last backup: Never';
+      ?'Backup reminder: No backup download started yet. Download one now to protect your data.'
+      :'Last backup download: Never';
     return;
   }
   const ageDays=Math.floor((Date.now()-lastBackupAt)/(24*60*60*1000));
   if(ageDays>=7){
     backupInfoEl.classList.add('warn');
-    backupInfoEl.textContent=`Backup reminder: Last backup was ${ageDays} days ago. Export a fresh backup.`;
+    backupInfoEl.textContent=`Backup reminder: Last backup download was started ${ageDays} days ago. Export a fresh backup.`;
     return;
   }
-  backupInfoEl.textContent=`Last backup: ${formatBackupTime(lastBackupAt)}`;
+  backupInfoEl.textContent=`Last backup download started: ${formatBackupTime(lastBackupAt)}. Check your downloads.`;
 }
 function hasAnyLocalData(){
   return !!(

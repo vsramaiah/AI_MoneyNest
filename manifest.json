@@ -8,7 +8,6 @@
   "start_url": "./moneynest-app.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#4a7a30",
   "theme_color": "#4a7a30",
   "categories": [
