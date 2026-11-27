@@ -1,22 +1,23 @@
 function loadLocalState(){
-  const state=window.MoneyNestLocalStore.loadLocalState({curM,uniq});
+  const state=window.MoneyNestLocalStore.loadLocalState({curM,uid});
   purchases=state.purchases;
   expenses=state.expenses;
   incomes=state.incomes;
   transfers=state.transfers;
   monthlyBudgets=state.monthlyBudgets;
   catBudgetsByMonth=state.catBudgetsByMonth;
-  deletedIds=state.deletedIds;
   categoryLabels=state.categoryLabels;
+  window.__moneynestRepairs=state.repairs||0;
 }
-function normalizeCloudState(data){
-  return window.MoneyNestLocalStore.normalizeCloudState(data,{curM,uniq});
+function normalizeState(data){
+  return window.MoneyNestLocalStore.normalizeState(data,{curM,uid});
 }
-function applyCloudState(data){
-  const state=normalizeCloudState(data);
+// Validates, repairs and saves a full state (used by restore). Returns {repairs} on success, false on failure.
+function applyState(data){
+  const state=normalizeState(data);
   state.purchases=normalizePurchaseStores(state.purchases);
   try {
-    window.MoneyNestLocalStore.saveLocalState(state,{uniq});
+    window.MoneyNestLocalStore.saveLocalState(state);
   } catch(err) {
     toast(err.message||'Local save failed. Export a backup and free browser storage.',4500);
     return false;
@@ -27,27 +28,21 @@ function applyCloudState(data){
   transfers=state.transfers;
   monthlyBudgets=state.monthlyBudgets;
   catBudgetsByMonth=state.catBudgetsByMonth;
-  deletedIds=state.deletedIds;
   categoryLabels=state.categoryLabels;
-  serverVersion=state.version;
   _buildPriceCache();
-  renderDash();
-  renderHist();
-  return true;
+  return {repairs:state.repairs||0};
 }
 function saveLocal(){
   try{
-    deletedIds=window.MoneyNestLocalStore.saveLocalState({
+    window.MoneyNestLocalStore.saveLocalState({
       purchases,
       expenses,
       incomes,
       transfers,
       monthlyBudgets,
       catBudgetsByMonth,
-      deletedIds,
       categoryLabels
-    },{uniq});
-    serverVersion=Math.max(0,Number(serverVersion)||0);
+    });
     return true;
   }catch(err){
     console.warn(err);
@@ -55,6 +50,26 @@ function saveLocal(){
     return false;
   }
 }
+// Keeps several open windows/tabs in sync: reload from storage when another window saves.
+function handleStorageEvent(event){
+  if(event.storageArea&&event.storageArea!==localStorage) return;
+  const wrap=document.getElementById('wrap');
+  if(event.key===null||(event.key==='gt_state_v1'&&event.newValue===null)){
+    // Another window cleared the data (reset); reload so this window cannot write stale data back.
+    location.reload();
+    return;
+  }
+  if(event.key!=='gt_state_v1'||!wrap||wrap.style.display==='none') return;
+  try{
+    loadLocalState();
+    refreshAllViews();
+    updateHdr();
+    toast('Updated from another MoneyNest window');
+  }catch(err){
+    console.warn('Could not sync from another window',err);
+  }
+}
+window.addEventListener('storage',handleStorageEvent);
 function getProfileName(){
   return (localStorage.getItem(PROFILE_NAME_KEY) || 'User').trim() || 'User';
 }
@@ -139,7 +154,6 @@ function hasAnyLocalData(){
     incomes.length||
     transfers.length||
     Object.keys(monthlyBudgets||{}).length||
-    Object.keys(catBudgetsByMonth||{}).length||
-    deletedIds.length
+    Object.keys(catBudgetsByMonth||{}).length
   );
 }

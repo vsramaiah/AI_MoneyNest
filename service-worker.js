@@ -1,8 +1,10 @@
-const VERSION = "moneynest-v2.0-offline-r148";
+// Bump VERSION on every deploy. The app shell (HTML + JS) is served from this versioned cache so the
+// pages and scripts always match; users get the new version through the in-app update banner.
+const VERSION = "moneynest-v2.0-offline-r149";
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const FONT_CACHE = 'moneynest-fonts-v2';
-const FONT_ASSETS = ['./fonts/Inter-Variable.ttf','./fonts/MaterialSymbolsRounded-MoneyNest-v1.woff2'];
+const FONT_ASSETS = ['./fonts/Inter-Variable.ttf', './fonts/MaterialSymbolsRounded-MoneyNest-v1.woff2'];
 const OFFLINE_FALLBACK_URL = "./offline.html";
 const APP_SHELL = [
   "./",
@@ -18,54 +20,32 @@ const APP_SHELL = [
   "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",
-  "./icon-maskable.png",
-  "./screenshot-wide.svg",
-  "./screenshot-narrow.svg"
+  "./icon-maskable.png"
 ];
-
-const NETWORK_FIRST_PATTERNS = [
-  /\/$/,
-  /index\.html$/,
-  /moneynest-app\.html$/,
-  /manifest\.json$/
-];
-
-const APP_SHELL_PATTERNS = [
-  /local-store\.js$/,
-  /ui-shell\.js$/,
-  /app-state\.js$/,
-  /backup-restore\.js$/,
-  /pwa\.js$/,
-  /offline\.html$/,
-  /apple-touch-icon\.png$/,
-  /icon-(192|512)\.png$/,
-  /screenshot-(wide|narrow)\.svg$/,
-  /\.nojekyll$/
-];
-
-function shouldUseNetworkFirst(url, request) {
-  return request.mode === "navigate" || NETWORK_FIRST_PATTERNS.some((pattern) => pattern.test(url.pathname));
-}
-
-function isAppShellAsset(url) {
-  return APP_SHELL_PATTERNS.some((pattern) => pattern.test(url.pathname));
-}
 
 function isCacheableResponse(response) {
   return !!response && response.ok && (response.type === "basic" || response.type === "default");
 }
 
+function absolute(path) {
+  return new URL(path, self.registration.scope).href;
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    Promise.all([
-      caches.open(STATIC_CACHE).then((cache) => cache.addAll(APP_SHELL.map((asset) => new Request(asset, { cache: "reload" })))),
-      caches.open(FONT_CACHE).then(async (cache) => {
-        for(const asset of FONT_ASSETS){
-          if(!await cache.match(asset)) await cache.add(asset);
-        }
-      })
-    ])
-  );
+  event.waitUntil((async () => {
+    // The shell is required: if a file is missing the install fails instead of caching a broken app.
+    const shell = await caches.open(STATIC_CACHE);
+    await shell.addAll(APP_SHELL.map((asset) => new Request(asset, { cache: "reload" })));
+    // Fonts are cached best-effort; a failure here is retried on first use.
+    const fonts = await caches.open(FONT_CACHE);
+    await Promise.all(FONT_ASSETS.map(async (asset) => {
+      try {
+        if (!await fonts.match(asset)) await fonts.add(asset);
+      } catch (error) {
+        console.warn("MoneyNest font precache failed", asset, error);
+      }
+    }));
+  })());
 });
 
 self.addEventListener("activate", (event) => {
@@ -86,51 +66,45 @@ self.addEventListener("message", (event) => {
   }
 });
 
-async function networkFirst(request) {
+// App shell: always answered from the versioned cache so HTML and scripts never get out of step.
+async function shellFirst(request) {
+  const cache = await caches.open(STATIC_CACHE);
+  const cached = await cache.match(request, { ignoreSearch: true });
+  if (cached) return cached;
   try {
-    const response = await fetch(request, { cache: "no-store" });
-    if (isCacheableResponse(response)) {
-      const cache = await caches.open(RUNTIME_CACHE);
-      cache.put(request, response.clone());
-    }
+    const response = await fetch(request);
+    if (isCacheableResponse(response)) cache.put(request, response.clone());
     return response;
   } catch {
-    const cached = await caches.match(request);
-    if (cached) return cached;
     if (request.mode === "navigate") {
-      return caches.match(OFFLINE_FALLBACK_URL);
+      return (await cache.match(OFFLINE_FALLBACK_URL)) || Response.error();
     }
     return new Response("Offline", { status: 503, statusText: "Service Unavailable" });
   }
 }
 
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
+async function fontFirst(request) {
+  const cache = await caches.open(FONT_CACHE);
+  const cached = await cache.match(request);
   if (cached) return cached;
   try {
-    const response = await fetch(request, { cache: "no-store" });
-    if (isCacheableResponse(response)) {
-      const cache = await caches.open(STATIC_CACHE);
-      cache.put(request, response.clone());
-    }
+    const response = await fetch(request);
+    if (isCacheableResponse(response)) cache.put(request, response.clone());
     return response;
   } catch {
-    return (await caches.match(request)) || caches.match(OFFLINE_FALLBACK_URL);
+    return new Response("Offline", { status: 503, statusText: "Service Unavailable" });
   }
 }
 
 async function staleWhileRevalidate(request) {
-  const cached = await caches.match(request);
-  const fetchPromise = fetch(request, { cache: "no-store" })
-    .then(async (response) => {
-      if (isCacheableResponse(response)) {
-        const cache = await caches.open(RUNTIME_CACHE);
-        cache.put(request, response.clone());
-      }
+  const cache = await caches.open(RUNTIME_CACHE);
+  const cached = await cache.match(request);
+  const fetchPromise = fetch(request)
+    .then((response) => {
+      if (isCacheableResponse(response)) cache.put(request, response.clone());
       return response;
     })
-    .catch(() => cached);
-
+    .catch(() => null);
   return cached || (await fetchPromise) || new Response("Offline", { status: 503, statusText: "Service Unavailable" });
 }
 
@@ -151,18 +125,13 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (FONT_ASSETS.some((asset) => url.href === new URL(asset, self.registration.scope).href)) {
-    event.respondWith(cacheFirst(request));
+  if (FONT_ASSETS.some((asset) => url.href === absolute(asset))) {
+    event.respondWith(fontFirst(request));
     return;
   }
 
-  if (shouldUseNetworkFirst(url, request)) {
-    event.respondWith(networkFirst(request));
-    return;
-  }
-
-  if (isAppShellAsset(url)) {
-    event.respondWith(cacheFirst(request));
+  if (request.mode === "navigate" || APP_SHELL.some((asset) => url.href === absolute(asset))) {
+    event.respondWith(shellFirst(request));
     return;
   }
 

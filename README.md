@@ -49,9 +49,11 @@ http://localhost:8080
 
 - MoneyNest has no login, account, server sync, analytics, ads, or third-party tracking.
 - Data is saved in browser `localStorage` on the current device.
-- Inter and Material Symbols fonts are bundled locally for offline use; their license texts are in `fonts/`.
+- Inter and Material Symbols fonts are bundled locally in `fonts/` for offline use; keep their license texts (`Inter-OFL.txt`, `MaterialSymbols-LICENSE.txt`) in that folder.
 - The Material Symbols WOFF2 is a subset of app icon names. Regenerate it and update the font cache version when adding icon names.
+- Several open windows stay in sync: when one window saves, the others reload the data automatically.
 - Data leaves the device only when you export a backup file or manually share files.
+- A Content-Security-Policy in `moneynest-app.html` blocks requests to other sites. Update `connect-src` if you add a backend.
 - Clearing browser site data, resetting the app, or uninstalling the PWA can remove local data.
 - Export a JSON backup regularly if the data matters.
 
@@ -61,7 +63,7 @@ The current App Lock setting is only a reminder flag in the UI. It does not add 
 
 ## Backup And Restore
 
-Backups are JSON files exported from the app. Restore now validates the backup shape before applying it, so malformed files are rejected instead of being applied directly.
+Backups are JSON files exported from the app. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app.
 
 Recommended backup flow:
 
@@ -125,6 +127,7 @@ AI_MoneyNest/
 |-- service-worker.js       # Offline app-shell and runtime caching
 |-- offline.html            # Offline fallback page
 |-- serve-moneynest.ps1     # Local dev server for Windows PowerShell
+|-- fonts/                  # Inter variable font, Material Symbols subset (.woff2) and licenses
 |-- screenshot-wide.svg     # PWA wide screenshot preview
 |-- screenshot-narrow.svg   # PWA mobile screenshot preview
 |-- icon-192.png            # 192px app icon
@@ -166,12 +169,13 @@ https://<github-username>.github.io/<repo-name>/
 
 Before sharing a new version:
 
-1. Open the app online and refresh twice so the latest service worker installs.
-2. Confirm the app still opens after going offline.
-3. Add a test expense, income, and transfer.
-4. Export a backup and restore it.
-5. Confirm the app install prompt and icons still work.
-6. Confirm `manifest.json` and `service-worker.js` are included in the deployed root.
+1. Bump `VERSION` in `service-worker.js` (the app shell is served from that versioned cache; without a bump users never get the update).
+2. Open the app online and refresh twice so the latest service worker installs.
+3. Confirm the app still opens after going offline.
+4. Add a test expense, income, and transfer.
+5. Export a backup and restore it.
+6. Confirm the app install prompt and icons still work.
+7. Confirm `manifest.json`, `service-worker.js` and the `fonts/` folder are included in the deployed root.
 
 ## PWABuilder Android Packaging
 
@@ -199,4 +203,4 @@ Personal and family use. Not for redistribution.
 
 Built by VISIRA.
 
-App version: 2.0
+App version: 2.0.1
