@@ -1,6 +1,8 @@
-// Bump VERSION on every deploy. The app shell (HTML + JS) is served from this versioned cache so the
-// pages and scripts always match; users get the new version through the in-app update banner.
-const VERSION = "moneynest-v2.0-offline-r149";
+// App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
+// launch; the copy in the cache is only used when offline or on a very slow connection.
+// Bump VERSION when you add or remove files in APP_SHELL (it also clears old caches).
+const VERSION = "moneynest-v2.0-offline-r150";
+const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
 const FONT_CACHE = 'moneynest-fonts-v2';
@@ -66,16 +68,21 @@ self.addEventListener("message", (event) => {
   }
 });
 
-// App shell: always answered from the versioned cache so HTML and scripts never get out of step.
-async function shellFirst(request) {
+function withTimeout(promise, ms) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
+}
+
+// App shell: newest copy from the network (revalidated), falling back to the cached copy.
+// Every successful fetch refreshes the cache, so offline use always has the last version you opened.
+async function shellNetworkFirst(request) {
   const cache = await caches.open(STATIC_CACHE);
-  const cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) return cached;
   try {
-    const response = await fetch(request);
+    const response = await withTimeout(fetch(request, { cache: "no-cache" }), NETWORK_TIMEOUT_MS);
     if (isCacheableResponse(response)) cache.put(request, response.clone());
     return response;
   } catch {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
     if (request.mode === "navigate") {
       return (await cache.match(OFFLINE_FALLBACK_URL)) || Response.error();
     }
@@ -131,7 +138,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate" || APP_SHELL.some((asset) => url.href === absolute(asset))) {
-    event.respondWith(shellFirst(request));
+    event.respondWith(shellNetworkFirst(request));
     return;
   }
 
