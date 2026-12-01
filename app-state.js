@@ -29,7 +29,8 @@ function applyState(data){
   monthlyBudgets=state.monthlyBudgets;
   catBudgetsByMonth=state.catBudgetsByMonth;
   categoryLabels=state.categoryLabels;
-  _buildPriceCache();
+  // The data is already saved at this point, so a cache problem must not look like a failed restore.
+  try{ _buildPriceCache(); }catch(err){ console.warn('Price cache rebuild failed',err); }
   return {repairs:state.repairs||0};
 }
 function saveLocal(){
@@ -62,6 +63,11 @@ function handleStorageEvent(event){
   if(event.key!=='gt_state_v1'||!wrap||wrap.style.display==='none') return;
   try{
     loadLocalState();
+    if(window.__moneynestRepairs){
+      // Damaged data must go through the startup repair path (safe copy first), so reload instead.
+      location.reload();
+      return;
+    }
     refreshAllViews();
     updateHdr();
     toast('Updated from another MoneyNest window');
