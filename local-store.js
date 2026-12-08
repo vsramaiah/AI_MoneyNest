@@ -1,11 +1,41 @@
 (function () {
   const SNAPSHOT_KEY = "gt_state_v1";
-  const SUPPORTED_SCHEMA = 2;
+  const SUPPORTED_SCHEMA = 4;
   const SAFE_ID = /^[A-Za-z0-9_-]{1,80}$/;
   const LEGACY_KEYS = ["gt_p", "gt_e", "gt_i", "gt_t", "gt_b", "gt_cb", "gt_bm", "gt_cbm", "gt_del", "gt_cl"];
   const ENTRY_FIELDS = ["purchases", "expenses", "incomes", "transfers"];
 
   const isMap = value => value !== null && typeof value === "object" && !Array.isArray(value);
+
+  function validFavorites(value) {
+    if (!Array.isArray(value)) return false;
+    const ids = new Set();
+    return value.every(favorite => {
+      if (!isMap(favorite) || typeof favorite.id !== "string" || !SAFE_ID.test(favorite.id) || ids.has(favorite.id)) return false;
+      ids.add(favorite.id);
+      if (!["purchase", "expense", "income", "transfer"].includes(favorite.type) || !isMap(favorite.record)) return false;
+      const record = favorite.record;
+      if (typeof record.id !== "string" || !SAFE_ID.test(record.id) || typeof record.datetime !== "string" || !Number.isFinite(Date.parse(record.datetime))) return false;
+      if (favorite.type === "purchase") return typeof record.store === "string" && Array.isArray(record.items) && record.items.every(item => isMap(item) && typeof item.name === "string") && toNumber(record.total) !== null;
+      if (toNumber(record.amount) === null) return false;
+      if (favorite.type === "transfer") return typeof record.from === "string" && typeof record.to === "string";
+      return typeof record.category === "string";
+    });
+  }
+
+  function validReminders(value) {
+    if (!Array.isArray(value)) return false;
+    const ids = new Set();
+    return value.every(reminder => {
+      if (!isMap(reminder) || typeof reminder.id !== "string" || !SAFE_ID.test(reminder.id) || ids.has(reminder.id)) return false;
+      ids.add(reminder.id);
+      if (typeof reminder.title !== "string" || !reminder.title.trim() || reminder.title.length > 100) return false;
+      if (typeof reminder.dueDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(reminder.dueDate)) return false;
+      const date = new Date(`${reminder.dueDate}T00:00:00Z`);
+      if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== reminder.dueDate) return false;
+      return ["weekly", "monthly", "yearly"].includes(reminder.frequency) && Number.isInteger(reminder.anchorDay) && reminder.anchorDay >= 1 && reminder.anchorDay <= 31;
+    });
+  }
 
   // Strict number parsing: numbers pass, numeric strings are converted, anything else is rejected.
   function toNumber(value) {
@@ -114,6 +144,8 @@
       catBudgetsByMonth[curMonthKey] = sanitizeNumberMap(incoming.catBudgets, ctx);
     }
 
+    if (incoming.reminders !== undefined && !validReminders(incoming.reminders)) throw new Error("MoneyNest reminders are invalid. Restore a backup.");
+    if (incoming.favorites !== undefined && !validFavorites(incoming.favorites)) throw new Error("MoneyNest favourites are invalid. Restore a backup.");
     const state = {
       purchases: sanitizeEntries(incoming.purchases, "purchase", ctx),
       expenses: sanitizeEntries(incoming.expenses, "expense", ctx),
@@ -121,7 +153,9 @@
       transfers: sanitizeEntries(incoming.transfers, "transfer", ctx),
       monthlyBudgets,
       catBudgetsByMonth,
-      categoryLabels: sanitizeStringMap(incoming.categoryLabels, ctx)
+      categoryLabels: sanitizeStringMap(incoming.categoryLabels, ctx),
+      reminders: (incoming.reminders || []).map(reminder => ({ ...reminder })),
+      favorites: (incoming.favorites || []).map(favorite => ({ ...favorite, record: { ...favorite.record } }))
     };
     state.repairs = ctx.repairs;
     return state;
@@ -168,6 +202,8 @@
   }
 
   function saveLocalState(state) {
+    if (!validReminders(state.reminders || [])) throw new Error("MoneyNest reminders are invalid; nothing was saved.");
+    if (!validFavorites(state.favorites || [])) throw new Error("MoneyNest favourites are invalid; nothing was saved.");
     const payload = {
       schema: SUPPORTED_SCHEMA,
       purchases: state.purchases,
@@ -176,7 +212,9 @@
       transfers: state.transfers,
       monthlyBudgets: state.monthlyBudgets,
       catBudgetsByMonth: state.catBudgetsByMonth,
-      categoryLabels: state.categoryLabels
+      categoryLabels: state.categoryLabels,
+      reminders: state.reminders || [],
+      favorites: state.favorites || []
     };
     try {
       localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(payload));
@@ -192,6 +230,8 @@
   window.MoneyNestLocalStore = {
     loadLocalState,
     normalizeState,
-    saveLocalState
+    saveLocalState,
+    validReminders,
+    validFavorites
   };
 })();

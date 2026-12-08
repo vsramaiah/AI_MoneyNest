@@ -1,4 +1,4 @@
-const BACKUP_SCHEMA_VERSION=2;
+const BACKUP_SCHEMA_VERSION=4;
 function isMoneyValue(value){
   if(typeof value==='number') return Number.isFinite(value);
   return typeof value==='string' && value.trim()!=='' && Number.isFinite(Number(value));
@@ -20,6 +20,8 @@ function validateBackupShape(data){
   if(!validateNestedNumericMap(data.catBudgetsByMonth||{})) return {ok:false,message:'Backup category budgets are invalid.'};
   if(data.categoryLabels!==undefined && !validateStringMap(data.categoryLabels)) return {ok:false,message:'Backup category labels are invalid.'};
   if(data.defaultPayer!==undefined && typeof data.defaultPayer!=='string') return {ok:false,message:'Backup default payer is invalid.'};
+  if(data.reminders!==undefined && !window.MoneyNestLocalStore.validReminders(data.reminders)) return {ok:false,message:'Backup reminders are invalid.'};
+  if(data.favorites!==undefined && !window.MoneyNestLocalStore.validFavorites(data.favorites)) return {ok:false,message:'Backup favourites are invalid.'};
   return {ok:true};
 }
 function buildBackupSnapshot(timestamp=new Date()){
@@ -34,6 +36,8 @@ function buildBackupSnapshot(timestamp=new Date()){
     monthlyBudgets,
     catBudgetsByMonth,
     categoryLabels,
+    reminders,
+    favorites,
     defaultPayer:getDefaultPayer()
   };
 }
@@ -69,7 +73,7 @@ async function handleRestoreBackup(event){
       return;
     }
     if(hasAnyLocalData()){
-      if(!confirm('Restoring will replace all current MoneyNest transactions and budgets. Continue?')) return;
+      if(!confirm('Restoring will replace all current MoneyNest transactions, budgets, reminders, and favourites. Continue?')) return;
       if(confirm('Download a backup of your current data first?\n\nOK = download a backup now.\nCancel = skip the backup and continue.')){
         downloadBackupFile({silent:true});
         if(!confirm('A backup download was started. Confirm the file is saved, then press OK to replace the current data.')) return;

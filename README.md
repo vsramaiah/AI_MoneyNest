@@ -37,13 +37,17 @@ http://localhost:8080
 | Bulk Grocery Entry | Add multiple grocery rows quickly |
 | Monthly Budgets | Save budgets month by month |
 | Category Limits | Track category-level budget limits per month |
-| Cashflow Summary | Show income-aware balance while excluding transfers from balance logic |
+| Cashflow Summary | Show monthly income minus spending, including received and sent transfers |
 | History | Review transactions by date, month, and type |
 | Calendar | Browse entries by day or month and delete selected ranges |
 | Insights | View category spend, payment breakdowns, trends, and item price history |
 | Backup and Restore | Export or restore a local JSON backup |
 | Offline PWA | Cache the app shell with a service worker |
 | CSV Export | Export purchases, expenses, incomes, and transfers |
+| Recurring Reminders | Track weekly, monthly, or yearly due dates on Home |
+| Quick-add Favourites | Save transaction templates and reuse them from the Add tab |
+
+Monthly net cashflow is income minus expenses for the selected month; it is not an account balance. Monthly budget remaining is the selected month's budget minus its spending. Sent transfers count as expenses and received transfers count as income, including transfers between the user's own payment methods. MoneyNest does not currently distinguish internal transfers from transfers involving other people.
 
 ## Offline And Privacy Model
 
@@ -63,7 +67,9 @@ The current App Lock setting is only a reminder flag in the UI. It does not add 
 
 ## Backup And Restore
 
-Backups are JSON files exported from the app. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app.
+Backups are JSON files exported from the app, including recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
+
+Reminders appear while the app is open; they do not send device notifications. Marking one paid advances its next due date by one interval and does not create a transaction. For monthly and yearly reminders, dates such as the 31st or 29 February use the last available day of shorter months and return to the original day when possible.
 
 Recommended backup flow:
 

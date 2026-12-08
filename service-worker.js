@@ -1,7 +1,7 @@
 // App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
 // launch; the copy in the cache is only used when offline or on a very slow connection.
 // Bump VERSION when you add or remove files in APP_SHELL (it also clears old caches).
-const VERSION = "moneynest-v2.0-offline-r151";
+const VERSION = "moneynest-v2.0-offline-r188";
 const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;

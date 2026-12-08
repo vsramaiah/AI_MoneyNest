@@ -7,6 +7,8 @@ function loadLocalState(){
   monthlyBudgets=state.monthlyBudgets;
   catBudgetsByMonth=state.catBudgetsByMonth;
   categoryLabels=state.categoryLabels;
+  reminders=state.reminders;
+  favorites=state.favorites;
   window.__moneynestRepairs=state.repairs||0;
 }
 function normalizeState(data){
@@ -29,6 +31,8 @@ function applyState(data){
   monthlyBudgets=state.monthlyBudgets;
   catBudgetsByMonth=state.catBudgetsByMonth;
   categoryLabels=state.categoryLabels;
+  reminders=state.reminders;
+  favorites=state.favorites;
   // The data is already saved at this point, so a cache problem must not look like a failed restore.
   try{ _buildPriceCache(); }catch(err){ console.warn('Price cache rebuild failed',err); }
   return {repairs:state.repairs||0};
@@ -42,7 +46,9 @@ function saveLocal(){
       transfers,
       monthlyBudgets,
       catBudgetsByMonth,
-      categoryLabels
+      categoryLabels,
+      reminders,
+      favorites
     });
     return true;
   }catch(err){
@@ -159,6 +165,8 @@ function hasAnyLocalData(){
     expenses.length||
     incomes.length||
     transfers.length||
+    reminders.length||
+    favorites.length||
     Object.keys(monthlyBudgets||{}).length||
     Object.keys(catBudgetsByMonth||{}).length
   );
