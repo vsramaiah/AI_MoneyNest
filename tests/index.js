@@ -1,0 +1,11 @@
+require('./price-utils.test.js');
+require('./grocery-catalog.test.js');
+require('./money.test.js');
+require('./accounts.test.js');
+require('./insights-payment.test.js');
+require('./local-store.test.js');
+require('./backup-restore.test.js');
+require('./settings-storage.test.js');
+require('./release-script.test.js');
+require('./step5.test.js');
+require('./icons.test.js');

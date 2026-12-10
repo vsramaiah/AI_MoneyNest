@@ -13,6 +13,7 @@
       deps.renderHist();
     }
     if (id === "ins") deps.renderIns();
+    if (id === "groc") deps.renderGroceries();
     if (id === "list") {
       const sess = document.getElementById("sub-sess");
       const cal = document.getElementById("sub-cal");
@@ -37,7 +38,7 @@
         ? "Select a category first, then a sub-category, and log the amount in one simple flow."
         : mode === "income"
           ? "Choose the income category and record the incoming amount."
-          : "Record money sent or received between people or channels. Transfers do not affect balance.";
+          : "Transfers with people count as income or spending; transfers between your own accounts do not.";
     }
     deps.resetExpPath();
   }
@@ -60,24 +61,6 @@
     goTab("list", document.getElementById("navList"), deps);
     showSubTab("cal", deps);
     document.getElementById("sub-cal")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function openCatBudget(deps) {
-    const monthCatBudgets = deps.getCategoryBudgetsForMonth(deps.getBudgetCursor());
-    document.getElementById("catBudFields").innerHTML = deps.CATS.map((cat) => `
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-        <div style="flex:1;font-size:13px;display:flex;align-items:center;gap:8px">${deps.tag(cat,cat.slice(0,3))} ${cat}</div>
-        <input type="number" min="0" id="cb_${cat.replace(/[^a-z]/gi,'_')}" value="${monthCatBudgets[cat]||''}" placeholder="₹ limit"
-          oninput="updateCatBudgetTotal()"
-          style="width:110px;border:1px solid #dfe6df;border-radius:12px;padding:8px 9px;font-size:13px;font-family:inherit;outline:none;text-align:right"/>
-      </div>`).join("");
-    document.getElementById("catBudAll").value = "";
-    deps.updateCatBudgetTotal();
-    document.getElementById("catBudMod").classList.add("on");
-  }
-
-  function closeCatBudget() {
-    document.getElementById("catBudMod").classList.remove("on");
   }
 
   function openCategoriesManager(deps) {
@@ -103,8 +86,6 @@
     showSubTab,
     openListSessions,
     openCalendarView,
-    openCatBudget,
-    closeCatBudget,
     openCategoriesManager,
     closeCategoriesManager,
     openSett,

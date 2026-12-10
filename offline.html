@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<meta name="theme-color" content="#f4f2ec"/>
+<meta name="theme-color" content="#16275C"/>
 <title>MoneyNest Offline</title>
 <style>
+@font-face{font-family:Inter;src:url('./fonts/Inter-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 :root{
-  --bg:#f7f1e7;
-  --panel:#fffaf2;
-  --line:#eadfcf;
-  --text:#263126;
-  --muted:#788276;
-  --accent:#476a2e;
-  --accent-soft:#e6efd9;
-  --shadow:0 18px 40px rgba(79,59,30,.10);
+  --bg:#F6F7F4;
+  --panel:#fff;
+  --line:#E2E6DF;
+  --text:#1B2333;
+  --muted:#5B6577;
+  --accent:#16275C;
+  --accent-soft:#E3F2EA;
 }
 *{box-sizing:border-box}
 body{
@@ -23,28 +23,24 @@ body{
   display:grid;
   place-items:center;
   padding:24px;
-  font-family:"Segoe UI",system-ui,sans-serif;
+  font-family:Inter,system-ui,sans-serif;
   color:var(--text);
-  background:
-    radial-gradient(circle at top right, rgba(215,154,43,.14), transparent 28%),
-    radial-gradient(circle at top left, rgba(71,106,46,.10), transparent 24%),
-    var(--bg);
+  background:var(--bg);
 }
 .card{
   width:min(100%,420px);
-  background:rgba(255,250,242,.96);
+  background:var(--panel);
   border:1px solid var(--line);
-  border-radius:28px;
+  border-radius:16px;
   padding:28px 24px;
-  box-shadow:var(--shadow);
 }
 .badge{
   width:64px;
   height:64px;
-  border-radius:22px;
+  border-radius:12px;
   display:grid;
   place-items:center;
-  background:linear-gradient(135deg,#557a32 0%,#d28c2f 100%);
+  background:var(--accent);
   color:#fff;
   font-size:30px;
   margin-bottom:18px;
@@ -66,7 +62,7 @@ a{
   min-height:46px;
   padding:0 18px;
   border-radius:14px;
-  background:linear-gradient(135deg,#476a2e 0%,#5d7b30 100%);
+  background:var(--accent);
   color:#fff;
   text-decoration:none;
   font-weight:700;

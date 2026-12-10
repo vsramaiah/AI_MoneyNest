@@ -8,29 +8,20 @@
   "start_url": "./moneynest-app.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#4a7a30",
-  "theme_color": "#4a7a30",
+  "background_color": "#F7F6F2",
+  "theme_color": "#102359",
   "categories": [
     "finance",
     "shopping",
     "productivity"
   ],
-  "screenshots": [
-    {
-      "src": "./screenshot-wide.svg",
-      "sizes": "1280x720",
-      "type": "image/svg+xml",
-      "form_factor": "wide",
-      "label": "MoneyNest dashboard overview"
-    },
-    {
-      "src": "./screenshot-narrow.svg",
-      "sizes": "720x1280",
-      "type": "image/svg+xml",
-      "label": "MoneyNest mobile add and backup preview"
-    }
-  ],
   "icons": [
+    {
+      "src": "./icon-32.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",

@@ -1,11 +1,10 @@
 (function(){
   if ("serviceWorker" in navigator && !location.hostname.includes("claudeusercontent.com")) {
     let waitingServiceWorker=null;
-    const updateBanner=document.getElementById("updateBanner");
     const updateReloadBtn=document.getElementById("updateReloadBtn");
     const showUpdateBanner=(worker)=>{
       waitingServiceWorker=worker;
-      if(updateBanner) updateBanner.classList.add("on");
+      if(updateReloadBtn) updateReloadBtn.hidden=false;
     };
 
     let refreshingForUpdate=false;

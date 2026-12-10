@@ -1,24 +1,39 @@
 // App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
 // launch; the copy in the cache is only used when offline or on a very slow connection.
-// Bump VERSION when you add or remove files in APP_SHELL (it also clears old caches).
-const VERSION = "moneynest-v2.0-offline-r188";
+// The release script derives VERSION from the app-shell contents.
+const VERSION = "moneynest-6e50fc65";
 const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
-const FONT_CACHE = 'moneynest-fonts-v3';
-const FONT_ASSETS = ['./fonts/Inter-Variable.ttf', './fonts/MaterialSymbolsRounded-MoneyNest-v2.woff2'];
+const FONT_CACHE = `${VERSION}-fonts`;
+const FONT_ASSETS = [
+  './fonts/Inter-Variable.ttf',
+  './fonts/Alata-Regular.ttf',
+  './fonts/InstrumentSans-Variable.ttf',
+  './fonts/SplineSansMono-Variable.ttf',
+  './fonts/MaterialSymbolsRounded-MoneyNest-v2.woff2'
+];
 const OFFLINE_FALLBACK_URL = "./offline.html";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./moneynest-app.html",
+  "./fonts/icons.js",
+  "./money.js",
+  "./accounts.js",
+  "./reminder-utils.js",
+  "./report-utils.js",
   "./local-store.js",
   "./ui-shell.js",
   "./app-state.js",
   "./backup-restore.js",
+  "./price-utils.js",
+  "./grocery-catalog.js",
   "./pwa.js",
   "./manifest.json",
+  "./money-nest-mark.png",
   OFFLINE_FALLBACK_URL,
+  "./icon-32.png",
   "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",

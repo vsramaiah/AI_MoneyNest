@@ -33,28 +33,29 @@ http://localhost:8080
 | Feature | Description |
 |---|---|
 | Transactions | Add expense, income, and transfer entries |
+| Accounts | Track cash, bank and credit-card balances |
 | Grocery Tracking | Record grocery items with store, payment mode, quantity, unit, and price |
 | Bulk Grocery Entry | Add multiple grocery rows quickly |
 | Monthly Budgets | Save budgets month by month |
 | Category Limits | Track category-level budget limits per month |
 | Cashflow Summary | Show monthly income minus spending, including received and sent transfers |
-| History | Review transactions by date, month, and type |
+| Transactions | Review entries by date, month, and type |
 | Calendar | Browse entries by day or month and delete selected ranges |
-| Insights | View category spend, payment breakdowns, trends, and item price history |
-| Backup and Restore | Export or restore a local JSON backup |
+| Reports | View spending, account, grocery, and cashflow summaries |
+| Device Backup | Export or restore a local JSON backup |
 | Offline PWA | Cache the app shell with a service worker |
 | CSV Export | Export purchases, expenses, incomes, and transfers |
-| Recurring Reminders | Track weekly, monthly, or yearly due dates on Home |
-| Quick-add Favourites | Save transaction templates and reuse them from the Add tab |
+| Scheduled Reminders | Manage recurring entries in Settings and review upcoming reminders on Home |
+| Quick-add Favourites | Open saved transaction templates using View Favourites in the Add tab |
 
-Monthly net cashflow is income minus expenses for the selected month; it is not an account balance. Monthly budget remaining is the selected month's budget minus its spending. Sent transfers count as expenses and received transfers count as income, including transfers between the user's own payment methods. MoneyNest does not currently distinguish internal transfers from transfers involving other people.
+Monthly net cashflow is income minus expenses for the selected month; it is not an account balance. Monthly budget remaining is the selected month's budget minus spending. Transfers with people count as income when received and spending when sent. Transfers between your own accounts are excluded from both.
 
 ## Offline And Privacy Model
 
-- MoneyNest has no login, account, server sync, analytics, ads, or third-party tracking.
+- MoneyNest has no login, cloud user account, server sync, analytics, ads, or third-party tracking.
 - Data is saved in browser `localStorage` on the current device.
-- Inter and Material Symbols fonts are bundled locally in `fonts/` for offline use; keep their license texts (`Inter-OFL.txt`, `MaterialSymbols-LICENSE.txt`) in that folder.
-- The Material Symbols WOFF2 is a subset of app icon names. Regenerate it and update the font cache version when adding icon names.
+- Inter, Alata, Instrument Sans, Spline Sans Mono, and `MaterialSymbolsRounded-MoneyNest-v2.woff2` are bundled locally for offline use. Keep their license texts in `fonts/`.
+- App icon names are restricted to the local registry in `fonts/icons.js`; supplied Material SVGs override ligatures where available, and unknown names use a generic SVG rather than rendering raw icon-name text.
 - Several open windows stay in sync: when one window saves, the others reload the data automatically.
 - Data leaves the device only when you export a backup file or manually share files.
 - A Content-Security-Policy in `moneynest-app.html` blocks requests to other sites. Update `connect-src` if you add a backend.
@@ -67,14 +68,20 @@ The current App Lock setting is only a reminder flag in the UI. It does not add 
 
 ## Backup And Restore
 
-Backups are JSON files exported from the app, including recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
+Backups are JSON files exported from the app, including accounts, account links, the grocery item catalog, recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
 
-Reminders appear while the app is open; they do not send device notifications. Marking one paid advances its next due date by one interval and does not create a transaction. For monthly and yearly reminders, dates such as the 31st or 29 February use the last available day of shorter months and return to the original day when possible.
+Existing income is assigned to Bank account during migration. Cash, UPI, debit cards and credit cards are mapped from their saved payment methods; unknown methods are placed in an Unspecified payment account. Opening balances start at zero and should be reviewed in Settings → Accounts. Enter each balance from before its recorded transactions, not its current balance, to avoid counting transactions twice. Earlier transfers between UPI and Account may map to the same bank account; inspect these in Settings → Transfer review and correct them where needed. A negative credit-card balance means money owed. Archived accounts remain included in the totals but cannot be used for new entries.
+
+Grocery purchases are stored once as purchases and already count toward expenses; the item catalog links purchase lines for price history without creating duplicate expenses. Item price comparisons only include compatible units, and price alerts use the latest price versus the median of up to five earlier comparable purchases.
+
+UPI is a bank payment method, not a separate account type. Previously created UPI-type accounts retain their balances, names and transaction links as separate Bank accounts; they are not merged automatically. Review these accounts if they represent the same real bank balance. Person transfers with an unrecognized direction are listed for review and are not assigned a sent/received effect.
+
+Reminders appear while the app is open; they do not send device notifications. A plain reminder’s **Mark paid** action advances its next due date and does not create a transaction. A recurring entry’s **Confirm** opens the Add form with details prefilled; saving creates the transaction and advances the due date. **Skip** advances without creating a transaction. For monthly and yearly reminders, dates such as the 31st or 29 February use the last available day of shorter months and return to the original day when possible.
 
 Recommended backup flow:
 
-1. Open **More**.
-2. Choose **Backup Now**.
+1. Open **Settings**.
+2. Open **Device Backup** and choose **Backup Now**.
 3. Store the downloaded JSON file somewhere safe.
 4. Use **Restore Backup** only with files exported from MoneyNest.
 
@@ -86,18 +93,20 @@ Top-level categories in the Add tab:
 Bills
 Finance
 Food & Drinks
-Groceries
+Essentials
 Health
 Home
-Leisure
-Lifestyle
+Entertainment
+Gifts
+Insurance
+Shopping
 Others
 Rent
 Transport
 Vehicle
 ```
 
-Older backups created before v2.1.0 may contain legacy category names such as `Essentials`, `Food & Dining`, `Cleaning Supplies`, or `Personal`. The app normalizes those names when loading older data.
+Older backups may contain legacy category names such as `Groceries`, `Food & Dining`, `Cleaning Supplies`, or `Personal`. The app normalizes supported legacy names when loading older data.
 
 ## Income Categories
 
@@ -115,8 +124,10 @@ Coupons
 ## Transfer Logic
 
 - Transfers are stored as transaction records.
-- Transfers do not count as income or expense.
-- Transfers do not affect the Home balance calculation.
+- Person transfers count as income when received and spending when sent.
+- Transfers between your own accounts are neutral, but remain visible in activity and the calendar.
+- RuPay credit-card entries and accounts are consolidated into Credit card. Historical transfers between the merged cards remain visible and have no effect on the combined balance.
+- Backups from this version use schema 10 and cannot be read by app versions that do not support schema 10.
 
 ## Project Structure
 
@@ -124,6 +135,11 @@ Coupons
 AI_MoneyNest/
 |-- index.html              # PWA entry redirect
 |-- moneynest-app.html      # Main app layout, styles, and remaining feature logic
+|-- money.js               # Paise conversion and transfer accounting
+|-- accounts.js            # Account migration and balance calculations
+|-- reminder-utils.js      # Reminder recurrence date calculations
+|-- report-utils.js        # Reporting calculations
+|-- grocery-catalog.js     # Grocery item catalog and unit price metrics
 |-- app-state.js            # Local state, profile, and backup status helpers
 |-- backup-restore.js       # Backup validation, export, and restore logic
 |-- local-store.js          # localStorage load/save/normalize helpers
@@ -175,7 +191,7 @@ https://<github-username>.github.io/<repo-name>/
 
 Before sharing a new version:
 
-1. Bump `VERSION` in `service-worker.js` (the app shell is served from that versioned cache; without a bump users never get the update).
+1. Run `node scripts/bump-version.mjs` before every deploy.
 2. Open the app online and refresh twice so the latest service worker installs.
 3. Confirm the app still opens after going offline.
 4. Add a test expense, income, and transfer.
@@ -209,4 +225,4 @@ Personal and family use. Not for redistribution.
 
 Built by VISIRA.
 
-App version: 2.0.1
+App version: 2.3.4
