@@ -29,6 +29,14 @@ test('central icon registry includes existing category, income and app symbols',
   for (const name of mappedNames) assert.ok(icons.materialSymbolNames.includes(name), name);
 });
 
+test('account option icon colors match the app account palette', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'moneynest-app.html'), 'utf8');
+  assert.match(html, /Account:\{bg:'#E4ECFB',fg:'#2457C5'\}/);
+  assert.match(html, /'Bank Account':\{bg:'#E4ECFB',fg:'#2457C5'\}/);
+  assert.match(html, /Cash:\{bg:'#FBF0D2',fg:'#B88718'\}/);
+  assert.match(html, /'Credit Card':\{bg:'#F8E6E1',fg:'#B3361B'\}/);
+});
+
 test('category icon list covers every expense category and subcategory path', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'moneynest-app.html'), 'utf8');
   const marker = 'const EXPENSE_TREE=';

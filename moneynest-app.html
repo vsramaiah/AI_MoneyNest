@@ -3704,6 +3704,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-add .f:has(#ef_incomeCategory) .add-option-text,#v-add .f:has(#ef_transferFrom) .add-option-text,#v-add .f:has(#ef_transferTo) .add-option-text,#v-add .f:has(#ef_direction) .add-option-text{font-size:11px}
 @media(max-width:360px){#v-add .f:has(#ef_incomeCategory) .add-option-text,#v-add .f:has(#ef_transferFrom) .add-option-text,#v-add .f:has(#ef_transferTo) .add-option-text,#v-add .f:has(#ef_direction) .add-option-text{font-size:10px}}
 @media(max-width:360px){#v-add .f:has(#ef_incomeCategory) .add-option-grid,#v-add .f:has(#ef_transferFrom) .add-option-grid,#v-add .f:has(#ef_transferTo) .add-option-grid{gap:4px}#v-add .f:has(#ef_incomeCategory) .add-option-card,#v-add .f:has(#ef_transferFrom) .add-option-card,#v-add .f:has(#ef_transferTo) .add-option-card,#v-add .f:has(#ef_incomeCategory) .add-option-card.on,#v-add .f:has(#ef_transferFrom) .add-option-card.on,#v-add .f:has(#ef_transferTo) .add-option-card.on{min-height:38px;padding:4px}#v-add .f:has(#ef_incomeCategory) .add-option-icon,#v-add .f:has(#ef_transferFrom) .add-option-icon,#v-add .f:has(#ef_transferTo) .add-option-icon,#v-add .f:has(#ef_incomeCategory) .add-option-icon .icon-badge,#v-add .f:has(#ef_transferFrom) .add-option-icon .icon-badge,#v-add .f:has(#ef_transferTo) .add-option-icon .icon-badge{flex-basis:22px;width:22px!important;height:22px!important}}
+#v-add .f:has(#ef_transferTo) .add-option-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .overview-view-all{border:0;background:transparent;color:var(--primary);font:600 12px 'Instrument Sans',sans-serif;cursor:pointer;padding:8px 0 8px 8px}
 .overview-transaction{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
 .overview-transaction:last-child{border:0;padding-bottom:0}
@@ -7195,6 +7196,9 @@ function buildFieldHtml(field, meta){
   if(field==='date'){
     return buildDateTimeFieldHtml(field,getFieldInitialValue(field));
   }
+  if(field==='transferFrom'&&meta?.type==='transfer'){
+    return accountFieldHtml('accountId','From',false,false);
+  }
   if(field==='payMode'){
     const activeValue=getFieldInitialValue('payMode');
     return `<div class="f">
@@ -7224,14 +7228,15 @@ function buildFieldHtml(field, meta){
   if(def.type==='select'){
     const currentValue=getFieldInitialValue(field);
     if(meta && (meta.type==='income' || meta.type==='transfer')){
+      const options=field==='transferTo'?['Cash','Account','Credit Card']:(def.options||[]);
       return `<div class="f">
         <label>${def.label}</label>
         <input type="hidden" id="${id}" value="${safeText(currentValue)}"/>
         <div class="add-option-grid">
-          ${(def.options||[]).map(opt=>`<button type="button" class="add-option-card entry-chip${opt===currentValue?' on':''}" data-field="${safeText(field)}" data-group="[data-field=&quot;${safeText(field)}&quot;]" data-value="${safeText(opt)}">
-            <span class="add-option-icon">${coloredIconBadge(getEntryOptionIcon(field,opt),{label:opt,size:'xs'})}</span>
-            <span class="add-option-text">${safeText((field==='transferFrom'||field==='transferTo')&&opt==='Credit Card'?'Card':opt)}</span>
-          </button>`).join('')}
+          ${options.map(opt=>{const optionLabel=field==='transferTo'&&opt==='Account'?'Bank Account':opt;return `<button type="button" class="add-option-card entry-chip${opt===currentValue?' on':''}" data-field="${safeText(field)}" data-group="[data-field=&quot;${safeText(field)}&quot;]" data-value="${safeText(opt)}">
+            <span class="add-option-icon">${coloredIconBadge(getEntryOptionIcon(field,opt),{label:optionLabel,size:'xs'})}</span>
+            <span class="add-option-text">${safeText(field==='transferTo'?optionLabel:(field==='transferFrom'&&opt==='Credit Card'?'Card':opt))}</span>
+          </button>`;}).join('')}
         </div>
       </div>`;
     }
@@ -7524,7 +7529,7 @@ function defaultAccountId(){
   let last='';try{last=localStorage.getItem('gt_last_account')||'';}catch(error){}
   return accounts.find(account=>account.id===last&&!account.archived)?.id||accounts.find(account=>!account.archived)?.id||'';
 }
-function accountFieldHtml(field,label,asSelect=false){
+function accountFieldHtml(field,label,asSelect=false,includeInput=true){
   const record=getEditingRecord();
   const selected=editingDraft?.[field]||record?.[field]||defaultAccountId();
   const available=accounts.filter(account=>!account.archived||account.id===record?.[field]);
@@ -7532,7 +7537,7 @@ function accountFieldHtml(field,label,asSelect=false){
     const options=available.map(account=>`<option value="${safeText(account.id)}"${account.id===selected?' selected':''}>${safeText(account.name)}${account.archived?' (archived)':''}${field==='toAccountId'&&account.type==='credit_card'?' · Pay card bill':''}</option>`).join('');
     return `<div class="f"><label for="ef_${field}">${label}</label><select class="fi" id="ef_${field}">${options}</select></div>`;
   }
-  return `<div class="f"><label>${label}</label><input type="hidden" id="ef_${field}" value="${safeText(selected)}"><div class="chips">${available.map(account=>`<button type="button" class="chip py entry-chip${account.id===selected?' on':''}" data-field="${field}" data-group="[data-field=&quot;${field}&quot;]" data-value="${safeText(account.id)}">${safeText(account.name)}${account.archived?' (archived)':''}</button>`).join('')}</div>${available.length?'':'<p class="small-note">Add an account in Settings first.</p>'}</div>`;
+  return `<div class="f"><label>${label}</label>${includeInput?`<input type="hidden" id="ef_${field}" value="${safeText(selected)}">`:''}<div class="chips">${available.map(account=>`<button type="button" class="chip py entry-chip${account.id===selected?' on':''}" data-field="${field}" data-group="[data-field=&quot;${field}&quot;]" data-value="${safeText(account.id)}">${safeText(account.name)}${account.archived?' (archived)':''}</button>`).join('')}</div>${available.length?'':'<p class="small-note">Add an account in Settings first.</p>'}</div>`;
 }
 function bankPaymentFieldHtml(){
   const record=getEditingRecord();
@@ -7727,7 +7732,7 @@ async function saveUnifiedEntry(){
     const unchangedMergedTransfer=editingEntry?.type==='transfer'&&oldRecord?.kind==='own'&&oldRecord.fromAccountId===fromAccount?.id&&oldRecord.toAccountId===toAccount?.id;
     if(kind==='own'&&(!fromAccount||!toAccount||(fromAccount.id===toAccount.id&&!unchangedMergedTransfer))){toast('Choose different accounts');return;}
     if(kind==='own'&&((fromAccount.archived&&(!editingEntry||oldRecord?.fromAccountId!==fromAccount.id))||(toAccount.archived&&(!editingEntry||oldRecord?.toAccountId!==toAccount.id)))){toast('Choose active accounts');return;}
-    const from=kind==='own'?(oldRecord?.kind==='own'&&oldRecord.fromAccountId===fromAccount.id?oldRecord.from:(fromAccount.type==='bank'?'Account':accountLegacyMode(fromAccount))):getFormValue('transferFrom')||TRANSFER_CHANNELS[0];
+    const from=kind==='own'?(oldRecord?.kind==='own'&&oldRecord.fromAccountId===fromAccount.id?oldRecord.from:(fromAccount.type==='bank'?'Account':accountLegacyMode(fromAccount))):(selectedAccount.type==='bank'?'Account':accountLegacyMode(selectedAccount));
     const to=kind==='own'?(oldRecord?.kind==='own'&&oldRecord.toAccountId===toAccount.id?oldRecord.to:(toAccount.type==='bank'?'Account':accountLegacyMode(toAccount))):getFormValue('transferTo')||TRANSFER_CHANNELS[1]||TRANSFER_CHANNELS[0];
     const transferRecord=queuePendingUpsert('transfer',{
       id:editingEntry?.type==='transfer'?editingEntry.id:uid(),
@@ -8550,11 +8555,12 @@ const ICON_FG={
   arrow_downward:'#16A34A',arrow_upward:'#DC2626',store:'#B45309'
 };
 const OPTION_ICON_COLORS={
-  Account:{bg:'#eef4ff',fg:'#2563eb'},
-  Cash:{bg:'#eaf7ef',fg:'#15803d'},
-  UPI:{bg:'#f5f3ff',fg:'#7c3aed'},
-  'Debit Card':{bg:'#eff6ff',fg:'#2563eb'},
-  'Credit Card':{bg:'#fdf2f8',fg:'#9f1239'},
+  Account:{bg:'#E4ECFB',fg:'#2457C5'},
+  'Bank Account':{bg:'#E4ECFB',fg:'#2457C5'},
+  Cash:{bg:'#FBF0D2',fg:'#B88718'},
+  UPI:{bg:'#E4ECFB',fg:'#2457C5'},
+  'Debit Card':{bg:'#E4ECFB',fg:'#2457C5'},
+  'Credit Card':{bg:'#F8E6E1',fg:'#B3361B'},
   Sent:{bg:'#fff1f1',fg:'#dc2626'},
   Receive:{bg:'#eaf7ef',fg:'#16a34a'}
 };
