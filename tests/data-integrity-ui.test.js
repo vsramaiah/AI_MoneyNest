@@ -135,9 +135,9 @@ test('Income categories and Transfer From/To use compact four-column option tile
   assert.match(app, /#v-add \.f:has\(#ef_direction\) \.add-option-card\{flex-direction:row;min-height:42px;padding:4px 10px;gap:6px/);
 });
 
-test('Person-transfer To choices show Cash, Bank Account, and Credit Card without UPI', () => {
+test('Person-transfer To choices show Cash, Account, and Credit Card without UPI', () => {
   assert.match(app, /field==='transferTo'\?\['Cash','Account','Credit Card'\]/);
-  assert.match(app, /field==='transferTo'&&opt==='Account'\?'Bank Account':opt/);
+  assert.match(app, /const optionLabel=opt/);
   assert.match(app, /#v-add \.f:has\(#ef_transferTo\) \.add-option-grid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
 });
 

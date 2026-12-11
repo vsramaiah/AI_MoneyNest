@@ -152,7 +152,7 @@ function setLastBackupAt(timestamp){
 function formatBackupTime(timestamp){
   if(!timestamp) return 'Never';
   const date=new Date(timestamp);
-  return `${date.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})} at ${date.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}`;
+  return `${date.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}, ${date.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})}`;
 }
 function getBackupStamp(date=new Date()){
   return `${date.getFullYear()}${String(date.getMonth()+1).padStart(2,'0')}${String(date.getDate()).padStart(2,'0')}T${String(date.getHours()).padStart(2,'0')}${String(date.getMinutes()).padStart(2,'0')}${String(date.getSeconds()).padStart(2,'0')}`;
@@ -166,18 +166,24 @@ function updateBackupInfo(){
   backupInfoEl.classList.remove('warn');
   if(!lastBackupAt){
     backupInfoEl.classList.add('warn');
-    backupInfoEl.textContent=hasAnyLocalData()
-      ?'Backup reminder: No backup downloaded yet. Download one now to protect your data.'
-      :'No backup downloaded yet. Download one to protect your data.';
+    setBackupStatusMessage(backupInfoEl,'Never');
     return;
   }
   const ageDays=Math.floor((Date.now()-lastBackupAt)/(24*60*60*1000));
   if(ageDays>=7){
     backupInfoEl.classList.add('warn');
-    backupInfoEl.textContent=`Backup reminder: Last backup download was started ${ageDays} days ago. Export a fresh backup.`;
+    setBackupStatusMessage(backupInfoEl,`${formatBackupTime(lastBackupAt)}. Export a fresh backup.`);
     return;
   }
-  backupInfoEl.textContent=`Last backup download started: ${formatBackupTime(lastBackupAt)}. Check your downloads.`;
+  setBackupStatusMessage(backupInfoEl,formatBackupTime(lastBackupAt));
+}
+function setBackupStatusMessage(element,message){
+  const label=document.createElement('strong');
+  label.textContent='Last backup:';
+  const text=document.createElement('span');
+  text.className='backup-status-text';
+  text.textContent=message;
+  element.replaceChildren(label,text);
 }
 function hasAnyLocalData(){
   return !!(

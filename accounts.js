@@ -5,14 +5,14 @@
 })(typeof window !== 'undefined' ? window : null, function () {
   const templates = {
     cash: { id: 'account-cash', name: 'Cash', type: 'cash' },
-    bank: { id: 'account-bank', name: 'Bank Account', type: 'bank' },
+    bank: { id: 'account-bank', name: 'Account', type: 'bank' },
     credit: { id: 'account-credit', name: 'Credit Card', type: 'credit_card' },
     unspecified: { id: 'account-unspecified', name: 'Unspecified payment', type: 'bank' }
   };
   const channels = { cash: 'cash', account: 'bank', 'bank account': 'bank', upi: 'bank', 'debit card': 'bank', 'credit card': 'credit', 'rupay credit card': 'credit', 'rupay credit upi': 'credit', 'rupay credit card upi': 'credit' };
   const defaultAccounts = {
     'account-cash': { name: 'Cash', type: 'cash' },
-    'account-bank': { name: 'Bank Account', type: 'bank' },
+    'account-bank': { name: 'Account', type: 'bank' },
     'account-credit': { name: 'Credit Card', type: 'credit_card' }
   };
 
@@ -81,7 +81,7 @@
     let target = state.accounts.find(account => account.id === 'account-credit' && !legacyIds.has(account.id));
     if (target && target.type !== 'credit_card') throw new Error('The credit-card account has an incompatible type.');
     if (!target) target = state.accounts.find(account => !legacyIds.has(account.id) && account.type === 'credit_card' && account.name.trim().toLowerCase() === 'credit card');
-    let accounts = state.accounts.map(account => account.id === 'account-credit' && account.type === 'credit_card' && isRupayName(account.name) ? { ...account, name: 'Credit card' } : { ...account });
+    let accounts = state.accounts.map(account => account.id === 'account-credit' && account.type === 'credit_card' && isRupayName(account.name) ? { ...account, name: 'Credit Card' } : { ...account });
     if (legacy.length) {
       const openingPaise = legacy.reduce((sum, account) => {
         const total = sum + account.openingPaise;
@@ -92,7 +92,7 @@
         accounts = accounts.filter(account => !legacyIds.has(account.id)).map(account => account.id === target.id ? { ...account, openingPaise, archived: account.archived && legacy.every(item => item.archived) } : account);
       } else {
         if (accounts.some(account => account.id === 'account-credit')) throw new Error('The credit-card account ID is already in use.');
-        target = { ...legacy[0], id: 'account-credit', name: 'Credit card', openingPaise, archived: legacy.every(item => item.archived) };
+        target = { ...legacy[0], id: 'account-credit', name: 'Credit Card', openingPaise, archived: legacy.every(item => item.archived) };
         let inserted = false;
         accounts = accounts.flatMap(account => {
           if (!legacyIds.has(account.id)) return [account];

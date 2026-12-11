@@ -63,12 +63,14 @@
 
   if(installBtn&&isStandalone){
     installBtn.style.display="none";
+  }else if(installBtn){
+    installBtn.style.display="inline-flex";
   }
 
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    if(installBtn&&!isStandalone) installBtn.style.display = "block";
+    if(installBtn&&!isStandalone) installBtn.style.display = "inline-flex";
   });
 
   if(installBtn){

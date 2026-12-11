@@ -12,7 +12,7 @@ test('keeps default accounts named and ordered before custom accounts', () => {
     { id: 'account-bank', name: 'Main bank', type: 'bank', openingPaise: 0, archived: false }
   ];
   const normalized = normalizeDefaultAccounts(input);
-  assert.deepEqual(normalized.map(account => account.name), ['Cash', 'Bank Account', 'Credit Card', 'Travel card']);
+  assert.deepEqual(normalized.map(account => account.name), ['Cash', 'Account', 'Credit Card', 'Travel card']);
   assert.deepEqual(normalized.map(account => account.id), ['account-cash', 'account-bank', 'account-credit', 'custom-bank']);
   assert.equal(input[1].name, 'My credit');
 });
@@ -76,11 +76,11 @@ test('converts a single legacy card and handles renamed canonical cards', () => 
   const base = { purchases: [], expenses: [], incomes: [], transfers: [], favorites: [] };
   const single = consolidateCreditCards({ ...base, accounts: [{ id: 'account-rupay', name: 'My card', type: 'credit_card', openingPaise: -123, archived: true }] });
   assert.equal(single.accounts[0].id, 'account-credit');
-  assert.equal(single.accounts[0].name, 'Credit card');
+  assert.equal(single.accounts[0].name, 'Credit Card');
   assert.equal(single.accounts[0].openingPaise, -123);
   assert.equal(single.accounts[0].archived, true);
   const renamed = consolidateCreditCards({ ...base, accounts: [{ id: 'account-credit', name: 'RuPay Credit Card', type: 'credit_card', openingPaise: 0, archived: false }] });
-  assert.equal(renamed.accounts[0].name, 'Credit card');
+  assert.equal(renamed.accounts[0].name, 'Credit Card');
 });
 
 test('merges custom-named legacy card IDs and preserves an active account', () => {

@@ -72,14 +72,6 @@
     document.getElementById("catMgrMod").classList.remove("on");
   }
 
-  function openSett() {
-    document.getElementById("settMod").classList.add("on");
-  }
-
-  function closeSett() {
-    document.getElementById("settMod").classList.remove("on");
-  }
-
   window.MoneyNestUI = {
     goTab,
     setAddMode,
@@ -87,8 +79,6 @@
     openListSessions,
     openCalendarView,
     openCategoriesManager,
-    closeCategoriesManager,
-    openSett,
-    closeSett
+    closeCategoriesManager
   };
 })();

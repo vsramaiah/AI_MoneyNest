@@ -1,4 +1,4 @@
-# MoneyNest - Smart Grocery and Budget Tracker
+# MoneyNest Expense and Smart Grocery Tracker
 
 MoneyNest is a local-first Progressive Web App for tracking groceries, household expenses, income, transfers, shopping activity, budgets, and price history. It is designed for one device first: the app stores data in the browser on that device and works offline after the app shell is cached.
 
@@ -70,7 +70,7 @@ The current App Lock setting is only a reminder flag in the UI. It does not add 
 
 Backups are JSON files exported from the app, including accounts, account links, the grocery item catalog, recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
 
-Existing income is assigned to Bank account during migration. Cash, UPI, debit cards and credit cards are mapped from their saved payment methods; unknown methods are placed in an Unspecified payment account. Opening balances start at zero and should be reviewed in Settings → Accounts. Enter each balance from before its recorded transactions, not its current balance, to avoid counting transactions twice. Earlier transfers between UPI and Account may map to the same bank account; inspect these in Settings → Transfer review and correct them where needed. A negative credit-card balance means money owed. Archived accounts remain included in the totals but cannot be used for new entries.
+Existing income is assigned to Account during migration. Cash, UPI, debit cards and credit cards are mapped from their saved payment methods; unknown methods are placed in an Unspecified payment account. Opening balances start at zero and should be reviewed in Settings → Accounts. Enter each balance from before its recorded transactions, not its current balance, to avoid counting transactions twice. Earlier transfers between UPI and Account may map to the same bank account; inspect these in Settings → Transfer review and correct them where needed. A negative credit-card balance means money owed. Archived accounts remain included in the totals but cannot be used for new entries.
 
 Grocery purchases are stored once as purchases and already count toward expenses; the item catalog links purchase lines for price history without creating duplicate expenses. Item price comparisons only include compatible units, and price alerts use the latest price versus the median of up to five earlier comparable purchases.
 
@@ -126,7 +126,7 @@ Coupons
 - Transfers are stored as transaction records.
 - Person transfers count as income when received and spending when sent.
 - Transfers between your own accounts are neutral, but remain visible in activity and the calendar.
-- RuPay credit-card entries and accounts are consolidated into Credit card. Historical transfers between the merged cards remain visible and have no effect on the combined balance.
+- RuPay credit-card entries and accounts are consolidated into Credit Card. Historical transfers between the merged cards remain visible and have no effect on the combined balance.
 - Backups from this version use schema 10 and cannot be read by app versions that do not support schema 10.
 
 ## Project Structure

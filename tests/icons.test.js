@@ -16,10 +16,46 @@ test('central icon registry includes existing category, income and app symbols',
   assert.deepEqual(icons.transferIconList.find(({ category }) => category === 'Between my accounts'), { category: 'Between my accounts', icon: 'swap_horiz' });
   assert.ok(icons.materialSymbolNames.includes('mixture_med'));
   assert.ok(icons.materialSymbolNames.includes('account_balance'));
+  assert.ok(icons.materialSymbolNames.includes('cloud_sync'));
+  assert.ok(icons.materialSymbolNames.includes('table_view'));
+  assert.ok(icons.materialSvgPaths.cloud_sync);
+  assert.ok(icons.materialSvgPaths.table_view);
+  assert.ok(icons.materialSvgPaths.history);
+  assert.ok(icons.materialSvgPaths.database);
+  assert.ok(icons.materialSvgPaths.download);
+  assert.ok(icons.materialSvgPaths.upload);
+  assert.ok(icons.materialSvgPaths.chevron_right);
+  assert.ok(icons.materialSvgPaths.person);
+  assert.ok(icons.materialSvgPaths.lock);
+  assert.ok(icons.materialSvgPaths.phone_iphone);
   assert.ok(icons.materialSvgPaths.mixture_med);
   assert.ok(icons.materialSvgPaths.transportation);
   assert.ok(icons.materialSvgPaths.home_storage);
   assert.ok(icons.materialSvgPaths.alteration);
+  const suppliedNames = [
+    'notifications_active',
+    'favorite',
+    'tune',
+    'arrow_right_alt',
+    'arrow_left_alt',
+    'check_circle',
+    'chevron_backward',
+    'chevron_forward',
+    'mobile_3',
+    'table_view',
+    'keyboard_arrow_down',
+    'event_upcoming'
+  ];
+  for (const name of suppliedNames) {
+    assert.ok(icons.materialSymbolNames.includes(name), name);
+    assert.ok(icons.materialSvgPaths[name], name);
+  }
+  assert.equal(icons.materialSvgPaths.arrow_back, icons.materialSvgPaths.arrow_left_alt);
+  assert.equal(icons.materialSvgPaths.arrow_forward, icons.materialSvgPaths.arrow_right_alt);
+  assert.equal(icons.materialSvgPaths.chevron_left, icons.materialSvgPaths.chevron_backward);
+  assert.equal(icons.materialSvgPaths.chevron_right, icons.materialSvgPaths.chevron_forward);
+  assert.equal(icons.materialSvgPaths.mobile, icons.materialSvgPaths.mobile_3);
+  assert.equal(icons.materialSvgPaths.notification_active, icons.materialSvgPaths.notifications_active);
   assert.equal(icons.categoryIcons['Shopping › Alterations'], 'alteration');
   const mappedNames = [
     ...Object.values(icons.categoryIcons),
@@ -79,8 +115,20 @@ test('icon registry is loaded before app code and cached for offline use', () =>
   assert.match(html, /const CATEGORY_ICONS=window\.MoneyNestIcons\.categoryIcons/);
   assert.match(html, /materialSymbolNames\.includes\(name\)/);
   assert.match(html, /return `<span class="\$\{cls\}">\$\{name\}<\/span>`/);
-  assert.match(html, /<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"\/>/);
+  assert.match(html, /materialSvgPaths\.fallback/);
+  assert.match(icons.materialSvgPaths.fallback, /M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z/);
   assert.match(html, /MoneyNestIcons\.materialSvgPaths\[name\]/);
+  assert.match(html, /function hydrateMaterialSymbolSpans\(root=document\)/);
+  assert.match(html, /const wrapper=document\.createElement\('span'\)/);
+  assert.match(html, /svg\.setAttribute\('class','mn-inline-icon'\)/);
+  assert.match(html, /wrapper\.append\(svg\)/);
+  assert.match(html, /new MutationObserver\(/);
+  assert.match(html, /aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward<\/span><\/button>/);
+  assert.match(html, /aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward<\/span><\/button>/);
+  assert.match(html, /onclick="shiftSessionMonth\(-1\)" aria-label="Previous month"><span class="material-symbols-rounded session-month-chevron" aria-hidden="true">chevron_backward<\/span>/);
+  assert.match(html, /onclick="shiftSessionMonth\(1\)" aria-label="Next month"><span class="material-symbols-rounded session-month-chevron" aria-hidden="true">chevron_forward<\/span>/);
+  assert.match(html, /class="dash-month-switch">[\s\S]*?aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward<\/span>[\s\S]*?aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward<\/span>/);
+  assert.match(html, /class="insights-month-switch reports-month-switch"[\s\S]*?aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward<\/span>[\s\S]*?aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward<\/span>/);
   assert.match(html, /mn-inline-icon/);
   assert.match(serviceWorker, /"\.\/fonts\/icons\.js"/);
   assert.match(serviceWorker, /const FONT_CACHE = `\$\{VERSION\}-fonts`/);
