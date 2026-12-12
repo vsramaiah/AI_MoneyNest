@@ -177,6 +177,8 @@ test('old plain reminders remain valid and recurring reminders require complete 
   const { validReminders } = context.window.MoneyNestLocalStore;
   const plain = { id: 'rem-1', title: 'Rent reminder', dueDate: '2026-12-31', frequency: 'monthly', anchorDay: 31 };
   assert.equal(validReminders([plain]), true);
+  assert.equal(validReminders([{ ...plain, amountPaise: 250000 }]), true);
+  assert.equal(validReminders([{ ...plain, amountPaise: 0 }]), false);
   assert.equal(validReminders([{ ...plain, frequency: 'half-yearly' }]), true);
   assert.equal(validReminders([{ ...plain, kind: 'expense', amountPaise: 10000, accountId: 'bank', category: 'Rent' }]), true);
   assert.equal(validReminders([{ ...plain, kind: 'expense', amountPaise: 10000, accountId: 'bank' }]), false);

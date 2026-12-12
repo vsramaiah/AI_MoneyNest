@@ -1,7 +1,7 @@
 // App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
 // launch; the copy in the cache is only used when offline or on a very slow connection.
 // The release script derives VERSION from the app-shell contents.
-const VERSION = "moneynest-5fc51578";
+const VERSION = "moneynest-a7fbc6f6";
 const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;

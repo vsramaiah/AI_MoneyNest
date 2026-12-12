@@ -9,3 +9,4 @@ require('./settings-storage.test.js');
 require('./release-script.test.js');
 require('./step5.test.js');
 require('./icons.test.js');
+require('./data-integrity-ui.test.js');

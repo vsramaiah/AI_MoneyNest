@@ -22,15 +22,15 @@
 @font-face{font-family:'Spline Sans Mono';src:url('./fonts/SplineSansMono-Variable.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
 @font-face{font-family:'Material Symbols Rounded';src:url('./fonts/MaterialSymbolsRounded-MoneyNest-v2.woff2') format('woff2');font-style:normal;font-weight:100 700;font-display:block}
 .transaction-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
-.transaction-actions button{display:grid;place-items:center;min-width:0;min-height:44px;border:1px solid #dfe8e1;border-radius:14px;background:#f4f8f5;color:#176d35;cursor:pointer}
+.transaction-actions button{display:grid;place-items:center;min-width:0;min-height:44px;border:1px solid var(--border);border-radius:14px;background:var(--accent-soft);color:var(--income);cursor:pointer}
 .transaction-actions button .material-symbols-rounded{font-size:22px}
-.transaction-actions .tx-action-edit{color:#2563eb;background:#f0f6ff;border-color:#d6e4ff}
-.transaction-actions .tx-action-delete{color:#dc2626;background:#fff4f4;border-color:#ffdada}
-.transaction-actions .tx-action-favorite{color:#d82f47;background:#fff1f3;border-color:#f9d9df}
+.transaction-actions .tx-action-edit{color:var(--primary);background:var(--primary-soft);border-color:var(--border)}
+.transaction-actions .tx-action-delete{color:var(--expense);background:var(--expense-soft);border-color:var(--border)}
+.transaction-actions .tx-action-favorite{color:var(--expense);background:var(--expense-soft);border-color:var(--border)}
 .transaction-actions button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 :root{
   --primary:#102359;
-  --primary-strong:#101D46;
+  --primary-strong:#102359;
   --primary-soft:#E4ECFB;
   --accent:#07804A;
   --accent-soft:#E3F2EA;
@@ -46,9 +46,9 @@
   --text-secondary:#5B6577;
   --muted:#5B6577;
   --text-tertiary:#5B6577;
-  --border:#E2E6DF;
-  --line:#E2E6DF;
-  --border-strong:#C9D0C8;
+  --border:#D5D4CE;
+  --line:#D5D4CE;
+  --border-strong:#D5D4CE;
   --expense:#B3361B;
   --expense-soft:#F8E6E1;
   --income:#006D39;
@@ -119,6 +119,7 @@
     justify-content:center;
 }
 .mn-inline-icon{width:1em;height:1em;fill:currentColor;stroke:none;vertical-align:middle}
+.mn-filled-edit{fill:currentColor!important;stroke:none!important}
 
 .material-symbols-rounded.fill{
     font-variation-settings:
@@ -206,7 +207,7 @@
     font-size:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--background)}
+html{background:var(--background);scrollbar-gutter:stable}
 body{
   font-family:"Instrument Sans","Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
   background:
@@ -438,9 +439,9 @@ strong{font-weight:900}
 .csv-export-type{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:1px solid var(--border);border-radius:12px;padding:0 8px;background:#fff;color:var(--text-primary);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
 .csv-export-type input{position:absolute;opacity:0;pointer-events:none}
 .csv-export-type .material-symbols-rounded{width:18px;min-width:18px;font-size:18px;line-height:1}
-.csv-export-type:has(input:checked){background:#3B7750;border-color:#3B7750;color:#fff;box-shadow:0 5px 10px rgba(59,119,80,.14)}
+.csv-export-type:has(input:checked){background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none}
 .csv-export-type:has(input:focus-visible){outline:3px solid rgba(37,111,58,.2);outline-offset:2px}
-.settings-navigation-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto 20px;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 12px;border:1px solid #E2E6DF;border-radius:14px;background:#fff;color:#102359;text-align:left;font:inherit;cursor:pointer}
+.settings-navigation-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto 20px;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--primary);text-align:left;font:inherit;cursor:pointer}
 .settings-navigation-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#E9EAF2;color:#102359}
 .settings-navigation-icon .material-symbols-rounded{font-size:21px}
 .settings-symbol-svg{display:block;width:22px;height:22px;fill:currentColor;stroke:none}
@@ -464,7 +465,7 @@ strong{font-weight:900}
 .device-backup-layout{display:grid;gap:10px}
 .backup-section-header{display:flex;align-items:center;gap:9px;min-height:48px;margin:0 -12px 0;padding:10px 14px;border:1px solid var(--border);border-bottom-color:var(--border);border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:var(--primary-soft);color:var(--primary)}
 .backup-section-header-badge{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--surface)}
-.backup-section-header-badge .material-symbols-rounded{font-size:18px}
+.backup-section-header-badge .material-symbols-rounded{display:block;font-size:18px;line-height:1}
 .backup-section-header strong{font-family:Alata,'Instrument Sans',sans-serif;font-size:16px;font-weight:400}
 .backup-status-strip{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:12px;background:var(--gold-soft);color:var(--warn);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .backup-status-strip .material-symbols-rounded{flex:0 0 16px;font-size:16px;color:var(--gold)}
@@ -488,12 +489,13 @@ strong{font-weight:900}
 .settings-install-row{align-items:center}
 .settings-subpage[hidden]{display:none!important}
 #wrap.settings-subpage-open>.topbar{display:none!important}
-#v-ins .settings-subpage{display:grid;gap:12px;margin:-8px -12px 0;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important}
-#v-ins .settings-subpage-head{position:sticky;top:0;z-index:40;min-height:52px;margin:0 17px 14px;padding:7px 14px;border:1px solid #102359;border-radius:14px;background:#102359;color:#fff}
+ #v-ins .settings-subpage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;box-sizing:border-box;margin:-8px 0 0;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important}
+#v-ins .settings-subpage-head{position:sticky;top:0;z-index:40;align-self:start;min-height:52px;margin:0 0 14px;padding:7px 14px;border:1px solid #102359;border-radius:14px;background:#102359;color:#fff}
 #v-ins .settings-subpage-head h2{color:#fff;font-size:15px;font-weight:700}
 #v-ins .settings-subpage-head p{margin-top:1px;color:#D8DDF0;font-size:11px;line-height:1.2}
 #v-ins .settings-back-button{flex-basis:32px;width:32px;height:32px;border-radius:9px;background:transparent;color:#fff}
-#v-ins .settings-subpage-body{margin:0 14px;padding:0 12px 12px;border:1px solid #E2E6DF;border-radius:18px;background:#fff}
+ #v-ins .settings-subpage-body{margin:0;padding:0 12px 12px;border:1px solid #E2E6DF;border-radius:18px;background:#fff}
+ #v-ins .settings-subpage-head,#v-ins .settings-subpage-body,#v-ins .settings-subpage>.csv-export-card,#v-ins .accounts-manager-card,#v-ins .reminder-manager-card{justify-self:stretch;width:100%;max-width:none;min-width:0;box-sizing:border-box;margin-left:0;margin-right:0}
 #v-ins .settings-subpage-body>.settings-subpage-section-title{margin:0 -12px 10px!important;padding:10px 12px;border:0;border-bottom:1px solid #D9DCE7;border-radius:16px 16px 0 0;background:#E9EAF2;color:#102359}
 #v-ins .settings-subpage-section-title .more-section-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#102359;color:#fff;font-size:17px}
 #v-ins .settings-subpage-body .more-list{gap:8px}
@@ -506,7 +508,7 @@ strong{font-weight:900}
 #v-ins .settings-subpage-body .more-item .settings-action-svg{width:18px;height:18px}
 #v-ins .settings-subpage-body .more-item .settings-action .material-symbols-rounded{font-size:18px}
 #v-ins .settings-backup-reminder{margin-top:10px;padding:10px;border-color:#D9DCE7;border-radius:12px;background:#E9EAF2;color:#102359;font-size:11.5px}
-#v-ins .settings-subpage>.csv-export-card{margin:0 14px;padding:0 12px 12px;border:1px solid #E2E6DF;border-radius:18px;background:#fff}
+#v-ins .settings-subpage>.csv-export-card{margin:0;padding:0 12px 12px;border:1px solid #E2E6DF;border-radius:18px;background:#fff}
 #v-ins .settings-subpage>.csv-export-card .insights-card-head{margin:0 -12px 12px;padding:10px 12px;border:0;border-bottom:1px solid #D9DCE7;border-radius:16px 16px 0 0;background:#E9EAF2}
 #v-ins .settings-subpage>.csv-export-card .insights-card-title{display:flex;align-items:center;gap:8px;color:#102359;font-size:14px}
 #v-ins .settings-subpage>.csv-export-card .settings-navigation-icon{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#102359;color:#fff}
@@ -524,7 +526,7 @@ strong{font-weight:900}
 .budget-gauge svg{display:block;width:100%;height:auto;overflow:visible}
 .budget-gauge-track,.budget-gauge-progress{fill:none;stroke-width:15;stroke-linecap:round}
 .budget-gauge-track{stroke:#edf0f1}
-.budget-gauge-progress{stroke:#0c9769}
+.budget-gauge-progress{stroke:var(--income)}
 .budget-gauge-center{position:absolute;left:16%;right:16%;bottom:7%;text-align:center}
 .budget-gauge-label{color:#73808c;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
 .budget-gauge-value{margin-top:5px;color:#263840;font-size:clamp(24px,7vw,34px);font-weight:900;line-height:1.1;overflow-wrap:anywhere}
@@ -583,8 +585,8 @@ strong{font-weight:900}
 .date-picker-popover[hidden]{display:none}
 .time-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0;min-height:40px;padding:0 12px;border:1.5px solid #102359;border-radius:999px;background:var(--surface);color:var(--text-primary);font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
 .time-picker-trigger-label{min-width:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.time-picker-chevron{width:8px;height:8px;flex:0 0 8px;margin:0 2px 4px 0;border-right:1.7px solid #102359;border-bottom:1.7px solid #102359;transform:rotate(45deg);transition:transform .18s ease}
-.time-picker-trigger[aria-expanded="true"] .time-picker-chevron{transform:rotate(225deg);margin-bottom:-4px}
+.time-picker-trigger .mn-inline-icon{width:18px;height:18px;flex:0 0 18px;color:#102359;transition:transform .18s ease}
+.time-picker-trigger[aria-expanded="true"] .mn-inline-icon{transform:rotate(180deg)}
 .time-picker-popover{position:absolute;z-index:120;top:calc(100% + 6px);left:0;right:0;width:auto;max-width:100%;box-sizing:border-box;padding:14px;border:1px solid var(--border);border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(22,35,89,.14)}
 .time-picker-popover[hidden]{display:none}
 .time-picker-columns{display:grid;grid-template-columns:1fr 1fr .9fr;gap:0}
@@ -600,7 +602,7 @@ strong{font-weight:900}
 .time-picker-action.primary{background:#07804A;color:#fff}
 .date-picker-popover{display:flex;flex-direction:column;gap:14px;width:min(360px,calc(100vw - 32px));max-width:calc(100vw - 32px);padding:16px;border-radius:24px}
 .date-picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
-.date-picker-head>strong{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;color:var(--text-primary);font-size:15px;line-height:1.2;white-space:nowrap}
+.date-picker-head>strong{display:flex;align-items:baseline;gap:6px;min-width:0;overflow:hidden;color:var(--text-primary);font-size:15px;line-height:1.2;text-transform:uppercase;white-space:nowrap}
 .date-picker-year{font-variant-numeric:tabular-nums}
 .date-picker-nav-pill{display:inline-flex;flex:0 0 auto;align-items:center;gap:2px;padding:2px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
 .date-picker-nav,.date-picker-today{display:grid;place-items:center;width:28px;height:28px;min-width:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--primary);font:600 18px/1 'Instrument Sans',sans-serif;cursor:pointer}
@@ -834,9 +836,9 @@ strong{font-weight:900}
 .update-banner.on{display:flex}
 .update-banner strong{font-size:13px}
 .update-banner span{display:block;font-size:11px;color:rgba(255,255,255,.72);margin-top:2px}
-.update-banner button{border:none;border-radius:999px;padding:9px 13px;background:#fff;color:#1f6d29;font-size:12px;font-weight:900;white-space:nowrap}
+.update-banner button{border:none;border-radius:999px;padding:9px 13px;background:#fff;color:var(--accent);font-size:12px;font-weight:900;white-space:nowrap}
 .subtabs{
-  display:flex;gap:6px;margin-bottom:13px;background:#F3F6F4;padding:5px;border-radius:16px;border:1px solid var(--border)
+  display:flex;gap:6px;margin-bottom:13px;background:var(--surface-soft);padding:5px;border-radius:16px;border:1px solid var(--border)
 }
 .stab{
   flex:1;padding:10px 12px;font-size:14px;font-weight:700;color:var(--text-secondary);cursor:pointer;border-radius:12px;text-align:center
@@ -887,10 +889,10 @@ strong{font-weight:900}
 .tool-icon{
   width:42px;height:42px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px
 }
-.tool-icon.expense-icon{background:#FEE2E2;color:#DC2626}
-.tool-icon.income-icon{background:#DCFCE7;color:#16A34A}
-.tool-icon.transfer-icon{background:#E0E7FF;color:#4F46E5}
-.tool-icon.insight-icon{background:#FEF9C3;color:#CA8A04}
+.tool-icon.expense-icon{background:var(--expense-soft);color:var(--expense)}
+.tool-icon.income-icon{background:var(--income-soft);color:var(--income)}
+.tool-icon.transfer-icon{background:var(--blue-soft);color:var(--blue)}
+.tool-icon.insight-icon{background:var(--gold-soft);color:var(--gold)}
 .banner-icon{
   width:52px;height:52px;border-radius:18px;background:#FEF9C3;color:#CA8A04;display:flex;align-items:center;justify-content:center;font-size:28px
 }
@@ -1245,9 +1247,16 @@ strong{font-weight:900}
 .add-panel-head p{font-size:12px;color:#87939b;line-height:1.5;margin-top:6px}
 .add-back-btn{min-width:68px}
 .add-edit-banner{
-  display:none;background:#ebf4ff;border:1px solid #cddff6;border-radius:18px;padding:12px 14px;font-size:13px;color:#2f66a5;align-items:center;justify-content:space-between;gap:10px
+  display:none;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border:1px solid var(--border);border-radius:18px;background:var(--surface-soft);color:var(--text-secondary)
 }
-.add-edit-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.add-edit-status{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;font-size:11px;font-weight:500;line-height:1.15;white-space:nowrap}
+.add-edit-status-dot{flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.add-edit-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto;flex-wrap:nowrap;justify-content:flex-end}
+.add-edit-actions button{display:inline-flex;align-items:center;justify-content:center;height:32px;min-height:32px;padding:0 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);box-shadow:0 1px 2px rgba(16,35,89,.08);font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+.add-edit-actions .add-edit-change{color:var(--primary)}
+.add-edit-actions .add-edit-cancel{color:var(--expense)}
+.add-edit-actions .add-edit-change:hover{background:var(--blue-soft)}
+.add-edit-actions .add-edit-cancel:hover{background:var(--expense-soft)}
 .add-edit-change{display:none}
 .add-breadcrumb{
   display:none;font-size:14px;color:#8a969f;border-radius:16px;background:#fff;padding:12px 14px;border:1px solid #eef0ea;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px
@@ -1464,6 +1473,7 @@ strong{font-weight:900}
   transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
 .calendar-cell.empty{background:transparent}
+.calendar-cell.selected{border-color:#102359;background:#ECEEF6;box-shadow:inset 0 0 0 1px #102359}
 .calendar-day{
   font-size:14px;
   font-weight:800;
@@ -1549,21 +1559,6 @@ strong{font-weight:900}
   box-shadow:inset 0 0 0 2px rgba(123,158,87,.22);
   background:#fff7ed;
 }
-.calendar-day-meta{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:14px;
-  margin-bottom:10px;
-  padding:14px 16px;
-  background:#fff;
-  border-radius:20px;
-  box-shadow:var(--shadow);
-}
-.calendar-day-meta strong{display:block;font-size:16px;font-weight:900}
-.calendar-day-meta span{display:block;font-size:11px;color:var(--text-secondary);margin-top:4px}
-.calendar-day-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
 .calendar-empty{
   text-align:center;
   padding:22px 14px;
@@ -1766,12 +1761,8 @@ strong{font-weight:900}
   }
   #sessCount,
   #sessionMonthCount,
-  #calCount,
-  #calendarDayCount{
+  #calCount{
     font-size:10px;
-  }
-  .calendar-day-list{
-    gap:8px;
   }
   .hi{
     padding:12px;
@@ -2274,23 +2265,23 @@ strong{font-weight:900}
   box-shadow:0 7px 14px rgba(22,130,59,.2);
 }
 #v-add .add-panel{background:linear-gradient(135deg,#F7FCF8 0%,#FFF 65%)}
-#v-add .add-panel-head{flex-direction:row;align-items:center;margin-bottom:12px;padding:12px 13px;border:1px solid #CFEAD7;border-radius:16px;background:linear-gradient(135deg,#EAF8EE 0%,#F8FCF9 100%)}
+#v-add .add-panel-head{flex-direction:row;align-items:center;margin-bottom:12px;padding:12px 13px;border:1px solid #D9DCE7;border-radius:16px;background:#E9EAF2}
 #v-add .add-panel-head > div{min-width:0}
-#v-add .add-panel-head h2{color:#0D7434}
+#v-add .add-panel-head h2{color:var(--primary)}
 #v-add .add-panel-head h2{display:flex;align-items:center;gap:8px}
-#v-add .add-title-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#16823B;color:#fff;grid-template-columns:minmax(0,1fr)}
+#v-add .add-title-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--primary);color:#fff;grid-template-columns:minmax(0,1fr)}
 #v-add .add-title-icon .material-symbols-rounded{font-size:18px}
-#v-add .add-panel-head .add-back-btn{flex-shrink:0;border-color:#CFEAD7;background:#fff;color:#176D35;box-shadow:none}
-#v-add .subtabs{gap:5px;margin:12px 0!important;padding:5px;border-color:#CFEAD7;border-radius:16px;background:linear-gradient(135deg,#EAF8EE 0%,#F7FCF8 100%)}
+#v-add .add-panel-head .add-back-btn{flex-shrink:0;border-color:#D9DCE7;background:#fff;color:var(--primary);box-shadow:none}
+#v-add .subtabs{gap:5px;margin:12px 0!important;padding:5px;border-color:#D9DCE7;border-radius:16px;background:#E9EAF2}
 #v-add .stab{border:1px solid transparent;border-radius:12px;color:#54705D}
-#v-add .stab.on{background:#3B7750;border-color:#3B7750;color:#fff;box-shadow:0 5px 10px rgba(59,119,80,.14)}
+#v-add .stab.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none}
 #v-add .stab{display:flex;align-items:center;justify-content:center;gap:6px}
 #v-add .stab .material-symbols-rounded{width:18px;min-width:18px;font-size:18px}
 #v-list .tx-panel{background:linear-gradient(135deg,#F7FCF8 0%,#FFF 65%)}
  #v-list .tx-search-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
  #v-list .tx-search-row .f{flex:1;min-width:0;margin:0}
  #v-list .tx-filter-toggle{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border:1px solid #D9DEEA;border-radius:12px;background:#ECEEF6;color:#102359;cursor:pointer}
- #v-list .tx-filter-toggle svg{width:20px;height:20px}
+ #v-list .tx-filter-toggle svg{width:20px;height:20px;fill:currentColor}
  #v-list .tx-filter-toggle[aria-expanded="true"]{border-color:#102359;background:#102359;color:#fff}
  #v-list .tx-filter-sheet{margin:0 0 10px;padding:12px;border:1px solid #D9DEEA;border-radius:14px;background:#F8F9FC}
  #v-list .tx-filter-sheet[hidden]{display:none!important}
@@ -2304,9 +2295,9 @@ strong{font-weight:900}
 #v-list .tx-filter-grid .f{min-width:0;margin:0}
 #v-list .tx-filter-grid label,#v-list .account-filter label{display:block;margin:0 0 5px 2px;color:#5B6577;font-size:11px;font-weight:700}
 @media (max-width:380px){#v-list .tx-filter-grid{grid-template-columns:minmax(0,1fr)}}
-#v-list .subtabs{gap:5px;margin:14px 0 0!important;padding:5px;border-color:#CFEAD7;border-radius:16px;background:linear-gradient(135deg,#EAF8EE 0%,#F7FCF8 100%)}
+#v-list .subtabs{gap:5px;margin:14px 0 0!important;padding:5px;border-color:#D9DCE7;border-radius:16px;background:#E9EAF2}
 #v-list .stab{border:1px solid transparent;border-radius:12px;color:#54705D}
-#v-list .stab.on{background:#3B7750;border-color:#3B7750;color:#fff;box-shadow:0 5px 10px rgba(59,119,80,.14)}
+#v-list .stab.on{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none}
 #v-list .stab{display:flex;align-items:center;justify-content:center;gap:6px}
 #v-list .stab .material-symbols-rounded{width:18px;min-width:18px;font-size:18px}
 #v-list .month-nav{padding:12px 13px;border-color:#D9DEEA;border-radius:16px;background:#ECEEF6;box-shadow:none}
@@ -2321,7 +2312,7 @@ strong{font-weight:900}
 #v-list #sub-cal .calendar-shell{padding:12px;border-color:#D8ECDE;border-radius:20px;background:linear-gradient(135deg,#F7FCF8 0%,#FFF 65%);box-shadow:none}
 #v-list #sub-cal .calendar-head{margin-bottom:14px;padding:10px 12px;border:1px solid #D9DEEA;border-radius:16px;background:#ECEEF6;box-shadow:none}
 #v-list #sub-cal .calendar-head button{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:10px;background:#fff;color:#102359;grid-template-columns:minmax(0,1fr)}
-#v-list #sub-cal .calendar-head button .material-symbols-rounded{width:20px;min-width:0;color:inherit}
+#v-list #sub-cal .calendar-head button .material-symbols-rounded{display:block;width:20px;height:20px;min-width:20px;margin:0;color:inherit;fill:currentColor}
 #v-list #sub-cal .calendar-head strong{color:#102359}
 #v-list #sub-cal .calendar-head span{color:#5B6577}
 #v-ins .more-panel{padding:12px;border-color:#D8ECDE;border-radius:20px;background:linear-gradient(135deg,#F7FCF8 0%,#FFF 65%);box-shadow:0 10px 24px rgba(16,24,40,.06)}
@@ -3250,7 +3241,7 @@ strong{font-weight:900}
 #v-hist .insights-pay-pct{grid-area:percentage;padding:3px 7px;border-radius:8px;background:#edf6ef;font-size:11px;font-weight:700;color:#316b42;white-space:nowrap;text-align:center}
 #v-hist .insights-pay-amt{grid-area:amount;font-size:13px;font-weight:800;color:#18283a;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 #v-hist .insights-pay-bar{grid-area:bar;height:7px;background:#eaf1ec}
-#v-hist .insights-pay-fill{background:#3B7750}
+#v-hist .insights-pay-fill{background:var(--income)}
 #v-hist #insightsPaymentSection .insights-pay-row{grid-template-columns:minmax(0,1fr) minmax(38px,max-content) max-content;grid-template-areas:'name name name' 'bar percentage amount';gap:6px 8px}
 #v-hist #insightsPaymentSection .insights-pay-pct{padding:0;background:transparent;color:#176d35;font-size:12px}
 #v-hist #insightsPaymentSection .insights-pay-bar{height:6px}
@@ -3276,7 +3267,7 @@ strong{font-weight:900}
 .account-total:not(.credit) strong{color:#006D39}
 .account-total.credit strong{color:#B3361B}
 .account-list{display:grid;gap:7px;min-width:0;padding:2px 0 4px}
-.account-list-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0;min-height:46px;padding:6px 10px;border:1px solid #E5E2DA;border-radius:12px;background:#fff}
+.account-list-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:9px;min-width:0;min-height:46px;padding:6px 10px;border:1px solid var(--border);border-radius:12px;background:#fff}
 .account-list-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-size:18px}
 .account-list-name{min-width:0;overflow-wrap:anywhere;color:#1B2333;font-size:13px;font-weight:700}
 .account-list-amount{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -3410,7 +3401,7 @@ h1,h2,h3,h4{color:#1B2333;letter-spacing:-.02em}
 .toast-action{margin-left:8px;padding:5px 9px;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:#fff;color:#102359;font:inherit;font-weight:700;cursor:pointer}
 /* Final responsive refresh: use one restrained MoneyNest palette across views. */
 [hidden]{display:none!important}
-:root{--primary:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;--transfer:#2457C5;--border:#E2E6DF;--text-primary:#1B2333;--text-secondary:#5B6577;--surface:#fff;--surface-soft:#F7F6F2;--green-soft:#E3F2EA;--blue-soft:#E4ECFB;--red-soft:#F8E6E1;--account-summary-header:#102359;--account-summary-shadow:0 7px 18px rgba(24,55,39,.06);--home-navy:#102359}
+:root{--primary:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;--transfer:#2457C5;--border:#D5D4CE;--text-primary:#1B2333;--text-secondary:#5B6577;--surface:#fff;--surface-soft:#F7F6F2;--green-soft:#E3F2EA;--blue-soft:#E4ECFB;--red-soft:#F8E6E1;--account-summary-header:#102359;--account-summary-shadow:0 7px 18px rgba(24,55,39,.06);--home-navy:#102359}
 body{background:#F7F6F2!important;color:#1B2333!important;font-family:'Instrument Sans',Inter,system-ui,sans-serif}
 #wrap>.topbar{display:grid;gap:0;margin:0 0 12px;padding:0;overflow:hidden;border:1px solid #102359;border-radius:16px;background:#102359;color:#fff;box-shadow:none}
 #wrap>.topbar .brand-row,#wrap>.topbar .topbar-main{margin:0;padding:9px 14px;border:0!important;border-radius:0!important;background:#102359!important;color:#fff;box-shadow:none}
@@ -3580,13 +3571,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  h1,.wl-name,.brand-lockup strong,.hello-title,.dash-balance-value{font-family:Alata,'Instrument Sans',sans-serif}
  #v-dash .dash-balance-value,#v-dash .hero-metric-card .value,#v-dash .today-spent-value,#v-dash .account-total strong,#v-dash .account-card-amount,.insights-stat .value,.session-tx-amount,.tbar .amt{font-family:Alata,'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums}
  #appVersionText,.mono-value{font-family:'Spline Sans Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums}
-  :root{--primary:#102359;--primary-strong:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;--transfer:#2457C5;--border:#E5E2DA;--text-primary:#1B2333;--text-secondary:#5B6577;--surface:#FFFFFF;--surface-soft:#F7F6F2;--green-soft:#E3F2EA;--red-soft:#F8E6E1;--blue-soft:#E4ECFB;--account-summary-header:#102359;--home-navy:#102359}
-  body,#wrap{background:#F7F5F0!important}
-  .card,.hero,.tx-panel,.analysis-panel,.more-panel,.add-panel,.insights-card,.settings-card,.grocery-shell,.calendar-shell{background:#FFFFFF!important;border-color:#E5E2DA!important;box-shadow:none!important}
+  :root{--primary:#102359;--primary-strong:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;--transfer:#2457C5;--border:#D5D4CE;--text-primary:#1B2333;--text-secondary:#5B6577;--surface:#FFFFFF;--surface-soft:#F7F6F2;--green-soft:#E3F2EA;--red-soft:#F8E6E1;--blue-soft:#E4ECFB;--account-summary-header:#102359;--home-navy:#102359}
+  body,#wrap{background:var(--background)!important}
+  .card,.hero,.tx-panel,.analysis-panel,.more-panel,.add-panel,.insights-card,.settings-card,.grocery-shell,.calendar-shell{background:#FFFFFF!important;border-color:var(--border)!important;box-shadow:none!important}
   #wrap>.topbar.home-header,#wrap>.topbar.home-header .brand-row,#wrap>.topbar.home-header .topbar-main,.account-summary-head{background:#102359!important;color:#FFFFFF!important}
   .account-summary-head h2,.account-summary-head .account-month-pill,.account-summary-head .account-heading-icon{color:#FFFFFF!important}
   .account-summary-head .account-month-pill{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.12)}
-  #v-dash .home-top-items-header,#v-hist .grocery-title,#v-groc .grocery-title,#v-add .add-panel-head,#v-add #addFavoritesPanel .add-panel-head,#v-list #sub-cal .calendar-panel-head{border-color:#D9DFEC!important;border-bottom-color:#CFD7E7!important;background:#EEF1F8!important}
+  #v-dash .home-top-items-header,#v-hist .grocery-title,#v-groc .grocery-title,#v-add .add-panel-head,#v-add #addFavoritesPanel .add-panel-head,#v-list #sub-cal .calendar-panel-head{border-color:#D9DCE7!important;border-bottom-color:#D9DCE7!important;background:#E9EAF2!important}
   #v-dash .card .home-top-items-header h2,#v-hist .grocery-title h2,#v-groc .grocery-title h2,#v-add .add-panel-head h2,#v-add #addFavoritesPanel .add-panel-head h2,#v-list #sub-cal .calendar-panel-head h2{color:#102359!important}
   #v-dash .home-top-items-icon,#v-dash .home-section-icon,#v-hist .home-section-icon,#v-hist .tx-title-icon,#v-groc .tx-title-icon,#v-add .add-title-icon,#v-add #addFavoritesPanel .add-title-icon{background:#102359!important;color:#FFFFFF!important}
   #v-dash .home-section-icon .material-symbols-rounded,#v-hist .home-section-icon .material-symbols-rounded,#v-hist .tx-title-icon .material-symbols-rounded,#v-groc .tx-title-icon .material-symbols-rounded,#v-add .add-title-icon .material-symbols-rounded{color:#FFFFFF!important}
@@ -3670,7 +3661,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-hist .report-account-summary-totals span{color:#DCE1FF;font-size:11px}
 #v-hist .report-account-summary-totals strong{color:#72DC93;font-family:Alata,'Instrument Sans',sans-serif;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #v-hist .report-account-summary-totals>div:last-child strong{color:#FFB4A2}
-#v-hist .report-account-row{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:7px;padding:12px 14px;border-bottom:1px solid #E5E2DA;font-variant-numeric:tabular-nums}
+#v-hist .report-account-row{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:none;gap:7px;padding:12px 14px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
 #v-hist .report-account-row span{grid-area:auto}
 #v-hist .report-account-row:last-child{border-bottom:0}
 #v-hist .report-account-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
@@ -3715,10 +3706,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-hist #reportsOverviewPanel .budget-gauge-label{font-weight:500;letter-spacing:.02em}
 #v-hist #reportsOverviewPanel .budget-gauge-footer{margin:0;padding-top:8px;border-top:1px solid var(--border)}
 #v-add #ef_amount{font-weight:700;font-variant-numeric:tabular-nums}
-#v-add .add-header-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 10px}
+#v-add .add-header-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;width:100%;min-width:0;max-width:100%;margin:0 0 10px}
 #v-add .add-header-action .mn-inline-icon,#v-add .add-header-actions .view-favorites-btn .mn-inline-icon{width:18px;height:18px;fill:currentColor;stroke:none}
-#v-add .add-header-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:6px 13px;border:1px solid #D5D4CE;border-radius:999px;background:#fff;color:#102359;font:600 13px 'Instrument Sans',Inter,sans-serif;box-shadow:0 1px 3px rgba(16,35,89,.1);cursor:pointer;white-space:nowrap}
-#v-add .add-header-actions .view-favorites-btn{width:auto;min-height:40px;margin:0;padding:6px 13px;border:1px solid #D5D4CE;border-radius:999px;background:#fff;color:#102359;font:600 13px 'Instrument Sans',Inter,sans-serif;box-shadow:0 1px 3px rgba(16,35,89,.1);flex:0 0 auto}
+#v-add .add-header-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-width:0;max-width:100%;min-height:40px;padding:6px 8px;border:1px solid #D5D4CE;border-radius:999px;background:#fff;color:#102359;font:600 13px 'Instrument Sans',Inter,sans-serif;box-shadow:0 1px 3px rgba(16,35,89,.1);cursor:pointer;white-space:nowrap}
+#v-add .add-header-actions .view-favorites-btn{width:100%;min-width:0;max-width:100%;min-height:40px;margin:0;padding:6px 8px;border:1px solid #D5D4CE;border-radius:999px;background:#fff;color:#102359;font:600 13px 'Instrument Sans',Inter,sans-serif;box-shadow:0 1px 3px rgba(16,35,89,.1);flex:initial}
 #v-add .add-picker-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 #v-add .add-picker-tile{display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;padding:6px 7px;border:1px solid #D5D4CE;border-radius:12px;background:#fff;color:#102359;text-align:left;cursor:pointer;box-shadow:none}
 #v-add .add-picker-tile .category-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px}
@@ -3737,7 +3728,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-add #addMainPanel{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 #v-add #addMainPanel>.subtabs{display:flex;gap:0;min-height:54px;margin:0!important;padding:5px;border:1px solid #D9D7D0;border-radius:999px;background:#F2F0EB}
 #v-add #addMainPanel>.subtabs .stab{display:flex;flex:1;align-items:center;justify-content:center;min-height:40px;padding:7px 10px;border:0;border-radius:999px;background:transparent;color:#344054;font-size:14px;font-weight:600;white-space:nowrap}
-#v-add #addMainPanel>.subtabs .stab .material-symbols-rounded{display:none}
+#v-add #addMainPanel>.subtabs .stab .material-symbols-rounded{display:inline-grid;place-items:center;flex:0 0 18px;width:18px;height:18px;min-width:18px;font-size:18px;line-height:1}
 #v-add #addMainPanel>.subtabs .stab.on{background:#102359!important;color:#fff!important}
 #v-add .f:has(#ef_incomeCategory)>label{margin-bottom:8px;color:#5B6577;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 #v-add .f:has(#ef_incomeCategory) .add-option-grid{gap:8px;margin-top:4px}
@@ -3784,10 +3775,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  #wrap>.page-context-header button{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
  #wrap>.page-context-header button:hover{background:rgba(255,255,255,.25)}
  #wrap>.page-context-header button:focus-visible{outline:2px solid #fff;outline-offset:2px}
- #wrap>.page-context-header button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #wrap>.page-context-header button svg{width:18px;height:18px;fill:currentColor;stroke:none}
  #wrap>.page-context-header h1{margin:0;color:#fff;font-family:Alata,'Instrument Sans',sans-serif;font-size:20px;font-weight:400;line-height:1.2}
  #wrap>.page-context-header .page-context-title{margin:0;color:#fff;font-family:Alata,'Instrument Sans',sans-serif;font-size:20px;font-weight:400;line-height:1.2}
- #wrap.settings-subpage-open>.page-context-header{display:none!important}
+ #wrap.settings-subpage-open>.page-context-header{position:sticky;top:0;z-index:50;display:flex!important;width:100%;max-width:none;box-sizing:border-box;margin-left:0;margin-right:0}
+#wrap.settings-subpage-open .settings-subpage-head{display:none}
+#wrap.settings-subpage-open #accountsPanel .accounts-manager-head,#wrap.settings-subpage-open #reminderSetupPanel .reminder-setup-head{display:none}
+#wrap>.page-context-header .page-context-subtitle{margin:2px 0 0;color:#D8DDF0;font-size:12px;line-height:1.2}
  #v-add .add-favorites-row{display:flex;justify-content:space-between;gap:10px;width:100%;margin:0 0 10px}
  #v-list .tx-result-count{margin:0 0 10px}
  #wrap>.topbar.home-header{position:relative;top:auto;z-index:1;display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px;overflow:visible;margin:0 0 12px;padding:0;border:0;border-radius:0;background:transparent!important;box-shadow:none}
@@ -3806,7 +3800,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  #wrap>.topbar.home-header .hello-name-view{gap:6px}
  #wrap>.topbar.home-header .hello-title{overflow:hidden;color:#fff!important;font-size:16px;font-weight:600;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap}
  #wrap>.topbar.home-header .topbar-main>.topbar-left>.icon-btn{flex:0 0 36px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:0!important;border-radius:10px;background:rgba(255,255,255,.15)!important;color:#fff!important;box-shadow:none!important}
- #wrap>.topbar.home-header .home-menu-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+ #wrap>.topbar.home-header .home-menu-icon{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
  #wrap>.topbar.home-header .hello-edit-btn{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#fff;color:#102359}
  #wrap>.topbar.home-header .hello-edit-btn .material-symbols-rounded{color:#102359;font-size:16px}
  #wrap>.topbar.home-header .topbar-actions{flex:0 0 auto;gap:8px;margin-left:auto}
@@ -3833,6 +3827,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  #v-hist .reports-month-switch>span,#v-list #sub-sess .month-nav-main,#v-list #sub-cal .calendar-head>div{min-width:0;text-align:center}
  #v-hist .reports-month-switch>span,#v-list #sub-sess .month-nav-main strong,#v-list #sub-cal .calendar-head strong{display:block;min-width:0;color:#102359!important;font-size:16px!important;font-weight:700!important;line-height:1.2;text-align:center;text-transform:none;letter-spacing:0}
  #v-list #sub-sess .month-nav-main span,#v-list #sub-cal .calendar-head>div span{display:block;margin-top:3px;color:#5B6577!important;font-size:11px!important;font-weight:500;line-height:1.2;text-align:center;letter-spacing:.04em}
+ #v-hist .reports-month-switch{grid-template-columns:36px minmax(0,1fr) 36px;min-height:50px;padding:4px 10px!important;gap:6px}
+ #v-hist .reports-month-switch button{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px!important}
+ #v-hist .reports-month-switch button .material-symbols-rounded{font-size:20px}
+ #v-list #sub-sess .month-nav,#v-list #sub-cal .calendar-head{grid-template-columns:36px minmax(0,1fr) 36px;min-height:50px;padding:4px 10px!important;gap:6px}
+ #v-list #sub-sess .month-nav button,#v-list #sub-cal .calendar-head button{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:11px!important}
+ #v-list #sub-sess .month-nav button .material-symbols-rounded,#v-list #sub-cal .calendar-head button .material-symbols-rounded{font-size:20px}
  .grocery-detail-overlay{align-items:center;padding:18px 16px;background:rgba(16,35,89,.38)}
  .grocery-detail-sheet{display:flex;flex-direction:column;width:min(100%,440px);max-height:min(84dvh,820px);padding:0 14px;overflow:auto;border:1px solid #D5D4CE;border-radius:24px;background:#F7F6F2;color:#1B2333}
  .grocery-detail-head{position:sticky;top:0;z-index:3;flex:0 0 auto;margin:0 -14px 10px;padding:14px;border-bottom:1px solid #D5D4CE;background:#F7F6F2}
@@ -3948,20 +3948,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .accounts-manager-card{min-width:0;padding:16px;border:1px solid #D5D4CE;border-radius:24px;background:#fff;box-shadow:0 2px 8px rgba(16,35,89,.05)}
 .accounts-manager-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid #D5D4CE}
 .accounts-manager-head h2{margin:0;color:#000E3A;font:700 22px/1.2 Alata,'Instrument Sans',sans-serif}
-.accounts-back-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border:1px solid #D5D4CE;border-radius:999px;background:#F2F0EB;color:#000E3A;font:600 13px Inter,sans-serif;cursor:pointer}
+.accounts-back-pill{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border:1px solid #D5D4CE;border-radius:999px;background:#F2F0EB;color:#000E3A;font:600 13px 'Instrument Sans',sans-serif;cursor:pointer}
 .accounts-back-pill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .account-manager-form{display:grid;gap:10px;margin:14px 0 16px}
+.account-manager-form-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .account-manager-form label{display:grid;gap:5px;color:#000E3A;font-size:12px;font-weight:700}
-.account-manager-form input,.account-manager-form select{width:100%;min-width:0;height:46px;margin:0;padding:0 12px;border:1px solid #D5D4CE;border-radius:12px;background:#F2F0EB;color:#1B2333;font:500 15px Inter,sans-serif;outline:none}
+.account-manager-form input,.account-manager-form select{width:100%;min-width:0;height:46px;margin:0;padding:0 12px;border:1px solid #D5D4CE;border-radius:12px;background:#F2F0EB;color:#1B2333;font:500 15px 'Instrument Sans',sans-serif;outline:none}
 .account-manager-form input:focus,.account-manager-form select:focus{border-color:#102359;box-shadow:0 0 0 3px rgba(16,35,89,.12)}
 .account-manager-form input#accountOpening{font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
-.account-manager-form select{appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23102359' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+.account-manager-form select{appearance:none;padding-right:38px}
 .accounts-form-note{margin:-2px 0 0;color:#45464F;font-size:12px;line-height:1.45}
-.accounts-add-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:18px;background:#006D39;color:#fff;font:700 15px Inter,sans-serif;cursor:pointer}
+.accounts-add-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:18px;background:#006D39;color:#fff;font:700 15px 'Instrument Sans',sans-serif;cursor:pointer}
 .accounts-add-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.accounts-saved-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 4px;border-top:1px solid #D5D4CE;color:#000E3A}
-.accounts-saved-head strong{font-size:11px;letter-spacing:.07em}
-.accounts-saved-head span{padding:4px 9px;border-radius:999px;background:#F2F0EB;color:#45464F;font-size:11px;font-weight:600}
+.account-manager-cancel-button{min-height:48px;padding:0 14px;border:1px solid #D5D4CE;border-radius:12px;background:#F2F0EB;color:#000E3A;font:600 14px 'Instrument Sans',Inter,sans-serif;cursor:pointer}
+.account-manager-form-actions #accountCancelBtn[hidden]{display:none}
+.accounts-saved-card{margin-top:16px;overflow:hidden;border:1px solid #D5D4CE;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(16,35,89,.06)}
+.accounts-saved-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:10px 14px;border:0;background:rgba(242,240,235,.4);color:#000E3A}
+.accounts-saved-head strong{color:#102359;font-size:12px;letter-spacing:.08em}
+.accounts-saved-head span{padding:3px 10px;border:1px solid #D5D4CE;border-radius:999px;background:#fff;color:#45464F;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+#accountManagerList{padding:0 14px}
 .account-manage-row{display:grid;grid-template-columns:36px minmax(0,1fr) max-content;align-items:center;gap:0 10px;padding:12px 0;border:0;border-bottom:1px solid #D5D4CE}
 .account-manage-row:last-child{border-bottom:0;padding-bottom:2px}
 .account-manage-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px}
@@ -3974,13 +3979,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .account-manage-info small{color:#5B6577;font-size:11px;text-transform:lowercase}
 .account-manage-balance{color:#006D39;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .account-manage-balance.negative{color:#BA1A1A}
-.account-manage-actions{grid-column:2/-1;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
-.account-manage-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 9px;border:1px solid #D5D4CE;border-radius:6px;background:#F2F0EB;color:#000E3A;font:600 11px Inter,sans-serif;cursor:pointer}
+.account-manage-actions{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1.2fr .8fr .8fr;align-items:stretch;gap:0;margin:10px 0 0;border-top:1px solid #D5D4CE}
+.account-manage-actions:has(.rbtn){grid-template-columns:1.1fr 1.1fr .7fr .7fr 1fr}
+.account-manage-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:40px;min-height:40px;padding:0 4px;border:0;border-bottom:1px solid #D5D4CE;border-radius:0!important;background:#fff;color:#102359;font:600 11px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.account-manage-actions button+button{border-left:1px solid #D5D4CE}
 .account-manage-actions button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.account-manage-actions button.account-order-button{width:28px;min-width:28px;height:28px;min-height:28px;padding:0}
+.account-manage-actions button.account-order-button{width:auto;min-width:0;height:40px;min-height:40px;padding:0 3px}
 .account-manage-actions button:disabled{opacity:.45;cursor:default}
-.account-manage-actions button.rbtn{color:#93000A;background:#FFF3F1}
-@media(max-width:380px){.accounts-manager-card{padding:13px}.account-manage-row{gap:0 8px}.account-manage-info strong{font-size:13px}.account-manage-actions{gap:5px}.account-manage-actions button{padding:0 7px}}
+.account-manage-actions button.rbtn{min-height:40px;border-radius:0!important;color:#93000A;background:#FFDAD6;font-size:11px!important}
+@media(max-width:380px){.accounts-manager-card{padding:13px}.account-manage-row{gap:0 8px}.account-manage-info strong{font-size:13px}.account-manage-actions button{gap:3px;padding:0 3px;font-size:10px}.account-manage-actions button svg{width:14px;height:14px;flex-basis:14px}}
 .reminder-manager-page{display:grid;gap:12px;min-width:0}
 .reminder-manager-card{min-width:0;padding:16px;border:1px solid #D5D4CE;border-radius:24px;background:#fff;box-shadow:0 2px 8px rgba(16,35,89,.05)}
 .reminder-setup-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:0 0 12px;border-bottom:1px solid #D5D4CE}
@@ -3993,7 +4000,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .reminder-form .reminder-title{grid-column:1/-1}
 .reminder-form input,.reminder-form select{width:100%;min-width:0;min-height:46px;margin:0;padding:0 12px;border:1px solid #D5D4CE;border-radius:12px;background:#F2F0EB;color:#1B2333;font:500 14px 'Instrument Sans',Inter,sans-serif;outline:none}
 .reminder-form input:focus,.reminder-form select:focus{border-color:#102359;box-shadow:0 0 0 3px rgba(16,35,89,.12)}
-.reminder-form select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23102359' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.reminder-form select{appearance:none;padding-right:36px}
 .reminder-date-picker{position:relative;min-width:0}
 .reminder-date-picker .date-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:0 12px;border:1px solid #D5D4CE;border-radius:12px;background:#F2F0EB;color:#102359;font:600 14px 'Instrument Sans',Inter,sans-serif;text-align:left;cursor:pointer}
 .reminder-date-picker .date-picker-trigger svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -4002,22 +4009,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .reminder-entry-fields label{grid-column:auto}
 .reminder-form-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:2px}
 .reminder-form-actions .reminder-add-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 14px;border:0;border-radius:18px;background:#006D39;color:#fff;font:700 15px 'Instrument Sans',Inter,sans-serif;cursor:pointer}
-.reminder-form-actions .reminder-add-button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reminder-form-actions .reminder-add-button svg{width:19px;height:19px;fill:currentColor;stroke:none}
 .reminder-form-actions #reminderCancelBtn[hidden]{display:none}
 .reminder-saved-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:14px 0 5px;border-top:1px solid #D5D4CE;color:#000E3A}
 .reminder-saved-head strong{font-size:11px;letter-spacing:.07em}
 .reminder-saved-head span{padding:4px 9px;border-radius:999px;background:#F2F0EB;color:#45464F;font-size:11px;font-weight:600}
+.reminder-scheduled-card{margin-top:16px;overflow:hidden;border:1px solid #D5D4CE;border-radius:20px;background:#fff;box-shadow:0 2px 8px rgba(16,35,89,.06)}
+.reminder-scheduled-card .reminder-saved-head{margin:0;padding:10px 14px;border:0;border-radius:0;background:rgba(242,240,235,.4)}
+.reminder-scheduled-card .reminder-saved-head strong{color:#102359;font-size:12px;letter-spacing:.08em}
+.reminder-scheduled-card .reminder-saved-head span{padding:3px 10px;border:1px solid #D5D4CE;background:#fff;font-variant-numeric:tabular-nums}
+.settings-reminder-item{border-top:1px solid #D5D4CE}
+.settings-reminder-content{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px}
+.settings-reminder-content .reminder-status-icon{width:40px;height:40px;border-radius:50%!important;background:rgba(226,225,237,.5);color:#102359}
+.settings-reminder-title{display:flex;align-items:center;gap:7px;min-width:0;color:#102359;font-size:15px;font-weight:650}
+.settings-reminder-schedule{display:block;margin-top:3px;color:#5B6577;font-size:13px;font-variant-numeric:tabular-nums}
+.settings-reminder-summary{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.settings-reminder-amount{color:#102359;font:600 18px Alata,'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.settings-reminder-status{padding:2px 8px;border-radius:999px;background:rgba(226,225,237,.5);color:#102359;font-size:10px;font-weight:650;white-space:nowrap}
+.settings-reminder-status.overdue{background:#FFDAD6;color:#93000A}
+.settings-reminder-actions{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;height:40px;border-top:1px solid #D5D4CE}
+.settings-reminder-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:40px;padding:0 5px;border:0;border-bottom:1px solid #D5D4CE;border-radius:0;background:#fff;color:#102359;font:600 11px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.settings-reminder-actions button+button{border-left:1px solid #D5D4CE}
+.settings-reminder-actions button svg{width:15px;height:15px;flex:0 0 15px}
+.settings-reminder-actions .mark-paid{background:#E8F5EE;color:#005229}
+.settings-reminder-actions .delete-reminder{background:#FFDAD6;color:#93000A}
+.settings-reminder-empty{padding:14px;color:#5B6577;font-size:13px}
 .reminder-row{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:0 10px;padding:12px 0;border-bottom:1px solid #D5D4CE}
 .reminder-row:last-child{border-bottom:0;padding-bottom:2px}
 .reminder-status-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#DCE1FF;color:#000E3A}
 .reminder-status-icon.overdue{background:#FFDAD6;color:#93000A}
-.reminder-status-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reminder-status-icon svg{width:20px;height:20px;fill:currentColor;stroke:none}
 .reminder-row-main{display:flex;flex-direction:column;gap:4px;min-width:0;overflow:visible}
 .reminder-row-main strong{display:flex;align-items:center;gap:6px;min-width:0;color:#000E3A;font-size:14px;overflow-wrap:anywhere}
 .reminder-status-pill{flex:0 0 auto;padding:3px 8px;border-radius:999px;background:#DCE1FF;color:#000E3A;font-size:10px;font-weight:700}
 .reminder-status-pill.overdue{background:#FFDAD6;color:#93000A}
-#v-dash .home-reminders-card{background:#E6E6FA;border-color:#D5D4CE}
-#v-dash .home-reminders-card>.section-title{background:#E6E6FA;border-color:#D5D4CE}
+#v-dash .home-reminders-card{background:#fff;border-color:#D5D4CE}
+#v-dash .home-reminders-card>.section-title{background:#EEF1F8;border-color:#D5D4CE}
 #v-dash .home-reminders-card>.section-title h2{color:#102359}
 #v-dash .hero-metric-card:first-child .value{color:#8FE0B8!important}
 #v-dash .hero-metric-card:nth-child(2) .value{color:#FFB4A2!important}
@@ -4027,6 +4054,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-dash .home-reminder-inline-actions{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
 #v-dash .home-reminder-inline-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 8px;border:1px solid #C6E7D2;border-radius:6px;background:#E8F5EE;color:#005229;font:600 11px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
 #v-dash .home-reminder-inline-actions button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#v-dash .home-reminder-inline-actions .skip-reminder{border-color:#D5D4CE;background:#fff;color:#102359}
 .reminder-row-main>span{color:#5B6577;font-size:11px;font-variant-numeric:tabular-nums}
 .reminder-row-actions{grid-column:2;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:8px}
 .reminder-row-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 8px;border:1px solid #D5D4CE;border-radius:6px;background:#F2F0EB;color:#1B1B1F;font:600 11px 'Instrument Sans',Inter,sans-serif;cursor:pointer}
@@ -4037,7 +4065,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #reminderSetupPanel .reminder-overdue{display:none}
 @media(max-width:380px){.reminder-manager-card{padding:13px}.reminder-row-actions{gap:4px}.reminder-row-actions button{padding:0 6px;font-size:10px}}
 #wrap .dash-balance-value,#wrap .hero-metric-card .value,#wrap .today-spent-value,#wrap .account-total strong,#wrap .account-card-amount,#wrap .account-list-amount,#wrap .account-manage-balance,#wrap .budget-gauge-value,#wrap .calendar-amt,#wrap .top-item-price,#wrap .bulk-price,#wrap .bulk-grocery-total,#wrap .grocery-current-price,#wrap .grocery-price-unit,#wrap .grocery-trend,#wrap .grocery-history-row strong,#wrap .grocery-store-row strong,#wrap .insights-stat .value,#wrap .insights-pay-amt,#wrap .insights-donut-amount,#wrap .session-tx-amount,#wrap .tbar .amt,#wrap .tx-detail-total,#wrap .tx-detail-item-amount,#wrap .report-category-row strong,#wrap .report-account-row b{font-family:Alata,'Instrument Sans',sans-serif!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
-#wrap .budget-gauge-stat strong,#wrap .category-manager-total>b,#wrap .grocery-alert-row strong,#wrap .grocery-trend-summary strong,#wrap .grocery-list-price,#wrap .overview-transaction>b,#wrap .favorite-row-main .favorite-amount,#wrap .calendar-day-meta strong,#wrap .mc .v,#wrap .insights-donut-amount strong,#wrap .inline-money-value,#wrap [style*="font-size:17px"][style*="font-weight:900"][style*="color:var(--"],#wrap [style*="font-size:18px"][style*="font-weight:900"][style*="color:var(--"],#wrap [style*="font-size:22px"][style*="font-weight:900"][style*="color:var(--"]{font-family:Alata,'Instrument Sans',sans-serif!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
+ #wrap .budget-gauge-stat strong,#wrap .category-manager-total>b,#wrap .grocery-alert-row strong,#wrap .grocery-trend-summary strong,#wrap .grocery-list-price,#wrap .overview-transaction>b,#wrap .favorite-row-main .favorite-amount,#wrap .calendar-day-meta strong,#wrap .mc .v,#wrap .insights-donut-amount strong,#wrap .inline-money-value,#wrap [style*="font-size:17px"][style*="font-weight:900"][style*="color:var(--"],#wrap [style*="font-size:18px"][style*="font-weight:900"][style*="color:var(--"],#wrap [style*="font-size:22px"][style*="font-weight:900"][style*="color:var(--"]{font-family:Alata,'Instrument Sans',sans-serif!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
+ #wrap input[data-money-input],#wrap .category-manager-limit input{font-family:Alata,'Instrument Sans',sans-serif!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
 #wrap input[type="number"],#wrap input[type="date"],#wrap input[type="time"],#wrap input[type="datetime-local"],#wrap .date-picker-trigger,#wrap .date-picker-head strong,#wrap .date-picker-day,#wrap .time-picker-trigger-label,#wrap .time-picker-option{font-family:Alata,'Instrument Sans',sans-serif!important;font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
 #wrap .add-money-input input,#wrap .bulk-price,#wrap .dash-budget-inputs input,#wrap #binput,#wrap #reminderAmount,#wrap #accountOpening,#wrap input[data-budget-path]{font-weight:700!important}
 
@@ -4067,36 +4096,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #setup .wl-btn-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px}
 #setup .wl-btn-primary .wl-btn-icon{background:rgba(255,255,255,.15);color:#fff}
 #setup .wl-btn-secondary .wl-btn-icon{background:#E2E1ED;color:#102359}
-#setup .wl-btn-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#setup .wl-btn-icon svg{width:22px;height:22px;fill:currentColor;stroke:none}
 #setup .wl-btn-text{gap:2px}
 #setup .wl-btn-title{font-size:15px;line-height:1.2}
 #setup .wl-btn-desc{font-size:12px;line-height:1.3}
 #setup .wl-btn-primary .wl-btn-desc{color:rgba(255,255,255,.86)}
 #setup .wl-btn-secondary .wl-btn-desc{color:#5B6577}
-#setup .wl-btn-go{width:20px;height:20px;opacity:.95;color:currentColor;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#setup .wl-btn-go{width:20px;height:20px;opacity:.95;color:currentColor;fill:currentColor;stroke:none}
 #setup .wl-points{gap:15px;padding:0 2px}
 #setup .wl-point{align-items:center;gap:12px}
 #setup .wl-point-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#E3F2EA;color:#006D39}
 #setup .wl-point:nth-child(2) .wl-point-icon{background:#E4ECFB;color:#2457C5}
 #setup .wl-point:nth-child(3) .wl-point-icon{background:#E2E1ED;color:#102359}
-#setup .wl-point-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#setup .wl-point-icon svg{width:21px;height:21px;fill:currentColor;stroke:none}
 #setup .wl-point-copy{gap:3px;padding:0}
 #setup .wl-point-copy strong{font:600 15px/1.25 'Instrument Sans',Inter,sans-serif;color:#1B2333}
 #setup .wl-point-copy small{font:400 12.5px/1.4 'Instrument Sans',Inter,sans-serif;color:#5B6577}
 #setup .wl-note{align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid #EBD79B;border-radius:12px;background:#FBF0D2;color:#6B5A1E;font:400 12.5px/1.45 'Instrument Sans',Inter,sans-serif}
-#setup .wl-note svg{display:block;flex:0 0 19px;width:19px;height:19px;margin-top:1px;fill:none;stroke:#8A6B19;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#setup .wl-note svg{display:block;flex:0 0 19px;width:19px;height:19px;margin-top:1px;fill:#8A6B19;stroke:none}
 #setup .wl-note strong{color:#6B5A1E;font-weight:700}
 #wrap>.topbar .brand-rupee{display:grid;place-items:center;overflow:hidden;background:#fff!important;color:#102359!important}
 #wrap>.topbar .brand-rupee img{display:block;width:88%;height:88%;object-fit:contain}
 #wrap>.topbar.home-header .brand-rupee{border-radius:12px!important}
-.settings-about-brand{display:grid!important;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:3px;border-radius:11px!important;background:#fff!important;color:#102359!important}
+.settings-about-brand{box-sizing:border-box;display:grid!important;place-items:center;flex:0 0 38px;width:38px;height:38px;padding:3px;border:1px solid #D5D4CE;border-radius:11px!important;background:#fff!important;color:#102359!important}
 .settings-about-brand img,.settings-subpage-brand img{display:block;width:100%;height:100%;object-fit:contain}
 .settings-subpage-brand{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:2px;border-radius:10px;background:#fff}
 #wrap .pb .pf,#wrap .insights-pay-fill,#wrap .dash-budget-progress-track span,#wrap .grocery-store-bar i,#wrap .report-person-bar i{background:#006D39!important;background-image:none!important}
 #wrap .budget-gauge-progress{stroke:#006D39!important}
 #wrap .grocery-trend.down,#wrap .grocery-store-row.cheapest{color:#006D39}
 #catMgrMod{padding:0;align-items:center;background:rgba(16,35,89,.42)}
-#catMgrMod .category-manager-sheet{display:flex;flex-direction:column;gap:12px;width:min(100%,520px);max-height:min(94dvh,900px);overflow:auto;padding:12px 14px 18px;border:1px solid #D5D4CE;border-radius:22px;background:#F7F6F2;color:#1B2333}
+#catMgrMod .category-manager-sheet{display:flex;flex-direction:column;gap:12px;width:min(100%,480px);max-height:min(94dvh,900px);overflow:auto;padding:12px 18px 18px;border:1px solid #D5D4CE;border-radius:22px;background:#F7F6F2;color:#1B2333}
 .category-manager-page-header{position:sticky;top:-12px;z-index:5;display:flex;align-items:center;gap:10px;min-height:54px;margin:-12px -14px 0;padding:8px 12px;border-radius:15px 15px 12px 12px;background:#102359;color:#fff;box-shadow:0 2px 6px rgba(16,35,89,.12)}
 .category-manager-page-header button{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.15);color:#fff}
 .category-manager-page-header button svg,.category-manager-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -4143,20 +4172,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .category-manager-save svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){#catMgrMod{align-items:flex-end}#catMgrMod .category-manager-sheet{width:100%;max-height:95dvh;border-radius:22px 22px 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 #catMgrMod{align-items:stretch!important;justify-content:center!important;padding:0!important;background:#F7F6F2!important;backdrop-filter:none!important}
-#catMgrMod .category-manager-sheet{box-sizing:border-box;flex:0 1 560px;width:min(100%,560px)!important;max-width:560px!important;height:100dvh;max-height:100dvh!important;margin:0 auto;overflow-y:auto;border:0;border-radius:0;padding:12px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:none}
+#catMgrMod .category-manager-sheet{box-sizing:border-box;flex:0 1 480px;width:min(100%,480px)!important;max-width:480px!important;height:100dvh;max-height:100dvh!important;margin:0 auto;overflow-y:auto;border:0;border-radius:0;padding:12px 18px calc(16px + env(safe-area-inset-bottom));box-shadow:none}
+@media(max-width:420px){#catMgrMod .category-manager-sheet{padding-left:12px;padding-right:12px}}
 #catMgrMod .category-manager-page-header{top:0;margin:0;border-radius:15px}
+#catMgrMod .category-manager-intro-heading{display:none}
+#catMgrMod .category-manager-intro p{margin-top:0}
 @media(min-width:600px){#setup{border-radius:22px;box-shadow:0 12px 32px rgba(16,35,89,.1)}}
 @media(max-width:360px){#setup .wl-hero{padding-right:13px;padding-left:13px}#setup .wl-hero-main{grid-template-columns:minmax(0,1fr) 72px;gap:8px}#setup .wl-emblem-card{width:72px;height:72px}#setup .wl-title{font-size:24px}#setup .wl-sheet{padding-right:14px;padding-left:14px}#setup .wl-btn{gap:8px;padding-right:9px;padding-left:9px}#setup .wl-btn-title{font-size:14px}#setup .wl-btn-desc{font-size:11.5px}}
 #v-ins .more-footer{display:flex;justify-content:center;margin-top:4px;padding:12px 0 2px;border:0;border-top:1px solid #D5D4CE;border-radius:0;background:transparent;box-shadow:none}
 #v-ins .more-footer .built-with-line{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:0;padding:8px 13px;border:1px solid #D5D4CE;border-radius:999px;background:#F2F0EB;color:#45464F;font:500 12px/1.2 'Instrument Sans',Inter,sans-serif}
 #v-ins .more-footer .built-with-line .material-symbols-rounded{color:#B3361B;font-size:16px}
+#v-ins .more-footer .built-with-line [data-icon="favorite_filled"]{width:16px;height:16px;flex:0 0 16px;color:#B3361B}
 #v-ins .more-footer .visira-brand{color:#102359;font:700 13px/1 Alata,'Instrument Sans',sans-serif;letter-spacing:.06em}
 #v-ins .settings-data-panel .more-item{padding:8px 0;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 .category-manager-total{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:11px 12px;border:1px solid #E5E3DD;border-radius:13px;background:#F2F0EB}
 .category-manager-total>span{display:grid;gap:3px}
 .category-manager-total strong{color:#1B2333;font:600 13px 'Instrument Sans',Inter,sans-serif}
 .category-manager-total small{color:#5B6577;font:400 11px 'Instrument Sans',Inter,sans-serif}
-.category-manager-total>b{color:#102359;font:700 18px 'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.category-manager-total>b{color:#102359;font:700 18px Alata,'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .category-manager-field-head{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px;margin:3px 0 6px;color:#5B6577;font:600 10px 'Instrument Sans',Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .category-manager-field-head>span{text-align:center}
 .category-manager-category-row{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:8px}
@@ -4164,7 +4197,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .category-manager-limit{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;height:44px;padding:0 10px;border:1px solid #D5D4CE;border-radius:11px;background:#fff;color:#5B6577}
 .category-manager-limit:focus-within,.category-manager-sub-name:focus-within{border-color:#006D39;box-shadow:0 0 0 2px rgba(0,109,57,.1)}
 .category-manager-limit>span{flex:0 0 auto;color:#5B6577;font:600 13px 'Instrument Sans',Inter,sans-serif}
-.category-manager-limit input{box-sizing:border-box;width:100%;min-width:0;height:40px;padding:0;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#102359;text-align:right;font:500 12px 'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
+.category-manager-limit input{box-sizing:border-box;width:100%;min-width:0;height:40px;padding:0;border:0!important;border-radius:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;color:#102359;text-align:right;font:500 12px Alata,'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums}
 .category-manager-limit input::placeholder{color:#8B8D98}
 .category-inline-list{display:grid;gap:7px;overflow:visible;border:0;border-radius:0;background:transparent}
 .category-manager-sub-row{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:8px;min-width:0}
@@ -4182,7 +4215,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:380px){.category-manager-field-head,.category-manager-category-row,.category-manager-sub-row{grid-template-columns:minmax(0,1fr) 102px;gap:6px}.category-manager-sub-row.nested{margin-left:7px}.category-manager-limit{padding:0 6px}}
 
 #wrap:has(#v-add.on)>.page-context-header{position:sticky;top:0;z-index:40}
+#v-add .add-shell,#v-add .add-panel,#v-add #addFormPanel,#v-add #expDrillDown,#v-add #expForm,#v-add #expFormFields{width:100%;min-width:0;max-width:100%}
 #v-add #addFormPanel{padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#v-add #expDrillDown{min-width:0;padding-inline:14px}
+#v-add #expBreadcrumb{min-width:0;margin-inline:14px}
 #v-add #expForm{padding:14px;border:1px solid #E2E6DF;border-radius:18px;background:#fff;box-shadow:none}
 #v-add #expFormFields{display:grid;gap:12px;min-width:0}
 #v-add .add-field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
@@ -4238,10 +4274,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-add #expSaveBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 17px;border:0;border-radius:16px;background:#07804A;color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
 #v-add #expSaveBtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:380px){#v-add #expForm{padding:11px}#v-add .dt-grid{gap:7px}#v-add .bulk-grocery-row{grid-template-columns:repeat(3,minmax(0,1fr)) 30px;gap:6px;padding:6px}#v-add .bulk-grocery-row .bulk-row-remove{width:30px}#v-add .bulk-grocery-row input,#v-add .bulk-grocery-row select{padding:7px 6px;font-size:13px}}
-#v-ins .settings-subpage>.csv-export-card{display:block;margin:0 14px;padding:0;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow);overflow:visible}
+#v-ins .settings-subpage>.csv-export-card{display:block;margin:0;padding:0;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow);overflow:visible}
 #v-ins .csv-export-header{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--border);border-radius:var(--radius-xl) var(--radius-xl) 0 0;background:color-mix(in srgb,var(--primary-soft) 60%,transparent);color:var(--primary)}
 #v-ins .csv-export-header-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--surface)}
 #v-ins .csv-export-header-icon .settings-symbol-svg{width:18px;height:18px}
+#v-ins .csv-export-header-icon>span.settings-symbol-svg{display:grid;place-items:center}
+#v-ins .csv-export-header-icon .mn-inline-icon{display:block;width:18px;height:18px;vertical-align:middle}
 #v-ins .csv-export-header strong{font-family:Alata,'Instrument Sans',sans-serif;font-size:16px;font-weight:400}
 #v-ins .csv-export-rows>div+div,#v-ins .csv-export-rows>fieldset{border-top:1px solid var(--border)}
 #v-ins .csv-export-period-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}
@@ -4249,7 +4287,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-ins .csv-export-period-label svg,#v-ins .csv-export-filter-field>span:first-child svg{flex:0 0 18px;width:18px;height:18px;fill:var(--primary)}
 #v-ins .csv-export-select-wrap{position:relative;display:block;min-width:0}
 #v-ins .csv-export-select-wrap select{display:block;width:100%;min-width:0;height:36px;appearance:none;padding:0 32px 0 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);color:var(--text-primary);font:600 13px 'Instrument Sans',sans-serif;outline:none}
-#v-ins .csv-export-select-wrap>svg{position:absolute;top:50%;right:9px;width:16px;height:16px;transform:translateY(-50%);fill:var(--text-secondary);pointer-events:none}
+#v-ins .csv-export-select-wrap>.material-symbols-rounded{position:absolute;top:50%;right:9px;display:grid;place-items:center;transform:translateY(-50%);color:#102359;pointer-events:none}
+#v-ins .csv-export-select-wrap>.material-symbols-rounded>.mn-inline-icon{width:18px;height:18px}
+#wrap .select-icon-wrap{position:relative;display:block;width:100%;min-width:0}
+#wrap .select-icon-wrap.compact{display:inline-block;width:auto;max-width:100%}
+#wrap .select-icon-wrap>select{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;padding-right:36px!important}
+#wrap .select-icon-wrap>.mn-inline-icon{position:absolute;top:50%;right:10px;width:18px;height:18px;transform:translateY(-50%);color:#102359;pointer-events:none}
 #v-ins .csv-export-period-row>.csv-export-select-wrap{width:min(58%,220px)}
 #v-ins .csv-export-custom-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 14px 10px}
 #v-ins .csv-export-custom-range[hidden]{display:none!important}
@@ -4258,7 +4301,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-ins .csv-export-date-picker .date-picker-trigger{height:36px;min-height:36px;padding:0 8px;border-radius:var(--radius-md);font:500 12px 'Spline Sans Mono',monospace;font-variant-numeric:tabular-nums}
 #v-ins .csv-export-date-picker .date-picker-trigger .material-symbols-rounded{font-size:17px}
 #v-ins .csv-export-date-picker .date-picker-popover{z-index:150}
-#v-ins .csv-export-date-picker:last-child .date-picker-popover{left:auto;right:0}
+#v-ins #csvExportEndPicker{left:auto;right:0}
 #v-ins .csv-export-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 #v-ins .csv-export-filter-field{display:grid;gap:7px;min-width:0;padding:10px 14px}
 #v-ins .csv-export-filter-field+.csv-export-filter-field{border-left:1px solid var(--border)}
@@ -4281,8 +4324,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-ins .csv-export-submit svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:360px){#v-ins .csv-export-filter-field{padding-right:10px;padding-left:10px}#v-ins .csv-export-type{gap:5px;padding-right:9px;padding-left:9px}#v-ins .csv-export-footer{gap:8px;padding-right:10px;padding-left:10px}#v-ins .csv-export-submit{min-width:116px;padding:8px 10px}}
 #v-list #sub-cal .calendar-day{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;appearance:none}
-#v-list #sub-cal .calendar-day.today{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--surface)}
+#v-list #sub-cal .calendar-day.today,#v-list #sub-cal .calendar-day.selected{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--surface)}
+#v-list #sub-cal #calendarDeleteDayBtn[hidden]{display:none!important}
 #v-list #sub-cal .calendar-day:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:50%}
+#wrap :is(.icon-badge,.tool-icon,.banner-icon,.home-mini-icon,.home-section-icon,.hero-metric-icon,.settings-navigation-icon,.backup-section-header-badge,.backup-action-icon,.more-section-icon,.more-row-icon,.csv-export-header-icon,.add-title-icon,.add-option-icon,.category-icon,.category-editor-icon,.category-inline-icon,.session-tx-icon,.session-tx-account-icon,.account-heading-icon,.account-list-icon,.account-manage-icon,.reminder-status-icon,.tx-detail-icon,.grocery-icon,.wl-btn-icon,.wl-point-icon,.qicon),#setup :is(.wl-btn-icon,.wl-point-icon){border-radius:28%!important}
+#wrap .settings-reminder-content .reminder-status-icon{border-radius:50%!important}
+#wrap .settings-reminder-content .reminder-status-icon.overdue{background:#FFDAD6;color:#93000A}
 </style>
 </head>
 <body>
@@ -4302,7 +4349,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   <section class="wl-sheet" aria-label="Get started">
     <div class="wl-actions" id="welcomeChoices">
       <button type="button" id="welcomeStartFreshBtn" class="wl-btn wl-btn-primary">
-        <span class="wl-btn-icon"><svg data-icon="add" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
+        <span class="wl-btn-icon"><svg data-icon="add_circle" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
         <span class="wl-btn-text">
           <span class="wl-btn-title">Start fresh</span>
           <span class="wl-btn-desc">Set up a new private tracker</span>
@@ -4325,11 +4372,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
         <span class="wl-point-copy"><strong>Private by design</strong><small>No account, no tracking. Your data stays on this device.</small></span>
       </li>
       <li class="wl-point">
-        <span class="wl-point-icon"><svg data-icon="monitoring" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
+        <span class="wl-point-icon"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span></span>
         <span class="wl-point-copy"><strong>Monthly insights</strong><small>See where your money goes, month by month.</small></span>
       </li>
       <li class="wl-point">
-        <span class="wl-point-icon"><svg data-icon="wallet" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
+        <span class="wl-point-icon"><span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span></span>
         <span class="wl-point-copy"><strong>Everything in one place</strong><small>Groceries, bills, income and transfers together.</small></span>
       </li>
     </ul>
@@ -4340,8 +4387,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 <div id="wrap" class="home-active" style="display:none">
   <header class="page-context-header" id="pageContextHeader" hidden>
-    <button type="button" onclick="goBackFromPageHeader()" aria-label="Back"><svg data-icon="arrow_back" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
-    <h1 class="page-context-title" id="pageContextTitle">Reports</h1>
+    <button type="button" id="pageContextBackButton" onclick="goBackFromPageHeader()" aria-label="Back"><svg id="pageContextBackIcon" data-icon="arrow_back" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+    <div class="page-context-copy"><h1 class="page-context-title" id="pageContextTitle">Reports</h1><p class="page-context-subtitle" id="pageContextSubtitle" hidden></p></div>
   </header>
   <div class="topbar home-header">
     <div class="brand-row">
@@ -4487,13 +4534,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
       <section class="account-summary" aria-label="Account activity for selected month">
         <div id="accountSetupBanner" class="info-surface" hidden><strong>Set opening balances</strong><p class="small-note">Enter balances from before your recorded transactions, not today’s balance.</p><button type="button" class="obtn" onclick="openAccountsManager()">Open accounts</button><button type="button" class="sbtn" onclick="dismissAccountSetup()">Dismiss</button></div>
-        <div class="account-summary-head"><span class="material-symbols-rounded account-heading-icon" aria-hidden="true">account_balance</span><h2>Account Activity</h2><span class="account-month-pill"><span id="accountActivityMonth">Dec 2026</span><span aria-hidden="true">⌄</span></span></div>
+        <div class="account-summary-head"><span class="material-symbols-rounded account-heading-icon" aria-hidden="true">account_balance</span><h2>Account Activity</h2><span class="account-month-pill"><span id="accountActivityMonth">Dec 2026</span></span></div>
         <div class="account-totals"><div class="account-total"><span class="material-symbols-rounded" aria-hidden="true">trending_up</span><div><span>Cash and bank</span><strong id="accountCashBank">₹0</strong></div></div><div class="account-total credit"><span class="material-symbols-rounded" aria-hidden="true">credit_card</span><div><span>Credit Card</span><strong id="accountCreditOwed">₹0</strong></div></div></div>
         <p id="accountUnspecifiedNote" class="small-note" hidden></p><p id="accountLegacyUpiNote" class="small-note" hidden>Older UPI accounts remain separate. Review them in Settings to avoid counting the same bank balance twice.</p><div class="account-list" id="accountCards"></div>
       </section>
 
       <div class="card home-reminders-card" id="homeReminderPanel" hidden>
-        <div class="section-title" style="margin-top:0"><h2><span class="home-section-icon"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span></span>Scheduled Reminders</h2></div>
+        <div class="section-title" style="margin-top:0"><h2><span class="home-section-icon"><span class="material-symbols-rounded" aria-hidden="true">notifications_active</span></span>Scheduled Reminders</h2></div>
         <div id="homeReminderList" aria-live="polite"></div>
       </div>
 
@@ -4530,14 +4577,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   <div class="view" id="v-add">
     <div class="add-shell">
       <div id="editBanner" class="add-edit-banner">
-        <span>Editing purchase</span>
+        <span class="add-edit-status"><i class="add-edit-status-dot" aria-hidden="true"></i><span id="editBannerLabel">Editing purchase</span></span>
         <div class="add-edit-actions">
-          <button type="button" id="editChangeCategoryBtn" class="sbtn add-edit-change" onclick="changeEntryCategory()" style="font-size:11px;padding:6px 10px">Change Category</button>
-          <button type="button" class="sbtn" onclick="cancelEdit()" style="font-size:11px;padding:6px 10px">Cancel</button>
+          <button type="button" id="editChangeCategoryBtn" class="sbtn add-edit-change" onclick="changeEntryCategory()">Change Category</button>
+          <button type="button" class="sbtn add-edit-cancel" onclick="cancelEdit()">Cancel</button>
         </div>
       </div>
 
-<div class="add-favorites-row add-header-actions" id="addFavoritesRow"><button type="button" class="add-header-action" id="openAddCategoryLimits" onclick="openCategoriesManager()">${iconHtml('tune')}<span>Category &amp; Limits</span></button><button type="button" class="view-favorites-btn add-header-action" id="viewFavoritesBtn" onclick="openFavoritesList()">${iconHtml('favorite')}<span>Favourites</span></button></div>
+<div class="add-favorites-row add-header-actions" id="addFavoritesRow"><button type="button" class="add-header-action" id="openAddCategoryLimits" onclick="openCategoriesManager()"><span class="material-symbols-rounded" aria-hidden="true">tune</span><span>Category &amp; Limits</span></button><button type="button" class="view-favorites-btn add-header-action" id="viewFavoritesBtn" onclick="openFavoritesList()"><span class="material-symbols-rounded" aria-hidden="true">favorite</span><span>Favourites</span></button></div>
 
       <div class="add-panel" id="addMainPanel">
         <div class="subtabs" style="margin:14px 0">
@@ -4624,40 +4671,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
       </div>
 
       <div id="sub-cal" style="display:none">
+        <div class="calendar-head">
+          <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Previous month"><svg class="material-symbols-rounded" data-icon="chevron_backward" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+          <div><strong id="calTitle">December 2026</strong><span id="calCount">0 transactions</span></div>
+          <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Next month"><svg class="material-symbols-rounded" data-icon="chevron_forward" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+        </div>
         <div class="tx-panel">
           <div class="section-title calendar-panel-head" style="margin-top:0">
             <h2>Calendar View</h2>
             <div class="calendar-tools">
-              <button class="obtn" onclick="clearCalendarSelection()">Clear</button>
+              <button class="rbtn" id="calendarDeleteDayBtn" onclick="deleteCalendarDay()" hidden>Delete Day</button>
               <button class="rbtn" style="padding:9px 14px;font-size:12px" onclick="deleteCalendarMonth()">Delete Month</button>
             </div>
           </div>
           <div class="calendar-shell" id="calendarSection">
-            <div class="calendar-head">
-              <button type="button" onclick="shiftCalendarMonth(-1)" aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward</span></button>
-              <div><strong id="calTitle">December 2026</strong><span id="calCount">0 transactions</span></div>
-              <button type="button" onclick="shiftCalendarMonth(1)" aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward</span></button>
-            </div>
             <div class="calendar-weekdays">
               <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
             </div>
             <div class="calendar-grid" id="calendarGrid"></div>
-            <div id="calendarDayPanel">
-              <div class="calendar-empty" id="calendarDayEmpty">Tap a date to see that day's transactions.</div>
-              <div id="calendarDayContent" style="display:none">
-                <div class="calendar-day-meta">
-                  <div>
-                    <strong id="calendarDayTitle">Selected Day</strong>
-                    <span id="calendarDayCount">0 transactions</span>
-                  </div>
-                  <div class="calendar-tools">
-                    <button class="sbtn" style="padding:8px 12px;font-size:12px" onclick="clearCalendarSelection()">Clear</button>
-                    <button class="rbtn" style="padding:8px 12px;font-size:12px" onclick="deleteCalendarDay()">Delete Day</button>
-                  </div>
-                </div>
-                <div class="calendar-day-list" id="calendarDayTransactions"></div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -4842,7 +4873,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
           </div>
           <div class="more-item settings-install-row"><span class="more-row-icon material-symbols-rounded" aria-hidden="true">download</span><div class="more-item-main"><strong>Install MoneyNest</strong><span>Add this app to this device for quick access.</span></div><button id="installBtn" class="obtn settings-install-button">Install App</button></div>
           <div class="more-item">
-            <span class="more-row-icon"><svg class="settings-symbol-svg" data-icon="phone_iphone" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
+            <span class="more-row-icon"><svg class="settings-symbol-svg" data-icon="mobile_2" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
             <div class="more-item-main">
               <strong>App Version</strong>
               <span>Current installed build for this device.</span>
@@ -4856,7 +4887,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
         <div class="more-section-title"><span class="material-symbols-rounded" aria-hidden="true">settings</span>Data &amp; Privacy</div>
         <div class="more-list">
           <div class="more-item">
-            <span class="more-row-icon material-symbols-rounded" aria-hidden="true">delete</span>
+            <span class="more-row-icon"><svg class="settings-symbol-svg" data-icon="delete_forever" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
             <div class="more-item-main">
               <strong>Clear Local Data</strong>
               <span>Remove MoneyNest data stored on this device. This cannot be undone.</span>
@@ -4866,7 +4897,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
         </div>
       </div>
 
-      <div class="more-footer"><strong class="built-with-line">Built with <span class="material-symbols-rounded fill" aria-hidden="true">favorite</span> by <span class="visira-brand">VISIRA</span></strong></div>
+      <div class="more-footer"><strong class="built-with-line">Built with <svg class="mn-inline-icon" data-icon="favorite_filled" viewBox="0 0 24 24" aria-hidden="true"></svg> by <span class="visira-brand">VISIRA</span></strong></div>
       </div>
       <section class="settings-subpage" id="deviceBackupPanel" aria-labelledby="deviceBackupTitle" hidden>
         <div class="settings-subpage-head">
@@ -4921,15 +4952,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
       <section class="accounts-manager-page" id="accountsPanel" aria-labelledby="accountsTitle" hidden>
         <div class="accounts-manager-card">
           <div class="accounts-manager-head"><h2 id="accountsTitle" tabindex="-1">Accounts</h2><button type="button" class="accounts-back-pill" onclick="closeAccountsManager()"><span class="settings-symbol-svg material-symbols-rounded" aria-hidden="true">chevron_left</span>Back</button></div>
-          <form class="account-manager-form" onsubmit="addAccount(event)">
+          <form class="account-manager-form" id="accountForm" onsubmit="addAccount(event)">
             <label>Account name<input id="accountName" class="fi" maxlength="80" required></label>
             <label>Type<select id="accountType" class="fi"><option value="cash">Cash</option><option value="bank">Account</option><option value="credit_card">Credit Card</option></select></label>
             <label>Opening balance (₹)<input id="accountOpening" class="fi" type="text" inputmode="decimal" data-money-input value="0" onblur="formatOpeningBalanceInput(this)" required></label>
             <p class="accounts-form-note">Enter the balance from before your recorded transactions. For a credit card, use a negative balance for money owed.</p>
-            <button type="submit" class="accounts-add-button"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Add account</button>
+            <div class="account-manager-form-actions"><button type="submit" class="accounts-add-button" id="accountSubmitBtn"><span class="material-symbols-rounded" aria-hidden="true">add_circle</span>Add account</button><button type="button" class="account-manager-cancel-button" id="accountCancelBtn" onclick="resetAccountEditor()" hidden>Cancel</button></div>
           </form>
-          <div class="accounts-saved-head"><strong>SAVED ACCOUNTS</strong><span id="accountManagerCount">0 total</span></div>
-          <div id="accountManagerList"></div>
+          <div class="accounts-saved-card"><div class="accounts-saved-head"><strong>SAVED ACCOUNTS</strong><span id="accountManagerCount">0 total</span></div>
+          <div id="accountManagerList"></div></div>
         </div>
       </section>
       <section class="reminder-manager-page" id="reminderSetupPanel" aria-labelledby="reminderSetupTitle" hidden>
@@ -4941,16 +4972,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
           <label>Next due date<div class="reminder-date-picker"><input id="reminderDate" type="hidden"><button type="button" class="date-picker-trigger" id="reminderDatePickerTrigger" aria-label="Choose due date" aria-haspopup="dialog" aria-expanded="false" aria-controls="reminderDatePicker" onclick="toggleReminderDatePicker()"><span id="reminderDatePickerValue">Choose date</span><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span></button><div class="date-picker-popover" id="reminderDatePicker" role="dialog" aria-label="Choose due date" hidden></div></div></label>
           <label>Repeats<select id="reminderFrequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="half-yearly">Half-yearly</option><option value="yearly">Yearly</option></select></label>
           <label class="reminder-title">Type<select id="reminderKind" onchange="toggleReminderEntryFields()"><option value="">Reminder only</option><option value="expense">Expense</option><option value="income">Income</option><option value="transfer">Transfer</option></select></label>
+          <label class="reminder-title">Amount (₹)<input id="reminderAmount" type="text" inputmode="decimal" data-money-input placeholder="Optional for reminders"></label>
           <div class="reminder-entry-fields reminder-title" id="reminderEntryFields" hidden>
-            <label>Amount (₹)<input id="reminderAmount" type="text" inputmode="decimal" data-money-input placeholder="0.00"></label>
             <label>Account<select id="reminderAccount"></select></label>
             <label id="reminderToAccountWrap" hidden>To account<select id="reminderToAccount"></select></label>
             <label id="reminderCategoryWrap">Category<select id="reminderCategory"></select></label>
           </div>
           <div class="reminder-form-actions"><button class="reminder-add-button" type="submit" id="reminderSaveBtn"><span class="material-symbols-rounded" aria-hidden="true">notifications_active</span>Add Reminder</button><button class="sbtn" type="button" id="reminderCancelBtn" onclick="resetReminderEditor()" hidden>Cancel</button></div>
         </form>
-        <div class="reminder-saved-head"><strong>SCHEDULED REMINDERS</strong><span id="reminderActiveCount">0 active</span></div>
-        <div id="reminderList" aria-live="polite"></div>
+        <div class="reminder-scheduled-card"><div class="reminder-saved-head"><strong>SCHEDULED REMINDERS</strong><span id="reminderActiveCount">0 active</span></div>
+        <div id="reminderList" aria-live="polite"></div></div>
         </div>
       </section>
     </div>
@@ -5000,7 +5031,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 <div class="overlay" id="catMgrMod" onclick="if(event.target===this)closeCategoriesManager()">
   <div class="sheet category-manager-sheet">
-    <header class="category-manager-page-header"><button type="button" onclick="closeCategoriesManager()" aria-label="Back to Settings"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></button><strong>Settings</strong></header>
+    <header class="category-manager-page-header"><button type="button" onclick="closeCategoriesManager()" aria-label="Back"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></button><strong>Categories &amp; Limits</strong></header>
     <section class="category-manager-intro"><div class="category-manager-intro-heading"><h2>Categories &amp; Limits</h2><button type="button" class="category-manager-back" onclick="closeCategoriesManager()"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>Back</button></div><p>Rename labels or set monthly caps per category and sub-category while keeping your saved data safe.</p><div class="category-manager-total"><span><strong>Total monthly limits</strong><small>Combined cap across categories</small></span><b id="categoryManagerTotal">₹0</b></div></section>
     <div id="catMgrFields" class="category-manager-groups"></div>
     <button class="gbtn category-manager-save" onclick="saveCategoryLabels()"><span class="material-symbols-rounded" aria-hidden="true">check_circle</span>Save Categories &amp; Limits</button>
@@ -5220,10 +5251,10 @@ let accounts=[{id:'account-bank',name:'Account',type:'bank',openingPaise:0,archi
 let addMode='expense',expState={l1:null,l2:null,l3:null};
 // Reference arrays for defaults so changes to STORES/PAYS propagate automatically
 let selSt=STORES[0],selPy=PAYS[1],groceryEntryMode='normal';
-let histSF='All',insightCategoryFilter=null,sessionCategoryFilter=null;
+let histSF='All',insightCategoryFilter=null,sessionCategoryFilter=null,sessionDateFilter=null;
 let reportsView='overview';
 let editingEntry=null,editingDraft=null,duplicatingEntry=false,favoriteSourceRecord=null;
-let editingReminderId=null;
+let editingReminderId=null,editingAccountId=null;
 let pendingRecurringReminderId=null;
 const PROFILE_NAME_KEY='gt_profile_name';
 const LAST_BACKUP_AT_KEY='gt_last_backup_at';
@@ -5401,10 +5432,23 @@ const curM=()=>mKey(new Date());
 const safeText=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function iconHtml(name,filled=false,extraClass=''){
   if(!name||name==='•') return '';
-  const cls=['material-symbols-rounded',filled?'fill':'',extraClass].filter(Boolean).join(' ');
+  const cls=['material-symbols-rounded',filled?'fill':'',name==='edit'?'mn-filled-edit':'',extraClass].filter(Boolean).join(' ');
   if(window.MoneyNestIcons.materialSvgPaths[name]) return `<svg class="${cls} mn-inline-icon" viewBox="0 0 24 24" aria-hidden="true">${window.MoneyNestIcons.materialSvgPaths[name]}</svg>`;
   if(!window.MoneyNestIcons.materialSymbolNames.includes(name)) return `<svg class="${cls} mn-inline-icon" viewBox="0 0 24 24" aria-hidden="true">${window.MoneyNestIcons.materialSvgPaths.fallback}</svg>`;
   return `<span class="${cls}">${name}</span>`;
+}
+function enhanceSelectDropdownIcons(root=document){
+  const selects=[];
+  if(root instanceof Element&&root.matches('select'))selects.push(root);
+  if(root.querySelectorAll)selects.push(...root.querySelectorAll('select'));
+  for(const select of selects){
+    if(select.closest('.csv-export-select-wrap')||select.parentElement?.classList.contains('select-icon-wrap'))continue;
+    const wrapper=document.createElement('span');
+    wrapper.className=`select-icon-wrap${select.closest('.account-filter')?' compact':''}`;
+    select.parentNode.insertBefore(wrapper,select);
+    wrapper.append(select);
+    wrapper.insertAdjacentHTML('beforeend',iconHtml('keyboard_arrow_down'));
+  }
 }
 function hydrateMaterialSymbolSpans(root=document){
   const spans=[];
@@ -5424,8 +5468,9 @@ function hydrateMaterialSymbolSpans(root=document){
     span.replaceWith(wrapper);
   }
 }
+enhanceSelectDropdownIcons();
 hydrateMaterialSymbolSpans();
-new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node instanceof Element)hydrateMaterialSymbolSpans(node);}))).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{if(node instanceof Element){enhanceSelectDropdownIcons(node);hydrateMaterialSymbolSpans(node);}}))).observe(document.body,{childList:true,subtree:true});
 function hydrateRegisteredSvgIcons(root=document){root.querySelectorAll('svg[data-icon]').forEach(svg=>{const path=window.MoneyNestIcons.materialSvgPaths[svg.dataset.icon];if(path)svg.innerHTML=path;});}
 hydrateRegisteredSvgIcons();
 
@@ -6061,14 +6106,21 @@ function goTab(id,btn){
   const pageTitles={hist:'Reports',add:'Add Entry',list:'Transactions',ins:'Settings'};
   const pageContextHeader=document.getElementById('pageContextHeader');
   const pageContextTitle=document.getElementById('pageContextTitle');
+  const pageContextSubtitle=document.getElementById('pageContextSubtitle');
+  const pageContextBackButton=document.getElementById('pageContextBackButton');
+  const pageContextBackIcon=document.getElementById('pageContextBackIcon');
   if(pageContextHeader&&pageContextTitle){
     pageContextHeader.hidden=targetId==='dash'||!pageTitles[targetId];
     if(!pageContextHeader.hidden)pageContextTitle.textContent=pageTitles[targetId];
+    if(pageContextSubtitle){pageContextSubtitle.textContent='';pageContextSubtitle.hidden=true;}
+    if(pageContextBackButton){pageContextBackButton.onclick=goBackFromPageHeader;pageContextBackButton.setAttribute('aria-label','Back');}
+    if(pageContextBackIcon){pageContextBackIcon.dataset.icon='arrow_back';hydrateRegisteredSvgIcons(pageContextBackButton);}
   }
   if(id!=='add')pendingRecurringReminderId=null;
   if(targetId!=='ins') closeSettingsSubpage(false);
   if(targetId!=='ins') closeReminderSetup(false);
   if(targetId!=='ins') closeAccountsManager(false);
+  if(targetId!=='ins')document.getElementById('wrap')?.classList.remove('settings-subpage-open');
   const result=window.MoneyNestUI.goTab(targetId,targetButton,{
     renderDash,
     renderHist,
@@ -6092,25 +6144,60 @@ function setAddMode(mode){
 function showSubTab(id){
   return window.MoneyNestUI.showSubTab(id,{renderSessions,renderCalendarView});
 }
-function shiftBudgetMonth(delta){
-  budgetCursor=new Date(budgetCursor.getFullYear(),budgetCursor.getMonth()+delta,1);
+function setAppMonth(cursor){
+  const monthStart=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+  budgetCursor=new Date(monthStart);
+  sessionCursor=new Date(monthStart);
+  calCursor=new Date(monthStart);
+  if(sessionDateFilter&&(sessionDateFilter.getFullYear()!==monthStart.getFullYear()||sessionDateFilter.getMonth()!==monthStart.getMonth()))sessionDateFilter=null;
+  if(selectedCalendarDate&&(selectedCalendarDate.getFullYear()!==monthStart.getFullYear()||selectedCalendarDate.getMonth()!==monthStart.getMonth()))selectedCalendarDate=null;
   renderDash();
   renderHist();
+  renderSessions();
+  renderCalendarView();
+}
+function shiftBudgetMonth(delta){
+  setAppMonth(new Date(budgetCursor.getFullYear(),budgetCursor.getMonth()+delta,1));
 }
 function openMonthlyBudgetFromInsights(){
   document.getElementById('monthlyBudgetModal')?.classList.add('on');
   document.getElementById('binput')?.focus({preventScroll:true});
 }
 function closeMonthlyBudgetModal(){document.getElementById('monthlyBudgetModal')?.classList.remove('on');}
+function setSettingsTopHeader(title,onBack){
+  const wrap=document.getElementById('wrap');
+  const header=document.getElementById('pageContextHeader');
+  const pageTitle=document.getElementById('pageContextTitle');
+  const subtitle=document.getElementById('pageContextSubtitle');
+  const backButton=document.getElementById('pageContextBackButton');
+  const backIcon=document.getElementById('pageContextBackIcon');
+  wrap?.classList.add('settings-subpage-open');
+  if(header)header.hidden=false;
+  if(pageTitle)pageTitle.textContent=title;
+  if(subtitle){subtitle.textContent='';subtitle.hidden=true;}
+  if(backButton){backButton.onclick=onBack;backButton.setAttribute('aria-label','Back to Settings');}
+  if(backIcon){backIcon.dataset.icon='chevron_left';hydrateRegisteredSvgIcons(backButton);}
+}
+function resetSettingsTopHeader(){
+  document.getElementById('wrap')?.classList.remove('settings-subpage-open');
+  const pageTitle=document.getElementById('pageContextTitle');
+  const subtitle=document.getElementById('pageContextSubtitle');
+  const backButton=document.getElementById('pageContextBackButton');
+  const backIcon=document.getElementById('pageContextBackIcon');
+  if(pageTitle)pageTitle.textContent='Settings';
+  if(subtitle){subtitle.textContent='';subtitle.hidden=true;}
+  if(backButton){backButton.onclick=goBackFromPageHeader;backButton.setAttribute('aria-label','Back');}
+  if(backIcon){backIcon.dataset.icon='arrow_back';hydrateRegisteredSvgIcons(backButton);}
+}
 function openSettingsSubpage(panelId){
   const panel=document.getElementById(panelId);
   if(!panel||!['deviceBackupPanel','csvExportPanel'].includes(panelId))return;
   closeReminderSetup(false);
   closeAccountsManager(false);
-  document.getElementById('wrap')?.classList.add('settings-subpage-open');
   document.getElementById('settingsMain').hidden=true;
   document.getElementById('deviceBackupPanel').hidden=panelId!=='deviceBackupPanel';
   document.getElementById('csvExportPanel').hidden=panelId!=='csvExportPanel';
+  setSettingsTopHeader(panelId==='deviceBackupPanel'?'Device Backup':'Export CSV',()=>closeSettingsSubpage());
   if(panelId==='csvExportPanel'){populateCsvExportFilters();updateCsvExportSummary();}
   updateBackupInfo();
   const title=panel.querySelector('h2');
@@ -6124,9 +6211,9 @@ function closeSettingsSubpage(restoreFocus=true){
   const activePanelId=backupPanel&&!backupPanel.hidden?'deviceBackupPanel':'csvExportPanel';
   if(backupPanel)backupPanel.hidden=true;
   if(csvPanel)csvPanel.hidden=true;
-  document.getElementById('wrap')?.classList.remove('settings-subpage-open');
   const settingsMain=document.getElementById('settingsMain');
   if(settingsMain)settingsMain.hidden=false;
+  if(restoreFocus)resetSettingsTopHeader();
   if(wasOpen&&restoreFocus){
     const trigger=document.querySelector(`.settings-navigation-card[onclick*="${activePanelId}"]`);
     trigger?.focus({preventScroll:true});
@@ -6134,8 +6221,7 @@ function closeSettingsSubpage(restoreFocus=true){
   if(wasOpen)window.scrollTo({top:0,behavior:'smooth'});
 }
 function shiftSessionMonth(delta){
-  sessionCursor=new Date(sessionCursor.getFullYear(),sessionCursor.getMonth()+delta,1);
-  renderSessions();
+  setAppMonth(new Date(sessionCursor.getFullYear(),sessionCursor.getMonth()+delta,1));
 }
 function openListSessions(){
   if(document.getElementById('v-hist').classList.contains('on'))sessionCursor=new Date(budgetCursor);
@@ -6198,6 +6284,7 @@ function openReminderSetup(){
   renderReminders();
   document.getElementById('settingsMain').hidden=true;
   document.getElementById('reminderSetupPanel').hidden=false;
+  setSettingsTopHeader('Recurring Reminders',()=>closeReminderSetup());
   document.getElementById('reminderSetupTitle').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -6207,6 +6294,7 @@ function closeReminderSetup(restoreFocus=true){
   const wasOpen=panel&&!panel.hidden;
   if(main) main.hidden=false;
   if(panel) panel.hidden=true;
+  if(wasOpen&&restoreFocus)resetSettingsTopHeader();
   if(wasOpen&&restoreFocus) document.getElementById('openReminderSetupBtn')?.focus();
 }
 function reminderCategoryOptions(selected=''){
@@ -6252,9 +6340,14 @@ function addReminder(event){
   const existing=editingReminderId?reminders.find(item=>item.id===editingReminderId):null;
   if(editingReminderId&&!existing){toast('This reminder no longer exists');resetReminderEditor();return;}
   let recurring={};
+  let amountPaise;
+  const amountValue=document.getElementById('reminderAmount').value.trim();
+  if(amountValue){
+    try{amountPaise=toPaise(amountValue);}catch(error){toast('Enter a valid recurring amount');return;}
+    if(amountPaise<=0){toast('Enter an amount greater than zero');return;}
+  }
   if(kind){
-    let amountPaise;
-    try{amountPaise=toPaise(document.getElementById('reminderAmount').value);}catch(error){toast('Enter a valid recurring amount');return;}
+    if(amountPaise===undefined){toast('Enter a recurring amount');return;}
     recurring={kind,amountPaise,accountId:document.getElementById('reminderAccount').value};
     if(kind==='transfer')recurring.toAccountId=document.getElementById('reminderToAccount').value;
     else if(kind==='income')recurring.category=document.getElementById('reminderCategory').value;
@@ -6266,9 +6359,12 @@ function addReminder(event){
       if(path[1])recurring.subcategory=path[1];
       if(path[2])recurring.leaf=path[2];
     }
-  }
+  }else if(amountPaise!==undefined)recurring={amountPaise};
   const reminder={...(existing||{}),id:existing?.id||uid(),title,dueDate,frequency,anchorDay:existing&&existing.dueDate===dueDate?existing.anchorDay:Number(dueDate.slice(8,10)),...recurring};
-  if(!kind&&existing?.kind) ['kind','amountPaise','accountId','toAccountId','category','subcategory','leaf'].forEach(key=>delete reminder[key]);
+  if(!kind){
+    ['kind','accountId','toAccountId','category','subcategory','leaf'].forEach(key=>delete reminder[key]);
+    if(amountPaise===undefined)delete reminder.amountPaise;
+  }
   const next=existing?reminders.map(item=>item.id===existing.id?reminder:item):[...reminders,reminder];
   if(!window.MoneyNestLocalStore.validReminders(next)){toast('Check the name, due date, amount and account details');return;}
   const previous=reminders;
@@ -6285,9 +6381,9 @@ function editReminder(id){
   document.getElementById('reminderDatePickerValue').textContent=formatEntryDateLabel(reminder.dueDate);
   document.getElementById('reminderFrequency').value=reminder.frequency;
   document.getElementById('reminderKind').value=reminder.kind||'';
+  document.getElementById('reminderAmount').value=Number.isSafeInteger(reminder.amountPaise)?window.MoneyNestMoney.formatMoneyInput(window.MoneyNestMoney.fromPaise(reminder.amountPaise).toFixed(2)):'';
   toggleReminderEntryFields();
   if(reminder.kind){
-    document.getElementById('reminderAmount').value=window.MoneyNestMoney.formatMoneyInput(window.MoneyNestMoney.fromPaise(reminder.amountPaise).toFixed(2));
     fillReminderAccountOptions(document.getElementById('reminderAccount'),reminder.accountId);
     if(reminder.kind==='transfer')fillReminderAccountOptions(document.getElementById('reminderToAccount'),reminder.toAccountId);
     else if(reminder.kind==='income')document.getElementById('reminderCategory').value=reminder.category;
@@ -6369,14 +6465,18 @@ function renderReminders(){
     const overdue=reminder.dueDate<today;
     const status=overdue?'Overdue':'Upcoming';
     const statusIcon=iconHtml(overdue?'event_busy':'event_upcoming');
-    const action=reminder.kind?`<button type="button" onclick="confirmRecurringReminder('${reminder.id}')">${iconHtml('check_circle')}Confirm</button><button type="button" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}Skip</button>`:`<button type="button" onclick="markReminderPaid('${reminder.id}')">${iconHtml('check_circle')}Mark paid</button>`;
+    const action=reminder.kind?`<button type="button" onclick="confirmRecurringReminder('${reminder.id}')">${iconHtml('check_circle')}Confirm</button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}Skip</button>`:`<button type="button" onclick="markReminderPaid('${reminder.id}')">${iconHtml('check_circle')}Mark paid</button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}Skip</button>`;
     const manage=allowDelete?`${action}<button type="button" onclick="editReminder('${reminder.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="deleteReminder('${reminder.id}')">${iconHtml('delete')}Delete</button>`:'';
     const controls=allowDelete?manage:action;
     const homeActions=!allowDelete&&controls?`<span class="home-reminder-inline-actions">${controls}</span>`:'';
-    return `<div class="reminder-row${allowDelete?'':' home-reminder-row'}"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="reminder-row-main"><strong>${safeText(reminder.title)}${reminder.kind?` · <span class="inline-money-value">${fmt(reminder.amountPaise)}</span>`:''}<span class="reminder-status-pill${overdue?' overdue':''}">${status}</span>${homeActions}</strong><span>${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div>${allowDelete&&controls?`<div class="reminder-row-actions">${controls}</div>`:''}</div>`;
+    if(allowDelete){
+      const paid=reminder.kind?`onclick="confirmRecurringReminder('${reminder.id}')"`:`onclick="markReminderPaid('${reminder.id}')"`;
+      return `<article class="settings-reminder-item"><div class="settings-reminder-content"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="reminder-row-main"><strong class="settings-reminder-title">${safeText(reminder.title)}</strong><span class="settings-reminder-schedule">${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div><div class="settings-reminder-summary">${Number.isSafeInteger(reminder.amountPaise)?`<strong class="settings-reminder-amount">${fmt(reminder.amountPaise)}</strong>`:''}<span class="settings-reminder-status${overdue?' overdue':''}">${status}</span></div></div><div class="settings-reminder-actions"><button type="button" class="mark-paid" ${paid}>${iconHtml('check_circle')}<span>Mark paid</span></button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}<span>Skip</span></button><button type="button" class="edit-reminder" onclick="editReminder('${reminder.id}')">${iconHtml('edit')}<span>Edit</span></button><button type="button" class="delete-reminder" onclick="deleteReminder('${reminder.id}')">${iconHtml('delete')}<span>Delete</span></button></div></article>`;
+    }
+    return `<div class="reminder-row${allowDelete?'':' home-reminder-row'}"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="reminder-row-main"><strong>${safeText(reminder.title)}${Number.isSafeInteger(reminder.amountPaise)?` · <span class="inline-money-value">${fmt(reminder.amountPaise)}</span>`:''}<span class="reminder-status-pill${overdue?' overdue':''}">${status}</span>${homeActions}</strong><span>${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div>${allowDelete&&controls?`<div class="reminder-row-actions">${controls}</div>`:''}</div>`;
   }).join('');
   if(homeList) homeList.innerHTML=rows(false,homeDue);
-  if(settingsList) settingsList.innerHTML=sorted.length?rows(true):'<div class="empty" style="padding:12px">No reminders yet. Add one for rent, salary or a bill.</div>';
+  if(settingsList) settingsList.innerHTML=sorted.length?rows(true):'<div class="settings-reminder-empty">No reminders yet. Add one for rent, salary or a bill.</div>';
 }
 
 function saveFavorite(type,id){
@@ -6477,16 +6577,20 @@ function dismissAccountSetup(){accountSetupDismissed=true;document.getElementByI
 function openAccountsManager(){
   goTab('ins',document.getElementById('navIns'));
   closeReminderSetup(false);
+  resetAccountEditor();
   document.getElementById('settingsMain').hidden=true;
   document.getElementById('accountsPanel').hidden=false;
+  setSettingsTopHeader('Accounts',()=>closeAccountsManager());
   renderAccountsManager();
   document.getElementById('accountsTitle').focus({preventScroll:true});
 }
 function closeAccountsManager(scroll=true){
   const panel=document.getElementById('accountsPanel');
   if(!panel||panel.hidden) return;
+  resetAccountEditor();
   panel.hidden=true;
   document.getElementById('settingsMain').hidden=false;
+  if(scroll)resetSettingsTopHeader();
   if(scroll) window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderAccountsManager(){
@@ -6502,7 +6606,7 @@ function renderAccountsManager(){
     const balance=balances[account.id],kind=account.type==='credit_card'?'credit-card':account.type;
     const displayName=account.id==='account-bank'?'Account':account.name,displayType=account.type==='bank'?'Account':account.type.replace('_',' ');
     const badgeIcon=`<span class="material-symbols-rounded" aria-hidden="true">${ACCOUNT_STYLE[account.type]?.icon||'account_balance_wallet'}</span>`;
-    return `<div class="account-manage-row"><span class="account-manage-icon ${kind}">${badgeIcon}</span><div class="account-manage-info"><strong>${safeText(displayName)}${account.archived?' · Archived':''}</strong><small>${safeText(displayType)}</small></div><strong class="account-manage-balance${balance<0?' negative':''}">${balances[account.id]===undefined?'—':fmt(balance)}</strong><div class="account-manage-actions"><button type="button" onclick="editAccount('${account.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="toggleAccountArchive('${account.id}')">${iconHtml('archive')}${account.archived?'Unarchive':'Archive'}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',-1)" ${fixed||movableIndex===0?'disabled':''} aria-label="Move ${safeText(account.name)} up">${iconHtml('arrow_upward')}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',1)" ${fixed||movableIndex===movableAccounts.length-1?'disabled':''} aria-label="Move ${safeText(account.name)} down">${iconHtml('arrow_downward')}</button>${window.MoneyNestAccounts.canDeleteAccount(accountState(),account.id)?`<button type="button" class="rbtn" onclick="deleteAccount('${account.id}')">${iconHtml('delete')}Delete</button>`:''}</div></div>`;
+    return `<div class="account-manage-row"><span class="account-manage-icon ${kind}">${badgeIcon}</span><div class="account-manage-info"><strong>${safeText(displayName)}${account.archived?' · Archived':''}</strong><small>${safeText(displayType)}</small></div><strong class="account-manage-balance${balance<0?' negative':''}">${balances[account.id]===undefined?'—':fmt(balance)}</strong><div class="account-manage-actions"><button type="button" onclick="editAccount('${account.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="toggleAccountArchive('${account.id}')">${iconHtml('archive')}${account.archived?'Unarchive':'Archive'}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',-1)" ${fixed||movableIndex===0?'disabled':''} aria-label="Move ${safeText(account.name)} up">${iconHtml('keyboard_arrow_up')}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',1)" ${fixed||movableIndex===movableAccounts.length-1?'disabled':''} aria-label="Move ${safeText(account.name)} down">${iconHtml('keyboard_arrow_down')}</button>${window.MoneyNestAccounts.canDeleteAccount(accountState(),account.id)?`<button type="button" class="rbtn" onclick="deleteAccount('${account.id}')">${iconHtml('delete')}Delete</button>`:''}</div></div>`;
   }).join('');
 }
 function showAccountRepairNotice(){
@@ -6535,11 +6639,15 @@ function persistAccounts(next){
 }
 function addAccount(event){
   event.preventDefault();
+  const existing=editingAccountId?accountById(editingAccountId):null;
+  if(editingAccountId&&!existing){toast('This account no longer exists');resetAccountEditor();return;}
   const name=document.getElementById('accountName').value.trim();
   const type=document.getElementById('accountType').value;
   let openingPaise;try{openingPaise=toPaise(document.getElementById('accountOpening').value.replace(/,/g,'').trim());}catch(error){toast('Enter a valid opening balance');return;}
   if(!name||!ACCOUNT_STYLE[type]){toast('Enter a valid account name and type');return;}
-  if(persistAccounts([...accounts,{id:uid(),name,type,openingPaise,archived:false}])){event.target.reset();toast('Account added');}
+  const fixedDefault=['account-cash','account-bank','account-credit'].includes(existing?.id);
+  const next=existing?accounts.map(account=>account.id===existing.id?{...account,name:fixedDefault?existing.name:name.slice(0,80),openingPaise}:account):[...accounts,{id:uid(),name,type,openingPaise,archived:false}];
+  if(persistAccounts(next)){resetAccountEditor();toast(existing?'Account updated':'Account added');}
 }
 function formatOpeningBalanceInput(input){
   const raw=String(input.value||'').replace(/,/g,'').trim();
@@ -6550,11 +6658,24 @@ function formatOpeningBalanceInput(input){
 function editAccount(id){
   const account=accountById(id);if(!account)return;
   const fixedDefault=['account-cash','account-bank','account-credit'].includes(id);
-  const name=fixedDefault?account.name:prompt('Account name',account.name);if(name===null)return;
-  const opening=prompt('Opening balance in rupees',String(fromPaise(account.openingPaise)));if(opening===null)return;
-  let openingPaise;try{openingPaise=toPaise(opening);}catch(error){toast('Enter a valid opening balance');return;}
-  if(!name.trim()||name.trim().length>80){toast('Enter an account name of up to 80 characters');return;}
-  if(persistAccounts(accounts.map(item=>item.id===id?{...item,name:name.trim(),openingPaise}:item)))toast('Account updated');
+  editingAccountId=id;
+  const nameInput=document.getElementById('accountName'),typeInput=document.getElementById('accountType'),openingInput=document.getElementById('accountOpening');
+  nameInput.value=account.name;nameInput.disabled=fixedDefault;
+  typeInput.value=account.type;typeInput.disabled=true;
+  openingInput.value=window.MoneyNestMoney.formatMoneyInput(window.MoneyNestMoney.fromPaise(account.openingPaise).toFixed(2));
+  document.getElementById('accountSubmitBtn').innerHTML=`${iconHtml('check_circle')}Save Changes`;
+  document.getElementById('accountCancelBtn').hidden=false;
+  nameInput.focus();
+  document.getElementById('accountForm').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function resetAccountEditor(){
+  editingAccountId=null;
+  const form=document.getElementById('accountForm');if(!form)return;
+  form.reset();
+  const nameInput=document.getElementById('accountName'),typeInput=document.getElementById('accountType');
+  nameInput.disabled=false;typeInput.disabled=false;
+  document.getElementById('accountSubmitBtn').innerHTML=`${iconHtml('add_circle')}Add account`;
+  document.getElementById('accountCancelBtn').hidden=true;
 }
 function toggleAccountArchive(id){const account=accountById(id);if(!account)return;if(persistAccounts(accounts.map(item=>item.id===id?{...item,archived:!item.archived}:item)))toast(account.archived?'Account restored':'Account archived');}
 function moveAccount(id,delta){const fixedIds=new Set(['account-cash','account-bank','account-credit']);if(fixedIds.has(id))return;const movable=accounts.filter(account=>!fixedIds.has(account.id)),index=movable.findIndex(account=>account.id===id),target=index+delta;if(index<0||target<0||target>=movable.length)return;[movable[index],movable[target]]=[movable[target],movable[index]];persistAccounts([...accounts.filter(account=>fixedIds.has(account.id)),...movable]);}
@@ -6734,7 +6855,7 @@ function resetExpPath(){
   const banner=document.getElementById('editBanner');
   if(banner){
     banner.style.display='none';
-    const label=banner.querySelector('span');
+    const label=document.getElementById('editBannerLabel');
     if(label) label.textContent='Editing entry';
   }
   const saveBtn=document.getElementById('expSaveBtn');
@@ -7133,7 +7254,7 @@ function buildDateTimeFieldHtml(field, value){
           <input type="hidden" id="ef_date_hour" value="${safeText(timeParts.hour)}"/>
           <input type="hidden" id="ef_date_minute" value="${safeText(timeParts.minute)}"/>
           <input type="hidden" id="ef_date_ampm" value="${safeText(timeParts.ampm)}"/>
-          <button type="button" class="time-picker-trigger" id="timePickerTrigger" aria-label="Choose time" aria-haspopup="dialog" aria-expanded="false" aria-controls="entryTimePicker" onclick="toggleEntryTimePicker()"><span class="time-picker-trigger-label" id="timePickerValue">${safeText(timeParts.time)} ${safeText(timeParts.ampm)}</span><span class="time-picker-chevron" aria-hidden="true"></span></button>
+          <button type="button" class="time-picker-trigger" id="timePickerTrigger" aria-label="Choose time" aria-haspopup="dialog" aria-expanded="false" aria-controls="entryTimePicker" onclick="toggleEntryTimePicker()"><span class="time-picker-trigger-label" id="timePickerValue">${safeText(timeParts.time)} ${safeText(timeParts.ampm)}</span>${iconHtml('keyboard_arrow_down')}</button>
           <div class="time-picker-popover" id="entryTimePicker" role="dialog" aria-label="Select time" hidden></div>
         </div>
       </div>
@@ -7154,6 +7275,33 @@ function datePickerHeaderHtml(monthDate,previousAttribute,nextAttribute,todayAtt
   const nextIcon=iconHtml('chevron_right');
   return `<div class="date-picker-head"><strong><span>${safeText(monthName)}</span><span class="date-picker-year">${year}</span></strong><div class="date-picker-nav-pill"><button type="button" class="date-picker-nav" aria-label="Previous month" ${previousAttribute}>${previousIcon}</button><button type="button" class="date-picker-today" ${todayAttribute}>Today</button><button type="button" class="date-picker-nav" aria-label="Next month" ${nextAttribute}>${nextIcon}</button></div></div>`;
 }
+function positionDatePickerInViewport(trigger,picker){
+  if(!trigger||!picker)return;
+  if(!window.matchMedia?.('(max-width: 600px)').matches){
+    ['position','left','right','top','width','max-width','max-height','overflow-y','transform'].forEach(property=>picker.style.removeProperty(property));
+    return;
+  }
+  const triggerRect=trigger.getBoundingClientRect();
+  const padding=12;
+  const width=Math.max(0,Math.min(360,window.innerWidth-padding*2));
+  picker.style.position='fixed';
+  picker.style.left=`${padding}px`;
+  picker.style.right='auto';
+  picker.style.top=`${padding}px`;
+  picker.style.width=`${width}px`;
+  picker.style.maxWidth=`${width}px`;
+  picker.style.maxHeight=`${Math.max(180,window.innerHeight-padding*2)}px`;
+  picker.style.overflowY='auto';
+  picker.style.transform='none';
+  const pickerHeight=picker.getBoundingClientRect().height;
+  const left=Math.max(padding,Math.min(triggerRect.left,window.innerWidth-width-padding));
+  let top=triggerRect.bottom+6;
+  if(top+pickerHeight>window.innerHeight-padding)top=triggerRect.top-pickerHeight-6;
+  top=Math.max(padding,Math.min(top,window.innerHeight-pickerHeight-padding));
+  picker.style.left=`${left}px`;
+  picker.style.top=`${top}px`;
+}
+
 function renderEntryDatePicker(){
   const picker=document.getElementById('entryDatePicker');
   if(!picker) return;
@@ -7180,6 +7328,7 @@ function renderEntryDatePicker(){
     event.stopPropagation();
     shiftEntryDatePickerMonth(Number(button.dataset.dateMonthShift));
   }));
+  positionDatePickerInViewport(document.getElementById('datePickerTrigger'),picker);
 }
 function toggleEntryDatePicker(){
   const picker=document.getElementById('entryDatePicker');
@@ -7310,6 +7459,7 @@ function renderReminderDatePicker(){
     event.stopPropagation();
     selectReminderDateToday();
   });
+  positionDatePickerInViewport(document.getElementById('reminderDatePickerTrigger'),picker);
 }
 function toggleReminderDatePicker(){
   const picker=document.getElementById('reminderDatePicker');
@@ -7523,7 +7673,7 @@ function setEntrySaveButtonLabel(label){
 function showEditBanner(label){
   const banner=document.getElementById('editBanner');
   if(!banner) return;
-  const textEl=banner.querySelector('span');
+  const textEl=document.getElementById('editBannerLabel');
   if(textEl) textEl.textContent=label;
   const changeBtn=document.getElementById('editChangeCategoryBtn');
   if(changeBtn) changeBtn.style.display=(editingEntry||duplicatingEntry)&&addMode==='expense'?'inline-flex':'none';
@@ -7569,7 +7719,9 @@ function captureEditingDraft(){
 function changeEntryCategory(){
   if(addMode!=='expense'||!expState.l1) return;
   captureEditingDraft();
-  expState={l1:null,l2:null,l3:null};
+  if(expState.l3) expState.l3=null;
+  else if(expState.l2) expState.l2=null;
+  else expState.l1=null;
   document.getElementById('expForm').style.display='none';
   document.getElementById('expTotal').textContent='₹'+(Number(editingDraft?.price||editingDraft?.amount)||0).toLocaleString('en-IN');
   renderExpDrillDown();
@@ -8379,6 +8531,7 @@ function renderSessions(){
     ?sessionCategoryFilter
     :null;
   const filtered=raw.filter(entry=>{
+    if(sessionDateFilter&&(safeTime(entry.datetime)===null||!sameDay(new Date(entry.datetime),sessionDateFilter))) return false;
     if(!entryMatchesUiFilter(entry,filter)) return false;
     if(accountFilter&&![entry.record.accountId,entry.record.fromAccountId,entry.record.toAccountId].includes(accountFilter)) return false;
     if(activeCategoryFilter&&!entryMatchesSessionCategoryFilter(entry,activeCategoryFilter)) return false;
@@ -8412,20 +8565,22 @@ function renderSessions(){
     return [t.direction,t.personName,t.from,t.to,t.notes].join(' ').toLowerCase().includes(q);
   });
   const categoryLabel=activeCategoryFilter?.label||activeCategoryFilter?.key||'';
-  const countSuffix=categoryLabel?` · ${categoryLabel}`:'';
+  const dateLabel=sessionDateFilter?.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})||'';
+  const countSuffix=[categoryLabel,dateLabel].filter(Boolean).map(safeText).join(' · ');
   const filterBannerEl=document.getElementById('sessionFilterBanner');
   if(filterBannerEl){
-    filterBannerEl.classList.toggle('on',!!activeCategoryFilter);
-    filterBannerEl.innerHTML=activeCategoryFilter
-      ?`<span>Filtered by <strong>${safeText(categoryLabel)}</strong></span><button type="button" onclick="clearSessionCategoryFilter()"><span class="material-symbols-rounded" aria-hidden="true">close</span>Clear</button>`
-      :'';
+    filterBannerEl.classList.toggle('on',!!activeCategoryFilter||!!sessionDateFilter);
+    filterBannerEl.innerHTML=[
+      activeCategoryFilter?`<span>Filtered by <strong>${safeText(categoryLabel)}</strong></span><button type="button" onclick="clearSessionCategoryFilter()"><span class="material-symbols-rounded" aria-hidden="true">close</span>Clear</button>`:'',
+      sessionDateFilter?`<span>Entries for <strong>${safeText(dateLabel)}</strong></span><button type="button" onclick="clearSessionDateFilter()"><span class="material-symbols-rounded" aria-hidden="true">close</span>Clear date</button>`:''
+    ].filter(Boolean).join('');
   }
   const countEl=document.getElementById('sessCount');
-  if(countEl) countEl.textContent=`${filtered.length} transaction${filtered.length!==1?'s':''}${countSuffix}`;
+  if(countEl) countEl.textContent=`${filtered.length} transaction${filtered.length!==1?'s':''}${countSuffix?` · ${countSuffix}`:''}`;
   const titleEl=document.getElementById('sessionMonthTitle');
   const countTopEl=document.getElementById('sessionMonthCount');
   if(titleEl) titleEl.textContent=sessionCursor.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-  if(countTopEl) countTopEl.textContent=`${filtered.length} transaction${filtered.length!==1?'s':''}${countSuffix}`;
+  if(countTopEl) countTopEl.textContent=`${filtered.length} transaction${filtered.length!==1?'s':''}${countSuffix?` · ${countSuffix}`:''}`;
   const txIncome=filtered.reduce((sum,entry)=>sum+entryIncomeAmount(entry),0);
   const txExpense=filtered.reduce((sum,entry)=>sum+entryExpenseAmount(entry),0);
   const txNet=txIncome-txExpense;
@@ -8591,6 +8746,12 @@ function clearSessionCategoryFilter(){
   if(filterEl) filterEl.value='all';
   renderSessions();
   toast('Category filter cleared');
+}
+function clearSessionDateFilter(){
+  sessionDateFilter=null;
+  selectedCalendarDate=null;
+  renderSessions();
+  renderCalendarView();
 }
 function clearInsightCategoryFilter(){
   insightCategoryFilter=null;
@@ -8775,7 +8936,7 @@ function renderReports(){
   const max=Math.max(1,...chartData.flatMap(item=>[item.income,item.expense]));
   const bars=chartData.map((item,index)=>{const x=26+index*57,incomeHeight=item.income?Math.max(2,Math.round(item.income/max*72)):0,expenseHeight=item.expense?Math.max(2,Math.round(item.expense/max*72)):0;return `<rect x="${x}" y="${92-incomeHeight}" width="17" height="${incomeHeight}" rx="4" fill="#006D39"><title>${safeText(item.start.toLocaleDateString('en-IN',{month:'short'}))} income ${safeText(fmt(item.income))}</title></rect><rect x="${x+20}" y="${92-expenseHeight}" width="17" height="${expenseHeight}" rx="4" fill="#B3361B"><title>${safeText(item.start.toLocaleDateString('en-IN',{month:'short'}))} expense ${safeText(fmt(item.expense))}</title></rect><text x="${x+18}" y="108" text-anchor="middle" fill="#5B6577" font-size="12">${safeText(item.start.toLocaleDateString('en-IN',{month:'short'}))}</text>`;}).join('');
   const cashChart=document.getElementById('reportCashflowChart');
-  if(cashChart)cashChart.innerHTML=`<svg viewBox="0 0 370 116" role="img" aria-label="Income and expenses for the last six months" style="width:100%;height:auto"><line x1="16" y1="93" x2="355" y2="93" stroke="#E2E6DF"/>${bars}</svg><div class="report-legend"><span><i style="background:#006D39"></i>Income</span><span><i style="background:#B3361B"></i>Expense</span></div>`;
+  if(cashChart)cashChart.innerHTML=`<svg viewBox="0 0 370 116" role="img" aria-label="Income and expenses for the last six months" style="width:100%;height:auto"><line x1="16" y1="93" x2="355" y2="93" stroke="#D5D4CE"/>${bars}</svg><div class="report-legend"><span><i style="background:#006D39"></i>Income</span><span><i style="background:#B3361B"></i>Expense</span></div>`;
   const cashSummary=document.getElementById('reportCashflowSummary');if(cashSummary)cashSummary.textContent=chartData.map(item=>`${item.start.toLocaleDateString('en-IN',{month:'short'})}: net ${fmt(item.net)}`).join(' · ');
   let worthData;
   try{
@@ -8793,7 +8954,7 @@ function renderReports(){
   const worthMonthLabels=worthData.map(({start},index)=>`<text x="${62+index*24.5}" y="105" text-anchor="middle" fill="#5B6577" font-size="9">${safeText(start.toLocaleDateString('en-IN',{month:'short'}))}</text>`).join('');
   const worthAxisTargets=span?[Math.max(...heights),low+span/2,low]:[heights[0],heights[0],heights[0]];
   const worthAxisRows=worthAxisTargets.map((target,index)=>{const itemIndex=heights.reduce((best,height,current)=>Math.abs(height-target)<Math.abs(heights[best]-target)?current:best,0),y=[22,55,88][index];return `<text x="56" y="${y}" text-anchor="end" dominant-baseline="middle" fill="#5B6577" font-size="8">${safeText(fmtK(worthData[itemIndex].value))}</text>`;}).join('');
-  const worthChart=document.getElementById('reportNetWorthChart');if(worthChart)worthChart.innerHTML=`<svg viewBox="0 0 360 112" role="img" aria-label="Net worth at each month end from ${safeText(worthData[0].start.toLocaleDateString('en-IN',{month:'long',year:'numeric'}))} through ${safeText(worthData[11].start.toLocaleDateString('en-IN',{month:'long',year:'numeric'}))}; rupee amounts are labeled on the left" style="width:100%;height:auto"><line x1="60" y1="20" x2="354" y2="20" stroke="#E5E2DA"/><line x1="60" y1="53" x2="354" y2="53" stroke="#E5E2DA"/><line x1="60" y1="86" x2="354" y2="86" stroke="#E5E2DA"/>${worthAxisRows}<polyline points="${worthPoints.join(' ')}" fill="none" stroke="#006D39" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter"/><circle cx="${endX}" cy="${endY}" r="4" fill="#006D39"/>${worthMonthLabels}</svg>`;
+  const worthChart=document.getElementById('reportNetWorthChart');if(worthChart)worthChart.innerHTML=`<svg viewBox="0 0 360 112" role="img" aria-label="Net worth at each month end from ${safeText(worthData[0].start.toLocaleDateString('en-IN',{month:'long',year:'numeric'}))} through ${safeText(worthData[11].start.toLocaleDateString('en-IN',{month:'long',year:'numeric'}))}; rupee amounts are labeled on the left" style="width:100%;height:auto"><line x1="60" y1="20" x2="354" y2="20" stroke="#D5D4CE"/><line x1="60" y1="53" x2="354" y2="53" stroke="#D5D4CE"/><line x1="60" y1="86" x2="354" y2="86" stroke="#D5D4CE"/>${worthAxisRows}<polyline points="${worthPoints.join(' ')}" fill="none" stroke="#006D39" stroke-width="3" stroke-linecap="round" stroke-linejoin="miter"/><circle cx="${endX}" cy="${endY}" r="4" fill="#006D39"/>${worthMonthLabels}</svg>`;
   const worthSummary=document.getElementById('reportNetWorthSummary');if(worthSummary)worthSummary.textContent=`Month-end net worth: ${worthData[0].start.toLocaleDateString('en-IN',{month:'short',year:'numeric'})} ${fmt(worthData[0].value)} → ${worthData[worthData.length-1].start.toLocaleDateString('en-IN',{month:'short',year:'numeric'})} ${fmt(worthData[worthData.length-1].value)}. ${compressed?'The vertical scale is compressed to make month-to-month changes visible.':'Each position shows that month’s ending balance.'}`;
   const monthList=document.getElementById('reportWorthMonths');
   if(monthList)monthList.innerHTML=worthData.map(({start,value})=>`<div class="row"><dt>${safeText(start.toLocaleDateString('en-IN',{month:'short',year:'numeric'}))}</dt><dd>${safeText(fmt(value))}</dd></div>`).join('');
@@ -9254,6 +9415,7 @@ function renderCsvDatePicker(which){
   picker.querySelectorAll('[data-csv-month-shift]').forEach(button=>button.addEventListener('click',()=>{csvExportPickerMonths[which]=new Date(year,month+Number(button.dataset.csvMonthShift),1);renderCsvDatePicker(which)}));
   picker.querySelectorAll('[data-csv-date]').forEach(button=>button.addEventListener('click',()=>selectCsvDate(which,button.dataset.csvDate)));
   picker.querySelector('[data-csv-today]')?.addEventListener('click',()=>selectCsvDate(which,today));
+  positionDatePickerInViewport(document.getElementById(`csvExport${which==='start'?'Start':'End'}Trigger`),picker);
 }
 function toggleCsvDatePicker(which){
   const name=which==='start'?'Start':'End',picker=document.getElementById(`csvExport${name}Picker`),trigger=document.getElementById(`csvExport${name}Trigger`);
@@ -9455,7 +9617,7 @@ function renderCategoryManager(){
     }).join('');
   const catKey=safeText(cat),catId=encodeURIComponent(cat);
     const catPath=[cat],catPathKey=pathKey(catPath);
-    rows.push(`<article class="category-editor-group"><button type="button" class="category-editor-identity" aria-expanded="true" aria-controls="categoryBody_${catId}" onclick="toggleCategoryEditor('${catKey}',this)"><span class="category-editor-icon" aria-hidden="true">${iconHtml(catNode.icon||'receipt_long')}</span><span class="category-editor-title"><strong>${safeText(getCategoryLabel(cat))}</strong><small>${subcategories.length} sub-categories</small></span>${iconHtml('keyboard_arrow_down','', 'category-editor-chevron')}</button><div class="category-editor-body" id="categoryBody_${catId}"><div class="category-manager-field-head"><label for="cl_${safeText(catPathKey)}">Category name</label><span>Monthly cap</span></div><div class="category-manager-category-row"><div class="category-name-control"><input id="cl_${safeText(catPathKey)}" value="${safeText(getCategoryLabel(cat))}" data-path="${safeText(catPathKey)}" aria-label="${safeText(cat)} category name"><button type="button" class="category-inline-edit" aria-label="Edit category name" onclick="this.previousElementSibling.focus()">${iconHtml('edit')}</button></div>${categoryManagerLimitField(catPath,budgets)}</div><div class="category-subheading"><strong>Sub-categories &amp; limits</strong><button type="button" class="category-add-subcategory" disabled title="Adding new sub-categories is not supported yet">+ Add</button></div><div class="category-inline-list">${rowsForChildren(subcategories,catPath)}</div></div></article>`);
+    rows.push(`<article class="category-editor-group"><button type="button" class="category-editor-identity" aria-expanded="false" aria-controls="categoryBody_${catId}" onclick="toggleCategoryEditor('${catKey}',this)"><span class="category-editor-icon" aria-hidden="true">${iconHtml(catNode.icon||'receipt_long')}</span><span class="category-editor-title"><strong>${safeText(getCategoryLabel(cat))}</strong><small>${subcategories.length} sub-categories</small></span>${iconHtml('keyboard_arrow_down','', 'category-editor-chevron')}</button><div class="category-editor-body" id="categoryBody_${catId}" hidden><div class="category-manager-field-head"><label for="cl_${safeText(catPathKey)}">Category name</label><span>Monthly cap</span></div><div class="category-manager-category-row"><div class="category-name-control"><input id="cl_${safeText(catPathKey)}" value="${safeText(getCategoryLabel(cat))}" data-path="${safeText(catPathKey)}" aria-label="${safeText(cat)} category name"><button type="button" class="category-inline-edit" aria-label="Edit category name" onclick="this.previousElementSibling.focus()">${iconHtml('edit')}</button></div>${categoryManagerLimitField(catPath,budgets)}</div><div class="category-subheading"><strong>Sub-categories &amp; limits</strong><button type="button" class="category-add-subcategory" disabled title="Adding new sub-categories is not supported yet">+ Add</button></div><div class="category-inline-list">${rowsForChildren(subcategories,catPath)}</div></div></article>`);
   });
   wrap.innerHTML=rows.join('');
   updateCategoryManagerTotal();
@@ -9513,34 +9675,30 @@ async function saveCategoryLabels(){
 }
 
 function shiftCalendarMonth(delta){
-  calCursor=new Date(calCursor.getFullYear(),calCursor.getMonth()+delta,1);
-  if(selectedCalendarDate&&(selectedCalendarDate.getFullYear()!==calCursor.getFullYear()||selectedCalendarDate.getMonth()!==calCursor.getMonth())){
-    selectedCalendarDate=null;
-  }
-  renderCalendarView();
+  setAppMonth(new Date(calCursor.getFullYear(),calCursor.getMonth()+delta,1));
 }
 function sameDay(a,b){
   if(safeTime(a)===null||safeTime(b)===null)return false;
   return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
 }
 
-function getTransactionsForDate(date){
-  const purchaseEntries=purchases.filter(p=>safeTime(p.datetime)!==null&&sameDay(new Date(p.datetime),date)).map(p=>({type:'purchase',datetime:p.datetime,amount:p.total,record:p}));
-  const expenseEntries=expenses.filter(e=>safeTime(e.datetime)!==null&&sameDay(new Date(e.datetime),date)).map(e=>({type:'expense',datetime:e.datetime,amount:e.amount,record:e}));
-  const incomeEntries=incomes.filter(i=>safeTime(i.datetime)!==null&&sameDay(new Date(i.datetime),date)).map(i=>({type:'income',datetime:i.datetime,amount:i.amount,record:i}));
-  const transferEntries=transfers.filter(t=>safeTime(t.datetime)!==null&&sameDay(new Date(t.datetime),date)).map(t=>({type:'transfer',datetime:t.datetime,amount:t.amount,record:t}));
-  return [...purchaseEntries,...expenseEntries,...incomeEntries,...transferEntries].sort((a,b)=>safeTime(b.datetime)-safeTime(a.datetime));
-}
-
 function selectCalendarDate(year,month,day){
   selectedCalendarDate=new Date(year,month,day);
-  renderCalendarView();
+  sessionDateFilter=new Date(selectedCalendarDate);
+  sessionCategoryFilter=null;
+  const searchEl=document.getElementById('txSearch');
+  const typeEl=document.getElementById('txFilter');
+  const accountEl=document.getElementById('txAccountFilter');
+  const payerEl=document.getElementById('txPaidByFilter');
+  if(searchEl)searchEl.value='';
+  if(typeEl)typeEl.value='all';
+  if(accountEl)accountEl.value='';
+  if(payerEl)payerEl.value='';
+  setAppMonth(new Date(year,month,1));
+  showSubTab('sess');
+  document.getElementById('sub-sess')?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-function clearCalendarSelection(){
-  selectedCalendarDate=null;
-  renderCalendarView();
-}
 async function deleteEntriesForPredicate(predicate, label){
   const purchaseIds=purchases.filter(p=>safeTime(p.datetime)!==null&&predicate(new Date(p.datetime))).map(p=>p.id);
   const expenseIds=expenses.filter(e=>safeTime(e.datetime)!==null&&predicate(new Date(e.datetime))).map(e=>e.id);
@@ -9549,9 +9707,9 @@ async function deleteEntriesForPredicate(predicate, label){
   const totalCount=purchaseIds.length+expenseIds.length+incomeIds.length+transferIds.length;
   if(!totalCount){
     toast(`No entries found for this ${label}`);
-    return;
+    return false;
   }
-  if(!confirm(`Delete ${totalCount} entr${totalCount!==1?'ies':'y'} for this ${label}?`)) return;
+  if(!confirm(`Delete ${totalCount} entr${totalCount!==1?'ies':'y'} for ${label}? This cannot be undone.`)) return false;
   const previousEntries={purchases,expenses,incomes,transfers};
   purchases=purchases.filter(p=>!purchaseIds.includes(p.id));
   expenses=expenses.filter(e=>!expenseIds.includes(e.id));
@@ -9559,7 +9717,7 @@ async function deleteEntriesForPredicate(predicate, label){
   transfers=transfers.filter(t=>!transferIds.includes(t.id));
   if(!persistLocalChange()){
     ({purchases,expenses,incomes,transfers}=previousEntries);
-    return;
+    return false;
   }
   if(editingEntry&&(
     (editingEntry.type==='purchase'&&purchaseIds.includes(editingEntry.id))||
@@ -9576,6 +9734,7 @@ async function deleteEntriesForPredicate(predicate, label){
   renderCalendarView();
   updateHdr('off');
   toast(`${totalCount} entr${totalCount!==1?'ies':'y'} deleted`);
+  return true;
 }
 async function deleteCalendarDay(){
   if(!selectedCalendarDate){
@@ -9583,120 +9742,43 @@ async function deleteCalendarDay(){
     return;
   }
   const day=new Date(selectedCalendarDate);
-  await deleteEntriesForPredicate(date=>sameDay(date,day),'day');
+  const dayLabel=day.toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+  if(!await deleteEntriesForPredicate(date=>sameDay(date,day),dayLabel))return;
+  selectedCalendarDate=null;
+  sessionDateFilter=null;
+  renderSessions();
+  renderCalendarView();
 }
 async function deleteCalendarMonth(){
   const year=calCursor.getFullYear();
   const month=calCursor.getMonth();
   const monthLabel=calCursor.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
-  await deleteEntriesForPredicate(date=>date.getFullYear()===year&&date.getMonth()===month,monthLabel);
-  if(selectedCalendarDate&&selectedCalendarDate.getFullYear()===year&&selectedCalendarDate.getMonth()===month){
+  const deleted=await deleteEntriesForPredicate(date=>date.getFullYear()===year&&date.getMonth()===month,monthLabel);
+  if(deleted&&selectedCalendarDate&&selectedCalendarDate.getFullYear()===year&&selectedCalendarDate.getMonth()===month){
     selectedCalendarDate=null;
     renderCalendarView();
   }
-}
-
-function renderCalendarDayTransactions(){
-  const emptyEl=document.getElementById('calendarDayEmpty');
-  const contentEl=document.getElementById('calendarDayContent');
-  const titleEl=document.getElementById('calendarDayTitle');
-  const countEl=document.getElementById('calendarDayCount');
-  const listEl=document.getElementById('calendarDayTransactions');
-  if(!emptyEl||!contentEl||!titleEl||!countEl||!listEl) return;
-
-  if(!selectedCalendarDate){
-    emptyEl.style.display='block';
-    contentEl.style.display='none';
-    return;
-  }
-
-  const dayEntries=getTransactionsForDate(selectedCalendarDate);
-  const dayIncome=dayEntries.reduce((sum,entry)=>sum+entryIncomeAmount(entry),0);
-  const dayExpense=dayEntries.reduce((sum,entry)=>sum+entryExpenseAmount(entry),0);
-  titleEl.textContent=selectedCalendarDate.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
-  countEl.textContent=`${dayEntries.length} transaction${dayEntries.length!==1?'s':''} · In ${fmt(dayIncome)} · Out ${fmt(dayExpense)}`;
-  emptyEl.style.display='none';
-  contentEl.style.display='block';
-
-  if(!dayEntries.length){
-    listEl.innerHTML='<div class="calendar-empty" style="background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)">No transactions recorded for this date.</div>';
-    return;
-  }
-
-  listEl.innerHTML=dayEntries.map(entry=>{
-    if(entry.type==='purchase'){
-      const p=entry.record;
-      return `<div class="hi" style="margin-bottom:0">
-        <div class="row">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            ${tag('store',p.store)}
-            ${tag('pay',p.payMode||'NA')}
-            <span style="font-size:11px;color:var(--text-secondary)">${fmtT(p.datetime)}</span>
-          </div>
-          <div style="font-size:17px;font-weight:900;color:var(--expense)">${fmtP(p.total)}</div>
-        </div>
-        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">${(p.items||[]).length} items${p.notes?` · ${safeText(p.notes)}`:''}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
-          ${(p.items||[]).map(it=>`<span style="font-size:10px;background:#F3F6F4;border:1px solid var(--border);border-radius:999px;padding:4px 8px;color:var(--text-secondary)">${safeText(it.name)} ${safeText(it.qty)}${safeText(it.unit||'pcs')}</span>`).join('')}
-        </div>
-      </div>`;
-    }
-    if(entry.type==='expense'){
-      const e=entry.record;
-      const labels=getExpenseDisplayPath(e);
-      const extra=Object.entries({liters:'L',odometer:'km',recipient:'To',warranty:'Warranty',hospital:'Hospital',medicine:'Medicine',customName:'Name'}).map(([k,lbl])=>e[k]?`<span style="font-size:10px;background:#F3F6F4;border:1px solid var(--border);border-radius:999px;padding:4px 8px;color:var(--text-secondary)">${lbl}: ${safeText(e[k])}</span>`:'').filter(Boolean).join('');
-      return `<div class="hi" style="margin-bottom:0">
-        <div class="row">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span>${coloredIconBadge(getExpenseIcon(e.category,e.subcategory,e.leaf),{label:labels.leaf||labels.subcategory||labels.category,size:'sm'})}</span>
-            ${tag('pay',e.payMode||'NA')}
-            <span style="font-size:11px;color:var(--text-secondary)">${fmtT(e.datetime)}</span>
-          </div>
-          <div style="font-size:17px;font-weight:900;color:var(--expense)">${fmtP(e.amount)}</div>
-        </div>
-        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">${safeText(labels.category)} › ${safeText(labels.subcategory)}${e.notes?` · ${safeText(e.notes)}`:''}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
-          <span style="font-size:10px;background:#F3F6F4;border:1px solid var(--border);border-radius:999px;padding:4px 8px;color:var(--text-secondary)">${safeText(labels.leaf||labels.subcategory||labels.category)}</span>
-          ${extra}
-        </div>
-      </div>`;
-    }
-    if(entry.type==='income'){
-      const i=entry.record;
-      return `<div class="hi" style="margin-bottom:0">
-        <div class="row">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <span>${coloredIconBadge(INCOME_ICONS[i.category]||'account_balance_wallet',{label:i.category,size:'sm'})}</span>
-            <span style="font-size:11px;color:var(--text-secondary)">${fmtT(i.datetime)}</span>
-          </div>
-          <div style="font-size:17px;font-weight:900;color:var(--income)">+${fmtP(i.amount)}</div>
-        </div>
-        <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">Income · ${safeText(i.category)}${i.notes?` · ${safeText(i.notes)}`:''}</div>
-      </div>`;
-    }
-    const t=entry.record;
-    const transferTone=t.kind==='own'?OWN_TRANSFER_STYLE.color:isTransferReceive(t)?'var(--income)':'var(--expense)';
-    const transferPrefix=t.kind==='own'?'':isTransferReceive(t)?'+':'−';
-    return `<div class="hi" style="margin-bottom:0">
-      <div class="row">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <span>${t.kind==='own'?`<span class="icon-badge icon-badge-sm" style="background:${OWN_TRANSFER_STYLE.bg};color:${OWN_TRANSFER_STYLE.color}">${iconHtml('swap_horiz')}</span>`:coloredIconBadge('swap_horiz',{label:'Transfer',size:'sm'})}</span>
-          <span style="font-size:11px;color:var(--text-secondary)">${fmtT(t.datetime)}</span>
-        </div>
-        <div style="font-size:17px;font-weight:900;color:${transferTone}">${transferPrefix}${fmtP(t.amount)}</div>
-      </div>
-      <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">${t.kind==='own'?'Between my accounts':`${safeText(t.direction)} · ${safeText(t.personName||'Transfer')}`} · ${safeText(t.from)} → ${safeText(t.to)}${t.notes?` · ${safeText(t.notes)}`:''}</div>
-    </div>`;
-  }).join('');
 }
 
 function renderCalendarView(){
   const title=document.getElementById('calTitle');
   const count=document.getElementById('calCount');
   const grid=document.getElementById('calendarGrid');
+  const deleteDayButton=document.getElementById('calendarDeleteDayBtn');
   if(!title||!count||!grid) return;
+  if(!grid.dataset.dateSelectionBound){
+    grid.addEventListener('click',event=>{
+      const button=event.target.closest?.('.calendar-day[data-calendar-date]');
+      if(!button)return;
+      const [year,month,day]=button.dataset.calendarDate.split('-').map(Number);
+      selectCalendarDate(year,month-1,day);
+    });
+    grid.dataset.dateSelectionBound='true';
+  }
   const year=calCursor.getFullYear();
   const month=calCursor.getMonth();
+  const hasSelectedCalendarDate=!!(selectedCalendarDate&&selectedCalendarDate.getFullYear()===year&&selectedCalendarDate.getMonth()===month);
+  if(deleteDayButton)deleteDayButton.hidden=!hasSelectedCalendarDate;
   const first=new Date(year,month,1);
   const startDay=first.getDay();
   const daysInMonth=new Date(year,month+1,0).getDate();
@@ -9738,8 +9820,8 @@ function renderCalendarView(){
     const selected=selectedCalendarDate&&selectedCalendarDate.getFullYear()===year&&selectedCalendarDate.getMonth()===month&&selectedCalendarDate.getDate()===day;
     const today=new Date();
     const isToday=today.getFullYear()===year&&today.getMonth()===month&&today.getDate()===day;
-    html+=`<div class="calendar-cell">
-      <button type="button" class="calendar-day${isToday?' today':''}"${selected||isToday?' aria-current="date"':''} aria-label="${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}" onclick="selectCalendarDate(${year},${month},${day})">${day}</button>
+    html+=`<div class="calendar-cell${selected?' selected':''}">
+      <button type="button" class="calendar-day${isToday?' today':''}${selected?' selected':''}"${selected||isToday?' aria-current="date"':''} data-calendar-date="${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}" aria-label="${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}">${day}</button>
       ${(dayMeta.expense||dayMeta.income||dayMeta.own)?`<div class="calendar-amounts">
         ${dayMeta.expense?`<div class="calendar-amt expense${cls&&dayMeta.expense>=dayMeta.income?` ${cls}`:''}" title="−${fmt(dayMeta.expense)}">${calAmt(dayMeta.expense,'expense')}</div>`:''}
         ${dayMeta.income?`<div class="calendar-amt income" title="+${fmt(dayMeta.income)}">${calAmt(dayMeta.income,'income')}</div>`:''}
@@ -9751,7 +9833,6 @@ function renderCalendarView(){
   const tail=(7-(totalCells%7))%7;
   for(let i=0;i<tail;i++)html+='<div class="calendar-cell empty"></div>';
   grid.innerHTML=html;
-  renderCalendarDayTransactions();
 }
 
 function openSett(){return goTab('ins',document.getElementById('navIns'));}

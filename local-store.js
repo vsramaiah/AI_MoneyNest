@@ -60,7 +60,8 @@
       const date = new Date(`${reminder.dueDate}T00:00:00Z`);
       if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== reminder.dueDate) return false;
       if (!["weekly", "monthly", "half-yearly", "yearly"].includes(reminder.frequency) || !Number.isInteger(reminder.anchorDay) || reminder.anchorDay < 1 || reminder.anchorDay > 31) return false;
-      if (reminder.kind === undefined) return !["amountPaise", "accountId", "toAccountId", "category", "subcategory", "leaf"].some(key => reminder[key] !== undefined);
+      if (reminder.amountPaise !== undefined && (!Number.isSafeInteger(reminder.amountPaise) || reminder.amountPaise <= 0)) return false;
+      if (reminder.kind === undefined) return !["accountId", "toAccountId", "category", "subcategory", "leaf"].some(key => reminder[key] !== undefined);
       if (!["expense", "income", "transfer"].includes(reminder.kind) || !Number.isSafeInteger(reminder.amountPaise) || reminder.amountPaise <= 0) return false;
       if (typeof reminder.accountId !== "string" || !SAFE_ID.test(reminder.accountId)) return false;
       if (reminder.kind === "transfer") return typeof reminder.toAccountId === "string" && SAFE_ID.test(reminder.toAccountId) && reminder.accountId !== reminder.toAccountId;
