@@ -16,6 +16,13 @@ test('keeps invalid dates and computes missing purchase totals', () => {
   assert.equal(state.repairs, 2);
 });
 
+test('builds catalog IDs once and extends the set as missing purchase lines are linked', () => {
+  const source = fs.readFileSync(require.resolve('../local-store.js'), 'utf8');
+  assert.match(source, /const catalogIds = new Set\(state\.groceryItems\.map\(item => item\.id\)\)/);
+  assert.match(source, /catalogIds\.add\(linked\.lines\[0\]\.itemId\)/);
+  assert.doesNotMatch(source, /const catalogIds = \(\) => new Set/);
+});
+
 test('converts numeric strings and migrates legacy budgets', () => {
   const state = normalizeState({ ...base(), expenses: [{ id: 'e1', datetime: '2026-12-01', amount: '12.5' }], budget: '500', catBudgets: { Food: '100' } }, deps);
   assert.equal(state.expenses[0].amount, 1250);
@@ -84,7 +91,7 @@ test('repairs blank grocery line names and links every line during backup load',
   assert.equal(state.repairs, 3);
 });
 
-test('preserves mismatched purchase totals and exposes their IDs as repairs', () => {
+test('preserves mismatched purchase totals without counting them as repairs', () => {
   const state = normalizeState({ ...base(), schema: 10,
     accounts: [{ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 0, archived: false }],
     groceryItems: [{ id: 'rice', name: 'Rice', baseUnit: 'kg', aliases: [] }],
@@ -92,7 +99,7 @@ test('preserves mismatched purchase totals and exposes their IDs as repairs', ()
   }, deps);
   assert.equal(state.purchases[0].total, 1800);
   assert.deepEqual([...state.totalMismatches], ['p1']);
-  assert.equal(state.repairs, 1);
+  assert.equal(state.repairs, 0);
 });
 
 test('marks unknown person transfer directions for review without guessing', () => {
@@ -106,13 +113,42 @@ test('marks unknown person transfer directions for review without guessing', () 
   assert.equal(state.repairs, 1);
 });
 
-test('allows account-link problems to load so rendering can offer repair', () => {
+test('repairs broken transaction account links to Unspecified payment', () => {
   const state = normalizeState({ ...base(), schema: 10,
     accounts: [{ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 0, archived: false }],
-    groceryItems: [], expenses: [{ id: 'broken', datetime: '2026-12-01', amount: 100, accountId: 'missing' }]
+    groceryItems: [],
+    purchases: [{ id: 'p-broken', datetime: '2026-12-01', total: 100, accountId: 'missing', items: [] }],
+    expenses: [{ id: 'e-broken', datetime: '2026-12-01', amount: 100, accountId: 'missing' }],
+    incomes: [{ id: 'i-broken', datetime: '2026-12-01', amount: 100, accountId: 'missing' }],
+    transfers: [
+      { id: 't-broken', datetime: '2026-12-01', kind: 'person', direction: 'sent', amount: 100, accountId: 'missing' },
+      { id: 't-own-broken', datetime: '2026-12-01', kind: 'own', amount: 100, fromAccountId: 'missing', toAccountId: 'also-missing' }
+    ]
   }, deps);
-  assert.equal(state.expenses[0].accountId, 'missing');
-  assert.throws(() => context.window.MoneyNestAccounts.accountBalances(state), /unknown account/);
+  const unspecified = state.accounts.find(account => account.id === 'account-unspecified');
+  assert.equal(unspecified.name, 'Unspecified payment');
+  assert.equal(state.purchases[0].accountId, unspecified.id);
+  assert.equal(state.expenses[0].accountId, unspecified.id);
+  assert.equal(state.incomes[0].accountId, unspecified.id);
+  assert.equal(state.transfers[0].accountId, unspecified.id);
+  assert.equal(state.transfers[1].fromAccountId, unspecified.id);
+  assert.equal(state.transfers[1].toAccountId, unspecified.id);
+  assert.doesNotThrow(() => context.window.MoneyNestAccounts.accountBalances(state));
+  assert.equal(state.repairs, 6);
+});
+
+test('repairs broken account links on recurring expense and transfer reminders', () => {
+  const state = normalizeState({ ...base(), schema: 10,
+    accounts: [{ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 0, archived: false }],
+    groceryItems: [],
+    reminders: [
+      { id: 'r-expense', title: 'Rent', dueDate: '2026-12-31', frequency: 'monthly', anchorDay: 31, kind: 'expense', amountPaise: 10000, accountId: 'missing', category: 'Rent' },
+      { id: 'r-transfer', title: 'Move funds', dueDate: '2026-12-31', frequency: 'monthly', anchorDay: 31, kind: 'transfer', amountPaise: 10000, accountId: 'bank', toAccountId: 'missing' }
+    ]
+  }, deps);
+  assert.equal(state.reminders[0].accountId, 'account-unspecified');
+  assert.equal(state.reminders[1].toAccountId, 'account-unspecified');
+  assert.equal(state.repairs, 2);
 });
 
 test('schema 6 backups keep account order, opening balances and links', () => {
@@ -185,13 +221,15 @@ test('old plain reminders remain valid and recurring reminders require complete 
   assert.equal(validReminders([{ ...plain, kind: 'transfer', amountPaise: 10000, accountId: 'bank', toAccountId: 'bank' }]), false);
 });
 
-test('schema 10 rejects recurring reminders linked to missing accounts', () => {
+test('schema 10 repairs recurring reminders linked to missing accounts', () => {
   const reminder = { id: 'pay-1', title: 'Rent', dueDate: '2026-12-31', frequency: 'monthly', anchorDay: 31, kind: 'expense', amountPaise: 100000, accountId: 'missing', category: 'Rent' };
-  assert.throws(() => normalizeState({
+  const state = normalizeState({
     ...base(), schema: 10, reminders: [reminder],
     accounts: [{ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 0, archived: false }],
     groceryItems: []
-  }, deps), /recurring entry with an invalid account/);
+  }, deps);
+  assert.equal(state.reminders[0].accountId, 'account-unspecified');
+  assert.doesNotThrow(() => context.window.MoneyNestAccounts.accountBalances(state));
 });
 
 test('schema 6 restores both legacy UPI and RuPay accounts safely', () => {

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#16275C"/>
 <title>MoneyNest Offline</title>
 <style>
-@font-face{font-family:Inter;src:url('./fonts/Inter-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Instrument Sans';src:url('./fonts/InstrumentSans-Variable.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
 :root{
   --bg:#F6F7F4;
   --panel:#fff;
@@ -23,7 +23,7 @@ body{
   display:grid;
   place-items:center;
   padding:24px;
-  font-family:Inter,system-ui,sans-serif;
+  font-family:'Instrument Sans',system-ui,sans-serif;
   color:var(--text);
   background:var(--bg);
 }
@@ -55,7 +55,7 @@ p{
   color:var(--muted);
   line-height:1.6;
 }
-a{
+button{
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -66,7 +66,11 @@ a{
   color:#fff;
   text-decoration:none;
   font-weight:700;
+  border:0;
+  cursor:pointer;
 }
+button:disabled{opacity:.7;cursor:wait}
+#retryStatus{min-height:22px;margin-top:12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -74,7 +78,30 @@ a{
     <div class="badge">M</div>
     <h1>You're offline</h1>
     <p>MoneyNest is still installed, but this page needs a connection to load. Reconnect and open the app again. Your data stays on this device.</p>
-    <a href="./moneynest-app.html">Try Again</a>
+    <button id="retryButton" type="button">Retry MoneyNest</button>
+    <p id="retryStatus" role="status" aria-live="polite"></p>
   </main>
+  <script>
+    const retryButton=document.getElementById('retryButton');
+    const retryStatus=document.getElementById('retryStatus');
+    let retrying=false;
+    async function retryMoneyNest(){
+      if(retrying)return;
+      retrying=true;
+      retryButton.disabled=true;
+      retryButton.textContent='Checking connection…';
+      retryStatus.textContent='Trying to reconnect to MoneyNest.';
+      try{
+        const response=await fetch('./moneynest-app.html',{method:'HEAD',cache:'no-store'});
+        if(response.status===200){location.replace('./moneynest-app.html');return;}
+      }catch(error){}
+      retryStatus.textContent='Still offline. MoneyNest will retry when your connection returns.';
+      retryButton.disabled=false;
+      retryButton.textContent='Retry MoneyNest';
+      retrying=false;
+    }
+    retryButton.addEventListener('click',retryMoneyNest);
+    window.addEventListener('online',retryMoneyNest);
+  </script>
 </body>
 </html>

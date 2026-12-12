@@ -15,9 +15,20 @@ test('recurring reminder dates preserve month-end anchors and leap-day anchors',
 
 test('skip advances one occurrence without creating a transaction', () => {
   const oldReminder = { id: 'rent', title: 'Rent', dueDate: '2026-01-31', frequency: 'monthly', anchorDay: 31 };
-  const next = reminders.advanceReminder(oldReminder);
+  const next = reminders.advanceReminder(oldReminder, '2026-01-31');
   assert.equal(next.dueDate, '2026-02-28');
   assert.deepEqual({ ...next, dueDate: oldReminder.dueDate }, oldReminder);
+});
+
+test('overdue reminder advancement catches up to the next future occurrence', () => {
+  const overdue = { id: 'rent', title: 'Rent', dueDate: '2026-01-31', frequency: 'monthly', anchorDay: 31 };
+  assert.equal(reminders.advanceReminder(overdue, '2026-03-15').dueDate, '2026-03-31');
+  assert.equal(reminders.advanceReminder({ ...overdue, dueDate: '2024-02-29', frequency: 'yearly', anchorDay: 29 }, '2026-12-12').dueDate, '2027-02-28');
+});
+
+test('reminder advancement rejects invalid anchor days', () => {
+  const reminder = { dueDate: '2026-01-01', frequency: 'monthly', anchorDay: 1 };
+  for (const anchorDay of [0, 32, 1.5, undefined]) assert.throws(() => reminders.nextReminderDate({ ...reminder, anchorDay }), /anchor day/);
 });
 
 test('historical net worth uses account balances through the requested month end', () => {

@@ -29,8 +29,40 @@
       }
     }
     for (const reminder of state.reminders || []) {
-      if (reminder.kind && (!ids.has(reminder.accountId) || (reminder.kind === 'transfer' && !ids.has(reminder.toAccountId)))) throw new Error('MoneyNest contains a recurring entry with an invalid account. Your data was not changed.');
+      if (!options.allowBrokenReminderLinks && reminder.kind && (!ids.has(reminder.accountId) || (reminder.kind === 'transfer' && !ids.has(reminder.toAccountId)))) throw new Error('MoneyNest contains a recurring entry with an invalid account. Your data was not changed.');
     }
+  }
+
+  function repairTransactionAccountLinks(state, ctx) {
+    const accountIds = new Set(state.accounts.map(account => account.id));
+    let unspecified = state.accounts.find(account => account.id === 'account-unspecified');
+    const ensureUnspecified = () => {
+      if (!unspecified) {
+        unspecified = { id: 'account-unspecified', name: 'Unspecified payment', type: 'bank', openingPaise: 0, archived: false };
+        state.accounts.push(unspecified);
+        accountIds.add(unspecified.id);
+      }
+      return unspecified.id;
+    };
+    const repair = (record, field) => {
+      if (accountIds.has(record[field])) return;
+      record[field] = ensureUnspecified();
+      ctx.repairs++;
+    };
+    for (const field of ['purchases', 'expenses', 'incomes']) state[field].forEach(record => repair(record, 'accountId'));
+    state.transfers.forEach(record => {
+      if (record.kind === 'own') {
+        repair(record, 'fromAccountId');
+        repair(record, 'toAccountId');
+      } else {
+        repair(record, 'accountId');
+      }
+    });
+    state.reminders.forEach(reminder => {
+      if (!reminder.kind) return;
+      repair(reminder, 'accountId');
+      if (reminder.kind === 'transfer') repair(reminder, 'toAccountId');
+    });
   }
 
   function validFavorites(value) {
@@ -133,7 +165,6 @@
         if (entry.items?.length && entry.items.every(item => item.price !== undefined && item.price !== '')) {
           const lineTotal = entry.items.reduce((sum, item) => sum + readMoney(item.price, `purchase ${entry.id} item price`), 0);
           if (lineTotal !== entry.total) {
-            ctx.repairs++;
             ctx.totalMismatches.push(entry.id);
           }
         }
@@ -211,10 +242,10 @@
   // Single entry point for restore and load: returns a clean state plus a repairs count.
   function normalizeState(data, deps) {
     if (!isMap(data)) throw new Error("MoneyNest saved data is invalid. Restore a backup.");
-    const version = data.schema ?? data.schemaVersion ?? 4;
+    const version = data.schemaVersion ?? data.schema ?? 4;
     if (!Number.isInteger(version) || version < 1 || version > SUPPORTED_SCHEMA) throw new Error(`MoneyNest saved data uses a newer format (${version}). Update the app instead of repairing it.`);
     let incoming;
-    try { incoming = window.MoneyNestMoney.migrateMoneyState(data); }
+    try { incoming = window.MoneyNestMoney.migrateMoneyState(data, SUPPORTED_SCHEMA); }
     catch (error) { throw new Error(`MoneyNest saved data has an unreadable amount. Your data was not changed. ${error.message}`); }
     const ctx = { repairs: 0, invalidDates: 0, totalMismatches: [], repairedLineKeys: new Set(), ids: new Set(), deps };
     const curMonthKey = deps.curM();
@@ -247,19 +278,21 @@
       groceryItems: incoming.groceryItems || []
     };
     if (version < 6) state = window.MoneyNestAccounts.migrateAccounts(state);
-    validateAccountLinks(state, { allowLegacyUpi: version < 8, allowBrokenLinks: true });
+    validateAccountLinks(state, { allowLegacyUpi: version < 8, allowBrokenLinks: true, allowBrokenReminderLinks: true });
     if (version < 7) state = window.MoneyNestAccounts.consolidateCreditCards(state);
     if (version < 8) state.accounts = state.accounts.map(account => account.type === 'upi' ? { ...account, type: 'bank', legacyUpiAccount: true } : account);
     state.accounts = window.MoneyNestAccounts.normalizeDefaultAccounts(state.accounts);
+    repairTransactionAccountLinks(state, ctx);
     validateAccountLinks(state, { allowBrokenLinks: true });
     if (version < 9) state = window.MoneyNestGrocery.migrateCatalog(state, () => newId(deps));
     else {
       if (!Array.isArray(state.groceryItems)) throw new Error('MoneyNest grocery catalog is invalid. Your data was not changed.');
-      const catalogIds = () => new Set(state.groceryItems.map(item => item.id));
+      const catalogIds = new Set(state.groceryItems.map(item => item.id));
       state.purchases = state.purchases.map(purchase => ({ ...purchase, items: (purchase.items || []).map((line, index) => {
-        if (catalogIds().has(line.itemId)) return line;
+        if (catalogIds.has(line.itemId)) return line;
         const linked = window.MoneyNestGrocery.linkItems(state.groceryItems, [line], () => newId(deps));
         state.groceryItems = linked.catalog;
+        catalogIds.add(linked.lines[0].itemId);
         if (!ctx.repairedLineKeys.has(`${purchase.id}:${index}`)) ctx.repairs++;
         return linked.lines[0];
       }) }));
@@ -281,8 +314,9 @@
       let parsed;
       try { parsed = JSON.parse(snapshot); } catch { throw new Error("MoneyNest saved data could not be read. Restore a backup."); }
       if (!isMap(parsed)) throw new Error("MoneyNest saved data is invalid. Restore a backup.");
-      if (parsed.schema !== undefined && (!Number.isInteger(parsed.schema) || parsed.schema < 1 || parsed.schema > SUPPORTED_SCHEMA)) {
-        throw new Error(`MoneyNest saved data uses a newer format (${parsed.schema}). Update the app instead of repairing it.`);
+      const version = parsed.schemaVersion ?? parsed.schema ?? 4;
+      if (!Number.isInteger(version) || version < 1 || version > SUPPORTED_SCHEMA) {
+        throw new Error(`MoneyNest saved data uses a newer format (${version}). Update the app instead of repairing it.`);
       }
       // A missing or wrong collection means structural damage; never treat it as "no transactions".
       for (const field of ENTRY_FIELDS) {

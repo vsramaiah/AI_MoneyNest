@@ -54,7 +54,7 @@ Monthly net cashflow is income minus expenses for the selected month; it is not 
 
 - MoneyNest has no login, cloud user account, server sync, analytics, ads, or third-party tracking.
 - Data is saved in browser `localStorage` on the current device.
-- Inter, Alata, Instrument Sans, Spline Sans Mono, and `MaterialSymbolsRounded-MoneyNest-v2.woff2` are bundled locally for offline use. Keep their license texts in `fonts/`.
+- Instrument Sans, Alata, Spline Sans Mono, and `MaterialSymbolsRounded-MoneyNest-v2.woff2` are bundled locally for offline use. Keep their license texts in `fonts/`.
 - App icon names are restricted to the local registry in `fonts/icons.js`; supplied Material SVGs override ligatures where available, and unknown names use a generic SVG rather than rendering raw icon-name text.
 - Several open windows stay in sync: when one window saves, the others reload the data automatically.
 - Data leaves the device only when you export a backup file or manually share files.
@@ -149,7 +149,7 @@ AI_MoneyNest/
 |-- service-worker.js       # Offline app-shell and runtime caching
 |-- offline.html            # Offline fallback page
 |-- serve-moneynest.ps1     # Local dev server for Windows PowerShell
-|-- fonts/                  # Inter variable font, Material Symbols subset (.woff2) and licenses
+|-- fonts/                  # Instrument Sans, Alata, Spline Sans Mono, Material Symbols subset (.woff2) and licenses
 |-- screenshot-wide.svg     # PWA wide screenshot preview
 |-- screenshot-narrow.svg   # PWA mobile screenshot preview
 |-- icon-192.png            # 192px app icon

@@ -7,10 +7,14 @@ const { Blob, File } = require('node:buffer');
 
 function backupContext(navigator, click = () => {}) {
   const events = [];
+  const stored = new Map();
   const context = {
     navigator, Blob, File, Date, console,
+    window: { MoneyNestLocalStore: { SUPPORTED_SCHEMA: 10 }, MoneyNestPriceUtils: { APP_VERSION: '2.3.4' } },
     purchases: [], expenses: [], incomes: [], transfers: [], monthlyBudgets: {}, catBudgetsByMonth: {}, categoryLabels: {}, reminders: [], favorites: [], accounts: [], groceryItems: [],
-    getDefaultPayer: () => '', getBackupStamp: () => 'stamp',
+    getDefaultPayer: () => '', getProfileName: () => 'Asha', getBackupStamp: () => 'stamp',
+    PROFILE_NAME_KEY: 'profile', DEFAULT_PAYER_KEY: 'payer',
+    localStorage: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, String(value)), removeItem: key => stored.delete(key) },
     setLastBackupAt: () => { events.push('timestamp'); return true; },
     updateBackupInfo: () => events.push('info'), toast: message => events.push(message),
     URL: { createObjectURL: () => 'blob:test', revokeObjectURL: () => {} },
@@ -18,7 +22,7 @@ function backupContext(navigator, click = () => {}) {
     document: { body: { appendChild: () => events.push('append') }, createElement: () => ({ click, remove: () => events.push('remove') }) }
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../backup-restore.js'), 'utf8'), context);
-  return { context, events };
+  return { context, events, stored };
 }
 
 test('backup shares files and records time only after success', async () => {
@@ -32,7 +36,57 @@ test('backup snapshots include accounts and grocery catalog in schema 10', () =>
   context.accounts.push({ id: 'bank', name: 'Bank', type: 'bank', openingPaise: 2500, archived: false });
   const backup = context.buildBackupSnapshot();
   assert.equal(backup.schemaVersion, 10);
+  assert.equal(backup.appVersion, '2.3.4');
+  assert.equal(backup.profileName, 'Asha');
   assert.equal(backup.accounts[0].openingPaise, 2500);
+});
+
+test('restore uses one Cancel, Replace, or Back up and Replace modal', () => {
+  const source = fs.readFileSync(require.resolve('../backup-restore.js'), 'utf8');
+  assert.match(source, /function requestRestoreChoice\(\)/);
+  assert.doesNotMatch(source, /confirm\(/);
+  const html = fs.readFileSync(require.resolve('../moneynest-app.html'), 'utf8');
+  for (const choice of ['cancel', 'replace', 'backup']) assert.match(html, new RegExp(`data-restore-choice="${choice}"`));
+  assert.match(html, /Back up &amp; Replace/);
+});
+
+test('backup file type and size are checked before reading content', async () => {
+  const { context } = backupContext({});
+  let reads = 0;
+  const badFile = { name: 'backup.png', type: 'image/png', size: 10, text: async () => { reads++; return '{}'; } };
+  const event = { target: { files: [badFile], value: 'selected' } };
+  await context.handleRestoreBackup(event);
+  assert.equal(reads, 0);
+  assert.equal(event.target.value, '');
+  assert.match(context.validateBackupFile({ name: 'big.json', type: 'application/json', size: 50 * 1024 * 1024 + 1 }), /50 MB/);
+  assert.equal(context.validateBackupFile({ name: 'ok.json', type: 'application/json', size: 10 }), '');
+});
+
+test('undo snapshot includes current profile and state before replacement', () => {
+  const { context, stored } = backupContext({});
+  context.expenses.push({ id: 'existing', amount: 100 });
+  assert.equal(context.saveRestoreUndoSnapshot(), true);
+  const snapshot = JSON.parse(stored.get('mn_restore_undo_v1'));
+  assert.equal(snapshot.profileName, 'Asha');
+  assert.equal(snapshot.expenses[0].id, 'existing');
+});
+
+test('undo restore reapplies the snapshot and restores profile preferences', () => {
+  const { context, stored, events } = backupContext({});
+  const snapshot = { app: 'MoneyNest', appVersion: '2.3.4', schemaVersion: 10, profileName: 'Asha', defaultPayer: 'Ram' };
+  stored.set('mn_restore_undo_v1', JSON.stringify(snapshot));
+  context.validateBackupShape = () => ({ ok: true });
+  context.applyState = data => { events.push(['apply', data]); return { repairs: 0 }; };
+  context.renderProfileName = () => events.push('profile');
+  context.refreshAllViews = () => events.push('refresh');
+  context.updateHdr = () => events.push('header');
+  context.showRestoredTransactions = () => events.push('transactions');
+  context.document = { getElementById: () => ({ remove: () => events.push('hide') }) };
+  assert.equal(context.undoLastRestore(), true);
+  assert.equal(stored.get('profile'), 'Asha');
+  assert.equal(stored.get('payer'), 'Ram');
+  assert.equal(stored.has('mn_restore_undo_v1'), false);
+  assert(events.some(event => Array.isArray(event) && event[0] === 'apply'));
 });
 
 test('restored transactions open the newest month with list filters cleared', () => {

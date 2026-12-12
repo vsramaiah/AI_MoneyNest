@@ -520,18 +520,37 @@ test('requested font families are local, role-assigned and precached offline', (
     assert(serviceWorker.includes(`./fonts/${file}`), `${file} should be precached`);
   }
   assert.match(app, /h1,\.wl-name,\.brand-lockup strong,\.hello-title,\.dash-balance-value[^}]*font-family:Alata/);
-  assert.match(app, /font-family:'Instrument Sans',Inter,system-ui,sans-serif/);
+  assert.match(app, /--font-body:"Instrument Sans","Segoe UI",system-ui/);
+  assert.match(app, /font-family:var\(--font-body\)/);
+  assert.doesNotMatch(app, /font-family:Inter/);
+  assert.doesNotMatch(serviceWorker, /Inter-Variable\.ttf/);
   assert.match(app, /#appVersionText,.mono-value\{font-family:'Spline Sans Mono'/);
   assert.doesNotMatch(app, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 });
 
 test('MoneyNest palette covers requested card headers, tabs, metrics, alerts and Add nav', () => {
   assert.match(app, /--primary:#102359;--primary-strong:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317/);
+  assert.match(app, /--border-strong:#B7B5AC/);
+  assert.match(app, /--gold-foreground:#765300/);
+  assert.match(app, /\.backup-status-strip[^}]*color:var\(--gold-foreground\)/);
+  assert.match(app, /\.report-account-icon\.cash\{background:#FBF0D2;color:var\(--gold-foreground\)\}/);
+  assert.match(app, /\.tool-icon\.insight-icon\{background:var\(--gold-soft\);color:var\(--gold-foreground\)\}/);
   assert.match(app, /#v-dash \.home-top-items-header[^}]*background:#EEF1F8/);
   assert.match(app, /#reportsOverviewPanel \.insights-card-head \.insights-card-title::before\{content:none\}/);
   assert.match(app, /\.seg button\.on,\.stab\.on,\.insights-tabchip\.active[^}]*background:#102359!important/);
   assert.match(app, /\.nav \.add-btn \.nav-icon\{background:#E3A317!important;color:#102359!important\}/);
   assert.match(app, /\.grocery-alert-card,\.home-price-alerts[^}]*background:#FBF0D2!important/);
+});
+
+test('gold foreground meets readable contrast on the warm gold surface', () => {
+  const foreground = app.match(/--gold-foreground:(#[0-9A-Fa-f]{6})/)?.[1];
+  const background = app.match(/--gold-soft:(#[0-9A-Fa-f]{6})/)?.[1];
+  const luminance = hex => {
+    const channels = hex.slice(1).match(/.{2}/g).map(channel => parseInt(channel, 16) / 255).map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+    return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+  };
+  const ratio = (Math.max(luminance(foreground), luminance(background)) + 0.05) / (Math.min(luminance(foreground), luminance(background)) + 0.05);
+  assert.ok(ratio >= 4.5, `gold text contrast is ${ratio.toFixed(2)}:1`);
 });
 
 test('Reports Overview starts with the budget gauge and contains just the five reference cards', () => {
@@ -555,15 +574,19 @@ test('transfer issues are surfaced in Settings and person direction stays explic
   assert.match(app, /setFormValue\('direction',record\.direction\|\|''\)/);
 });
 
-test('reports cap category changes and startup announces preserved total mismatches', () => {
+test('reports cap category changes and total mismatch warnings are dismissible', () => {
   assert.match(app, /categoryChangePercent\(item\.value,item\.prevValue\)/);
   assert.match(app, /Math\.abs\(rawChange\)>999\?'\>999'/);
-  assert.match(app, /__moneynestTotalMismatches\?\.length[\s\S]*?Totals were preserved/);
+  assert.match(app, /function showTotalMismatchNotice\(\)[\s\S]*?Saved totals were preserved/);
+  assert.match(app, /function dismissTotalMismatchNotice\(\)[\s\S]*?mn_dismissed_total_mismatches/);
+  assert.match(app, /Dismiss<\/button>/);
+  assert.doesNotMatch(app, /toast\(`\$\{window\.__moneynestTotalMismatches/);
 });
 
 test('restore warning lists the full set of replaced data', () => {
   const restore = fs.readFileSync(require.resolve('../backup-restore.js'), 'utf8');
-  assert.match(restore, /replace all current MoneyNest transactions, accounts, grocery items, budgets, reminders, and favourites/);
+  assert.match(app, /Restoring replaces your transactions, accounts, grocery items, budgets, reminders, favourites, and profile name/);
+  assert.match(restore, /saveRestoreUndoSnapshot\(\)/);
 });
 
 test('README names current backup location, categories, recurring behavior and modules', () => {

@@ -2,6 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+global.window = { MoneyNestLocalStore: { SUPPORTED_SCHEMA: 10 } };
 const { toPaise, fromPaise, decimalPaise, formatMoney, formatMoneyCompact, formatCompactAmount, formatCalendarAmount, formatMoneyInput, parseMoneyInput, migrateMoneyState, transferEffect } = require('../money.js');
 
 test('converts rupees to paise and back', () => {
@@ -23,6 +24,9 @@ test('formats Indian-grouped money inputs and parses them without changing value
   }
   assert.equal(formatMoneyInput('123456.'), '1,23,456.');
   assert.equal(parseMoneyInput('12,34,567.89'), 1234567.89);
+  assert.equal(toPaise('0.1'), 10);
+  assert.equal(toPaise('12,34,567.89'), 123456789);
+  assert.throws(() => toPaise('12.345'), /two decimal places/);
   assert.throws(() => toPaise('1,2,345'));
 });
 

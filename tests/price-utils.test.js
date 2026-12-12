@@ -13,6 +13,10 @@ test('normalizes line totals to comparable base units', () => {
     [60, 2, 'box', { perBase: 30, baseUnit: 'box' }],
     [30, 2, 'bottle', { perBase: 15, baseUnit: 'bottle' }],
     [15, 3, 'pack', { perBase: 5, baseUnit: 'pack' }],
+    [40, 500, 'gm', { perBase: 80, baseUnit: 'kg' }],
+    [40, 1, 'liter', { perBase: 40, baseUnit: 'ltr' }],
+    [120, 1, 'pieces', { perBase: 120, baseUnit: 'pcs' }],
+    [30, 2, 'bottles', { perBase: 15, baseUnit: 'bottle' }],
     [40, 0.5, 'kg', { perBase: 80, baseUnit: 'kg' }]
   ]) assert.deepEqual(normalizePrice(price, qty, unit), expected);
 });
@@ -24,6 +28,12 @@ test('normalizes item names without changing stored values', () => {
 
 test('rounds derived per-unit prices to integer paise', () => {
   assert.deepEqual(normalizePrice(250, 3, 'pcs'), { perBase: 83, baseUnit: 'pcs' });
+  assert.equal(normalizePrice(1, Number.MAX_SAFE_INTEGER, 'pcs'), null);
+});
+
+test('normalizes Unicode compatibility forms before matching names', () => {
+  assert.equal(normalizeName('  Ｔｏｍａｔｏ　 Ｓａｕｃｅ '), 'tomato sauce');
+  assert.equal(normalizeItemVariant('Ｔｏｍａｔｏｅｓ'), normalizeItemVariant('tomato'));
 });
 
 test('groups common singular and plural forms without merging different products', () => {
@@ -50,4 +60,5 @@ test('rejects invalid, zero and unsupported quantities or prices', () => {
   for (const args of [[40, 0, 'kg'], [40, 'bad', 'kg'], [40, null, 'kg'], [0, 1, 'kg'], [Infinity, 1, 'kg'], [5, 1, 'rs']]) {
     assert.equal(normalizePrice(...args), null);
   }
+  for (const unit of ['constructor', '__proto__', 'toString']) assert.equal(normalizePrice(40, 1, unit), null);
 });

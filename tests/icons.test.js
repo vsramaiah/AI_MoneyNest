@@ -140,7 +140,7 @@ test('category icon list covers every expense category and subcategory path', ()
 test('icon registry is loaded before app code and cached for offline use', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'moneynest-app.html'), 'utf8');
   const serviceWorker = fs.readFileSync(path.join(__dirname, '..', 'service-worker.js'), 'utf8');
-  assert.match(html, /<script src="\.\/fonts\/icons\.js"><\/script>\s*<script>/);
+  assert.match(html, /<script src="\.\/fonts\/icons\.js\?v=[^"]+"><\/script>\s*<script>/);
   assert.match(html, /const CATEGORY_ICONS=window\.MoneyNestIcons\.categoryIcons/);
   assert.match(html, /materialSymbolNames\.includes\(name\)/);
   assert.match(html, /return `<span class="\$\{cls\}">\$\{name\}<\/span>`/);
@@ -181,9 +181,10 @@ test('icon registry is loaded before app code and cached for offline use', () =>
   assert.match(html, /id="openAddCategoryLimits" onclick="openCategoriesManager\(\)"><span class="material-symbols-rounded" aria-hidden="true">tune<\/span><span>Category &amp; Limits<\/span>/);
   assert.match(html, /id="viewFavoritesBtn" onclick="openFavoritesList\(\)"><span class="material-symbols-rounded" aria-hidden="true">favorite<\/span><span>Favourites<\/span>/);
   assert.match(html, /#v-add #addMainPanel>\.subtabs \.stab \.material-symbols-rounded\{display:inline-grid;place-items:center;flex:0 0 18px;width:18px;height:18px;min-width:18px;font-size:18px;line-height:1\}/);
-  assert.match(html, /id="addTab-expense" onclick="setAddMode\('expense'\)"><span class="material-symbols-rounded" aria-hidden="true">payments<\/span>Expense/);
-  assert.match(html, /id="addTab-income" onclick="setAddMode\('income'\)"><span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet<\/span>Income/);
-  assert.match(html, /id="addTab-transfer" onclick="setAddMode\('transfer'\)"><span class="material-symbols-rounded" aria-hidden="true">swap_horiz<\/span>Transfer/);
+  assert.match(html, /id="addTab-expense" role="tab"[^>]*aria-selected="true" data-add-mode="expense"/);
+  assert.match(html, /id="addTab-income" role="tab"[^>]*aria-selected="false" data-add-mode="income"/);
+  assert.match(html, /id="addTab-transfer" role="tab"[^>]*aria-selected="false" data-add-mode="transfer"/);
+  assert.doesNotMatch(html, /id="addTab-(?:expense|income|transfer)" onclick=/);
   assert.match(html, /function enhanceSelectDropdownIcons\(root=document\)/);
   assert.match(html, /wrapper\.insertAdjacentHTML\('beforeend',iconHtml\('keyboard_arrow_down'\)\)/);
   assert.match(html, /aria-label="Move \$\{safeText\(account\.name\)\} up">\$\{iconHtml\('keyboard_arrow_up'\)\}/);
@@ -198,6 +199,6 @@ test('icon registry is loaded before app code and cached for offline use', () =>
   assert.match(html, /class="dash-month-switch">[\s\S]*?aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward<\/span>[\s\S]*?aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward<\/span>/);
   assert.match(html, /class="insights-month-switch reports-month-switch"[\s\S]*?aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward<\/span>[\s\S]*?aria-label="Next month"><span class="material-symbols-rounded" aria-hidden="true">chevron_forward<\/span>/);
   assert.match(html, /mn-inline-icon/);
-  assert.match(serviceWorker, /"\.\/fonts\/icons\.js"/);
-  assert.match(serviceWorker, /const FONT_CACHE = `\$\{VERSION\}-fonts`/);
+  assert.match(serviceWorker, /"\.\/fonts\/icons\.js\?v=[^"]+"/);
+  assert.match(serviceWorker, /const FONT_CACHE = "moneynest-fonts"/);
 });

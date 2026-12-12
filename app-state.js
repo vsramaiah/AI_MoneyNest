@@ -42,6 +42,7 @@ function applyState(data){
   favorites=state.favorites;
   accounts=window.MoneyNestAccounts.normalizeDefaultAccounts(state.accounts);
   groceryItems=state.groceryItems;
+  requestPersistentStorageAfterFirstEntry();
   // The data is already saved at this point, so a cache problem must not look like a failed restore.
   window.__moneynestMigrated=state.migrated;
   window.__moneynestAccountsMigrated=state.accountsMigrated;
@@ -64,12 +65,23 @@ function saveLocal(){
       accounts,
       groceryItems
     });
+    requestPersistentStorageAfterFirstEntry();
     return true;
   }catch(err){
     console.warn(err);
     toast(err.message||'Local save failed. Export a backup and free browser storage.',4500);
     return false;
   }
+}
+function requestPersistentStorageAfterFirstEntry(){
+  if(!(purchases.length||expenses.length||incomes.length||transfers.length)) return;
+  if(typeof navigator==='undefined'||!navigator.storage||typeof navigator.storage.persist!=='function') return;
+  const key='mn_storage_persistence_requested';
+  try{
+    if(localStorage.getItem(key)) return;
+    localStorage.setItem(key,'1');
+    Promise.resolve(navigator.storage.persist()).catch(error=>console.warn('Persistent storage request failed',error));
+  }catch(error){console.warn('Persistent storage request failed',error);}
 }
 // Keeps several open windows/tabs in sync: reload from storage when another window saves.
 function handleStorageEvent(event){
@@ -90,6 +102,7 @@ function handleStorageEvent(event){
     }
     refreshAllViews();
     updateHdr();
+    showTotalMismatchNotice();
     toast('Updated from another MoneyNest window');
   }catch(err){
     console.warn('Could not sync from another window',err);
@@ -186,6 +199,15 @@ function setBackupStatusMessage(element,message){
   element.replaceChildren(label,text);
 }
 function hasAnyLocalData(){
+  const defaultAccountDetails={
+    'account-cash':{name:'Cash',type:'cash'},
+    'account-bank':{name:'Account',type:'bank'},
+    'account-credit':{name:'Credit Card',type:'credit_card'}
+  };
+  const hasNonDefaultAccount=accounts.some(account=>{
+    const defaults=defaultAccountDetails[account.id];
+    return !defaults||account.name!==defaults.name||account.type!==defaults.type||account.openingPaise!==0||account.archived;
+  });
   return !!(
     purchases.length||
     expenses.length||
@@ -194,7 +216,7 @@ function hasAnyLocalData(){
     reminders.length||
     favorites.length||
     groceryItems.length||
-    accounts.some(account=>account.id!=='account-bank'||account.name!=='Bank account'||account.type!=='bank'||account.openingPaise!==0||account.archived)||
+    hasNonDefaultAccount||
     Object.keys(monthlyBudgets||{}).length||
     Object.keys(catBudgetsByMonth||{}).length
   );

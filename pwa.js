@@ -59,7 +59,16 @@
 
   let deferredPrompt;
   const installBtn=document.getElementById("installBtn");
+  const installHelp=document.getElementById("installHelp");
   const isStandalone=(typeof window.matchMedia==='function'&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(
+    navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1
+  );
+
+  if(installHelp&&isIOS&&!isStandalone){
+    installHelp.hidden=false;
+    if(installBtn) installBtn.textContent='How to Install';
+  }
 
   if(installBtn&&isStandalone){
     installBtn.style.display="none";
@@ -83,6 +92,9 @@
         });
       }else if(isStandalone){
         toast("App already installed");
+      }else if(isIOS){
+        if(installHelp) installHelp.hidden=false;
+        toast("Tap Share, then Add to Home Screen");
       }else{
         toast("Install prompt is not available on this device yet");
       }

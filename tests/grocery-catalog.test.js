@@ -18,6 +18,28 @@ test('catalog migration links distinct normalized purchase names and picks commo
   assert.equal(migrated.purchases[1].items[0].name, 'rice');
 });
 
+test('package units retain compatible price history during catalog migration', () => {
+  for (const unit of ['box', 'bottle', 'pack']) {
+    const migrated = grocery.migrateCatalog({ purchases: [
+      purchase('2026-01-01', line('Tea', 1000, 1, unit)),
+      purchase('2026-01-02', line('Tea', 1500, 1, unit))
+    ] }, () => `tea-${unit}`);
+    const item = migrated.groceryItems[0];
+    assert.equal(item.baseUnit, unit);
+    assert.equal(grocery.validGroceryItems(migrated.groceryItems), true);
+    const metrics = grocery.itemMetrics(item, migrated.purchases);
+    assert.equal(metrics.history.length, 2);
+    assert.equal(metrics.lastPrice, 1500);
+  }
+});
+
+test('catalog links singular, plural and Unicode-compatible names', () => {
+  const catalog = [{ id: 'tomato', name: 'Tomatoes', baseUnit: 'kg', aliases: [] }];
+  const linked = grocery.linkItems(catalog, [line('Ｔｏｍａｔｏ', 200, 1, 'kg')], () => 'unexpected');
+  assert.equal(linked.catalog.length, 1);
+  assert.equal(linked.lines[0].itemId, 'tomato');
+});
+
 test('blank, whitespace and missing grocery names migrate to a linked fallback item', () => {
   const migrated = grocery.migrateCatalog({ purchases: [
     purchase('2026-01-01', line('', 100)),
@@ -45,6 +67,14 @@ test('linking and merging keep purchase line values and merge history by stable 
   assert.equal(restored.purchases[0].items[0].itemId, 'b');
 });
 
+test('merge rejects items with incompatible price-history units', () => {
+  const catalog = [
+    { id: 'oil', name: 'Oil', baseUnit: 'litre', aliases: [] },
+    { id: 'rice', name: 'Rice', baseUnit: 'kg', aliases: [] }
+  ];
+  assert.equal(grocery.mergeItems(catalog, [], 'oil', 'rice'), null);
+});
+
 test('price conversion compares grams and kilograms in integer paise', () => {
   const item = { id: 'rice', name: 'Rice', baseUnit: 'kg', aliases: [] };
   const metrics = grocery.itemMetrics(item, [
@@ -57,6 +87,17 @@ test('price conversion compares grams and kilograms in integer paise', () => {
   assert.equal(metrics.cheapestStore, 'Shop');
   assert.equal(metrics.alert, true);
   assert.equal(metrics.otherUnitCount, 0);
+});
+
+test('invalid purchase dates do not become the latest dated price', () => {
+  const item = { id: 'rice', name: 'Rice', baseUnit: 'kg', aliases: [] };
+  const metrics = grocery.itemMetrics(item, [
+    purchase('2026-01-01', line('Rice', 900, 1, 'kg', 'rice')),
+    purchase('2026-01-05', line('Rice', 1200, 1, 'kg', 'rice')),
+    purchase('not-a-date', line('Rice', 100, 1, 'kg', 'rice'))
+  ]);
+  assert.equal(metrics.history.length, 3);
+  assert.equal(metrics.lastPrice, 1200);
 });
 
 test('item metrics count purchases with incompatible units', () => {

@@ -1,5 +1,8 @@
 (function () {
   function goTab(id, btn, deps) {
+    const currentViewId = document.querySelector(".view.on")?.id;
+    const wasAddActive = currentViewId === "v-add";
+    if (wasAddActive && id !== "add") deps.captureAddDraft?.();
     const nav = document.querySelector(".nav");
     const topbar = document.querySelector("#wrap > .topbar");
     document.querySelectorAll(".view").forEach((view) => view.classList.remove("on"));
@@ -21,17 +24,29 @@
       const calTab = document.getElementById("st-cal");
       if (sess) sess.style.display = "block";
       if (cal) cal.style.display = "none";
-      if (sessTab) sessTab.classList.add("on");
-      if (calTab) calTab.classList.remove("on");
+      if (sessTab) {
+        sessTab.classList.add("on");
+        sessTab.setAttribute("aria-selected", "true");
+        sessTab.tabIndex = 0;
+      }
+      if (calTab) {
+        calTab.classList.remove("on");
+        calTab.setAttribute("aria-selected", "false");
+        calTab.tabIndex = -1;
+      }
       deps.renderSessions();
     }
-    if (id === "add") deps.setAddMode(deps.getAddMode());
+    if (id === "add" && !wasAddActive && !deps.hasAddDraft?.()) deps.setAddMode(deps.getAddMode());
   }
 
   function setAddMode(mode, deps) {
     deps.setAddModeState(mode);
-    document.querySelectorAll('[id^="addTab-"]').forEach((element) => element.classList.remove("on"));
-    document.getElementById(`addTab-${mode}`)?.classList.add("on");
+    document.querySelectorAll('[id^="addTab-"]').forEach((element) => {
+      const selected = element.id === `addTab-${mode}`;
+      element.classList.toggle("on", selected);
+      element.setAttribute("aria-selected", String(selected));
+      element.tabIndex = selected ? 0 : -1;
+    });
     const hint = document.getElementById("addModeHint");
     if (hint) {
       hint.textContent = mode === "expense"
@@ -44,8 +59,12 @@
   }
 
   function showSubTab(id, deps) {
-    document.querySelectorAll(".stab").forEach((tab) => tab.classList.remove("on"));
-    document.getElementById(`st-${id}`).classList.add("on");
+    document.querySelectorAll('[id^="st-"]').forEach((tab) => {
+      const selected = tab.id === `st-${id}`;
+      tab.classList.toggle("on", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
     document.getElementById("sub-sess").style.display = id === "sess" ? "block" : "none";
     document.getElementById("sub-cal").style.display = id === "cal" ? "block" : "none";
     if (id === "sess") deps.renderSessions();

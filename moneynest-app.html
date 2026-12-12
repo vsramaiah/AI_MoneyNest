@@ -16,7 +16,6 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>MoneyNest</title>
 <style>
-@font-face{font-family:Inter;src:url('./fonts/Inter-Variable.ttf') format('truetype');font-style:normal;font-weight:100 900;font-display:swap}
 @font-face{font-family:Alata;src:url('./fonts/Alata-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url('./fonts/InstrumentSans-Variable.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
 @font-face{font-family:'Spline Sans Mono';src:url('./fonts/SplineSansMono-Variable.ttf') format('truetype');font-style:normal;font-weight:400 600;font-display:swap}
@@ -29,6 +28,7 @@
 .transaction-actions .tx-action-favorite{color:var(--expense);background:var(--expense-soft);border-color:var(--border)}
 .transaction-actions button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 :root{
+  --font-body:"Instrument Sans","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
   --primary:#102359;
   --primary-strong:#102359;
   --primary-soft:#E4ECFB;
@@ -47,8 +47,13 @@
   --muted:#5B6577;
   --text-tertiary:#5B6577;
   --border:#D5D4CE;
+  --border-strong:#B7B5AC;
+  --outline-soft:#E2E6DF;
+  --surface-lavender:#E9EAF2;
+  --outline-lavender:#D9DCE7;
+  --navy-deep:#000E3A;
+  --gold-foreground:#765300;
   --line:#D5D4CE;
-  --border-strong:#D5D4CE;
   --expense:#B3361B;
   --expense-soft:#F8E6E1;
   --income:#006D39;
@@ -209,7 +214,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--background);scrollbar-gutter:stable}
 body{
-  font-family:"Instrument Sans","Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  font-family:var(--font-body);
   background:
     radial-gradient(circle at top right, rgba(22,163,74,.08), transparent 28%),
     radial-gradient(circle at top left, rgba(37,111,58,.08), transparent 24%),
@@ -227,6 +232,7 @@ body{
 button,input,select,textarea{font:inherit}
 button{transition:transform var(--transition-fast),box-shadow var(--transition),background-color var(--transition),border-color var(--transition),color var(--transition),opacity var(--transition)}
 input,select,textarea{transition:border-color var(--transition),box-shadow var(--transition),background-color var(--transition),color var(--transition)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 h1,h2,h3,h4{color:var(--text-primary);line-height:var(--leading-tight);letter-spacing:-.03em}
 p{line-height:var(--leading-relaxed)}
 strong{font-weight:900}
@@ -442,7 +448,7 @@ strong{font-weight:900}
 .csv-export-type:has(input:checked){background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:none}
 .csv-export-type:has(input:focus-visible){outline:3px solid rgba(37,111,58,.2);outline-offset:2px}
 .settings-navigation-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto 20px;align-items:center;gap:10px;width:100%;min-height:64px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:#fff;color:var(--primary);text-align:left;font:inherit;cursor:pointer}
-.settings-navigation-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#E9EAF2;color:#102359}
+.settings-navigation-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--surface-lavender);color:var(--primary)}
 .settings-navigation-icon .material-symbols-rounded{font-size:21px}
 .settings-symbol-svg{display:block;width:22px;height:22px;fill:currentColor;stroke:none}
 .settings-navigation-copy{display:grid;gap:3px;min-width:0}
@@ -451,7 +457,7 @@ strong{font-weight:900}
 .settings-navigation-chevron{color:#5B6577;font-size:22px}
 .settings-reminder-dot{width:9px;height:9px;border-radius:50%;background:#D97707}
 .settings-reminder-dot[hidden]{display:none}
-.settings-subpage-head{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px;border:1px solid #D9DCE7;border-radius:14px;background:#E9EAF2;color:#102359}
+.settings-subpage-head{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px;border:1px solid var(--outline-lavender);border-radius:14px;background:var(--surface-lavender);color:var(--primary)}
 .settings-subpage-head h2{margin:0;font-size:18px;line-height:1.2}
 .settings-subpage-head p{margin:4px 0 0;color:#5B6577;font-size:12.5px}
 .settings-back-button{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:0;border-radius:12px;background:#102359;color:#fff;cursor:pointer}
@@ -467,8 +473,8 @@ strong{font-weight:900}
 .backup-section-header-badge{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--surface)}
 .backup-section-header-badge .material-symbols-rounded{display:block;font-size:18px;line-height:1}
 .backup-section-header strong{font-family:Alata,'Instrument Sans',sans-serif;font-size:16px;font-weight:400}
-.backup-status-strip{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:12px;background:var(--gold-soft);color:var(--warn);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
-.backup-status-strip .material-symbols-rounded{flex:0 0 16px;font-size:16px;color:var(--gold)}
+.backup-status-strip{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:12px;background:var(--gold-soft);color:var(--gold-foreground);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.backup-status-strip .material-symbols-rounded{flex:0 0 16px;font-size:16px;color:var(--gold-foreground)}
 .backup-status-strip .backup-status-text{font-variant-numeric:tabular-nums}
 .backup-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
 .backup-action-card{display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow)}
@@ -487,6 +493,8 @@ strong{font-weight:900}
 .csv-export-submit{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:14px;border:0;border-radius:12px;background:#006D39;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .settings-install-button{border:1px solid #006D39!important;background:#fff!important;color:#006D39!important;box-shadow:none!important}
 .settings-install-row{align-items:center}
+.settings-install-help{display:block;margin-top:4px;color:var(--text-secondary);font-size:12px;line-height:1.4}
+.settings-install-help[hidden]{display:none}
 .settings-subpage[hidden]{display:none!important}
 #wrap.settings-subpage-open>.topbar{display:none!important}
  #v-ins .settings-subpage{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;min-width:0;box-sizing:border-box;margin:-8px 0 0;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important}
@@ -735,7 +743,7 @@ strong{font-weight:900}
 .tag{display:inline-block;border-radius:var(--radius-pill);padding:3px var(--space-2);font-size:var(--font-xs);font-weight:800;line-height:1.4}
 .pb{height:7px;background:#E9E1D3;border-radius:var(--radius-pill);overflow:hidden;margin-top:var(--space-2)}
 .pf{height:100%;border-radius:var(--radius-pill);transition:width var(--transition-slow)}
-.alert{background:var(--gold-soft);border:1px solid #F5D38F;border-radius:var(--radius-md);padding:var(--space-3);font-size:var(--font-md);color:#886321;margin-bottom:var(--space-2);line-height:var(--leading-normal)}
+.alert{background:var(--gold-soft);border:1px solid #F5D38F;border-radius:var(--radius-md);padding:var(--space-3);font-size:var(--font-md);color:var(--gold-foreground);margin-bottom:var(--space-2);line-height:var(--leading-normal)}
 .alert-red{background:var(--warn-soft);border-color:#FECACA;color:var(--warn)}
 .li{
   display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:var(--space-2);box-shadow:var(--shadow)
@@ -827,6 +835,17 @@ strong{font-weight:900}
   position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#1c262d;color:#fff;padding:10px 17px;border-radius:999px;font-size:12px;font-weight:600;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;max-width:90%;text-align:center
 }
 #toast.on{opacity:1}
+.restore-undo-notice{position:fixed;left:16px;right:16px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:10010;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:520px;margin:0 auto;padding:12px 14px;border:1px solid var(--border);border-radius:16px;background:var(--surface);color:var(--text-primary);box-shadow:0 8px 24px rgba(16,35,89,.16);font-size:13px;font-weight:700}
+.restore-undo-notice[hidden]{display:none}
+.restore-undo-notice button{flex:none;border:0;border-radius:12px;padding:9px 12px;background:var(--primary);color:#fff;font-size:12px;font-weight:800;white-space:nowrap}
+.restore-confirm-overlay{z-index:10020;align-items:center;padding:18px}
+.restore-confirm-card{width:min(100%,420px);padding:20px;border:1px solid var(--border);border-radius:24px;background:var(--surface);box-shadow:0 20px 50px rgba(16,35,89,.2)}
+.restore-confirm-card h2{margin:0 0 8px;color:var(--primary);font-family:Alata,'Instrument Sans',sans-serif;font-size:22px}
+.restore-confirm-card p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.5}
+.restore-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.restore-confirm-actions button{min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:700}
+.restore-confirm-actions button[data-restore-choice="backup"]{grid-column:1/-1;border-color:var(--accent);background:var(--accent);color:#fff}
+.restore-confirm-actions button[data-restore-choice="replace"]{background:var(--primary);color:#fff}
 .update-banner{
   position:fixed;left:16px;right:16px;bottom:92px;z-index:9998;display:none;
   align-items:center;justify-content:space-between;gap:12px;
@@ -892,7 +911,7 @@ strong{font-weight:900}
 .tool-icon.expense-icon{background:var(--expense-soft);color:var(--expense)}
 .tool-icon.income-icon{background:var(--income-soft);color:var(--income)}
 .tool-icon.transfer-icon{background:var(--blue-soft);color:var(--blue)}
-.tool-icon.insight-icon{background:var(--gold-soft);color:var(--gold)}
+.tool-icon.insight-icon{background:var(--gold-soft);color:var(--gold-foreground)}
 .banner-icon{
   width:52px;height:52px;border-radius:18px;background:#FEF9C3;color:#CA8A04;display:flex;align-items:center;justify-content:center;font-size:28px
 }
@@ -3198,7 +3217,7 @@ strong{font-weight:900}
 .wl-point{display:flex;align-items:flex-start;gap:14px}
 .wl-point-icon{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);grid-template-columns:minmax(0,1fr)}
 .wl-point:nth-child(2) .wl-point-icon{background:var(--blue-soft);color:var(--blue)}
-.wl-point:nth-child(3) .wl-point-icon{background:var(--gold-soft);color:#B45309}
+.wl-point:nth-child(3) .wl-point-icon{background:var(--gold-soft);color:var(--gold-foreground)}
 .wl-point-icon .material-symbols-rounded{font-size:22px}
 .wl-point-copy{display:flex;flex-direction:column;gap:2px;padding-top:1px}
 .wl-point-copy strong{font-size:15px;font-weight:700;line-height:1.25;color:var(--text-primary)}
@@ -3402,7 +3421,7 @@ h1,h2,h3,h4{color:#1B2333;letter-spacing:-.02em}
 /* Final responsive refresh: use one restrained MoneyNest palette across views. */
 [hidden]{display:none!important}
 :root{--primary:#102359;--green:#006D39;--income:#006D39;--expense:#B3361B;--gold:#E3A317;--transfer:#2457C5;--border:#D5D4CE;--text-primary:#1B2333;--text-secondary:#5B6577;--surface:#fff;--surface-soft:#F7F6F2;--green-soft:#E3F2EA;--blue-soft:#E4ECFB;--red-soft:#F8E6E1;--account-summary-header:#102359;--account-summary-shadow:0 7px 18px rgba(24,55,39,.06);--home-navy:#102359}
-body{background:#F7F6F2!important;color:#1B2333!important;font-family:'Instrument Sans',Inter,system-ui,sans-serif}
+body{background:#F7F6F2!important;color:#1B2333!important;font-family:var(--font-body)}
 #wrap>.topbar{display:grid;gap:0;margin:0 0 12px;padding:0;overflow:hidden;border:1px solid #102359;border-radius:16px;background:#102359;color:#fff;box-shadow:none}
 #wrap>.topbar .brand-row,#wrap>.topbar .topbar-main{margin:0;padding:9px 14px;border:0!important;border-radius:0!important;background:#102359!important;color:#fff;box-shadow:none}
 #wrap>.topbar .brand-lockup strong{font-size:19px;color:#fff}
@@ -3567,7 +3586,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  #v-dash #tItems .top-items-empty{display:grid;gap:3px;padding:12px 2px;color:#5B6577;font-size:12px}
  #v-dash #tItems .top-items-empty strong{color:#1B2333;font-size:14px}
   @media(max-width:420px){#wrap>.topbar.home-header{margin-left:-12px;margin-right:-12px}#v-dash .hero-ring{width:78px;height:78px}#v-dash .dash-hero-top{grid-template-columns:minmax(0,1fr) 78px;min-height:108px}#v-dash .wallet-illustration{width:96px;height:96px;transform:scale(.78)}#v-dash .dash-balance-value{font-size:clamp(22px,8vw,31px)!important}}
- body{font-family:'Instrument Sans',Inter,system-ui,sans-serif}
+ body{font-family:var(--font-body)}
  h1,.wl-name,.brand-lockup strong,.hello-title,.dash-balance-value{font-family:Alata,'Instrument Sans',sans-serif}
  #v-dash .dash-balance-value,#v-dash .hero-metric-card .value,#v-dash .today-spent-value,#v-dash .account-total strong,#v-dash .account-card-amount,.insights-stat .value,.session-tx-amount,.tbar .amt{font-family:Alata,'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums}
  #appVersionText,.mono-value{font-family:'Spline Sans Mono',monospace;font-weight:500;font-variant-numeric:tabular-nums}
@@ -3672,12 +3691,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-hist .report-account-top>b.negative{color:#B3361B!important}
 #v-hist .report-account-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px}
 #v-hist .report-account-icon .material-symbols-rounded{font-size:18px;line-height:1}
-#v-hist .report-account-icon.cash{background:#FBF0D2;color:#B88718}
+#v-hist .report-account-icon.cash{background:#FBF0D2;color:var(--gold-foreground)}
 #v-hist .report-account-icon.bank{background:#E4ECFB;color:#2457C5}
 #v-hist .report-account-icon.credit{background:#F8E6E1;color:#B3361B}
 #v-hist .report-account-icon.upi{background:#E3F2EA;color:#006D39}
 #v-hist .report-account-icon.other{background:#E9EAF2;color:#102359}
-#v-hist .report-account-icon.cash .material-symbols-rounded{color:#B88718!important}
+#v-hist .report-account-icon.cash .material-symbols-rounded{color:var(--gold-foreground)!important}
 #v-hist .report-account-icon.bank .material-symbols-rounded{color:#2457C5!important}
 #v-hist .report-account-icon.credit .material-symbols-rounded{color:#B3361B!important}
 #v-hist .report-account-icon.upi .material-symbols-rounded{color:#006D39!important}
@@ -3971,7 +3990,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .account-manage-row:last-child{border-bottom:0;padding-bottom:2px}
 .account-manage-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px}
 .account-manage-icon .material-symbols-rounded{font-size:20px;line-height:1}
-.account-manage-icon.cash{background:#FBF0D2;color:#B88718}
+.account-manage-icon.cash{background:#FBF0D2;color:var(--gold-foreground)}
 .account-manage-icon.bank{background:#E4ECFB;color:#2457C5}
 .account-manage-icon.credit-card{background:#F8E6E1;color:#B3361B}
 .account-manage-info{display:flex;flex-direction:column;min-width:0;gap:3px}
@@ -4071,7 +4090,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #wrap .add-money-input input,#wrap .bulk-price,#wrap .dash-budget-inputs input,#wrap #binput,#wrap #reminderAmount,#wrap #accountOpening,#wrap input[data-budget-path]{font-weight:700!important}
 
 /* Onboarding welcome refresh */
-#setup{max-width:448px;background:#F8FAFC;font-family:'Instrument Sans',Inter,sans-serif}
+#setup{max-width:448px;background:#F8FAFC;font-family:var(--font-body)}
 #setup .wl-hero{margin:12px 12px 0;padding:18px 16px 56px;border-radius:20px;background:linear-gradient(125deg,#07804A 0%,#006D39 18%,#102359 58%,#000E3A 100%)}
 #setup .wl-hero::before{display:none}
 #setup .wl-brand{gap:10px}
@@ -4089,7 +4108,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #setup .wl-emblem-card img{display:block;width:100%;height:100%;object-fit:contain}
 #setup .wl-sheet{gap:18px;margin-top:-30px;padding:0 18px 24px}
 #setup .wl-actions{gap:8px;margin:0 2px;padding:10px;border:1px solid #E2E8F0;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(16,35,89,.09)}
-#setup .wl-btn{min-height:64px;gap:11px;padding:9px 12px;border-radius:13px;font-family:'Instrument Sans',Inter,sans-serif}
+#setup .wl-btn{min-height:64px;gap:11px;padding:9px 12px;border-radius:13px;font-family:var(--font-body)}
 #setup .wl-btn-primary{background:#102359;color:#fff}
 #setup .wl-btn-primary:hover{background:#102359}
 #setup .wl-btn-secondary{border-color:#E2E8F0;background:#fff;color:#102359}
@@ -4587,10 +4606,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 <div class="add-favorites-row add-header-actions" id="addFavoritesRow"><button type="button" class="add-header-action" id="openAddCategoryLimits" onclick="openCategoriesManager()"><span class="material-symbols-rounded" aria-hidden="true">tune</span><span>Category &amp; Limits</span></button><button type="button" class="view-favorites-btn add-header-action" id="viewFavoritesBtn" onclick="openFavoritesList()"><span class="material-symbols-rounded" aria-hidden="true">favorite</span><span>Favourites</span></button></div>
 
       <div class="add-panel" id="addMainPanel">
-        <div class="subtabs" style="margin:14px 0">
-          <div class="stab on" id="addTab-expense" onclick="setAddMode('expense')"><span class="material-symbols-rounded" aria-hidden="true">payments</span>Expense</div>
-          <div class="stab" id="addTab-income" onclick="setAddMode('income')"><span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span>Income</div>
-          <div class="stab" id="addTab-transfer" onclick="setAddMode('transfer')"><span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span>Transfer</div>
+        <div class="subtabs" role="tablist" aria-label="Entry type" style="margin:14px 0">
+          <div class="stab on" id="addTab-expense" role="tab" tabindex="0" aria-selected="true" data-add-mode="expense"><span class="material-symbols-rounded" aria-hidden="true">payments</span>Expense</div>
+          <div class="stab" id="addTab-income" role="tab" tabindex="-1" aria-selected="false" data-add-mode="income"><span class="material-symbols-rounded" aria-hidden="true">account_balance_wallet</span>Income</div>
+          <div class="stab" id="addTab-transfer" role="tab" tabindex="-1" aria-selected="false" data-add-mode="transfer"><span class="material-symbols-rounded" aria-hidden="true">swap_horiz</span>Transfer</div>
         </div>
       </div>
 
@@ -4648,9 +4667,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
           <div class="mc"><div class="l">Expense</div><div class="v" id="txExpense">₹0</div></div>
           <div class="mc"><div class="l">Net</div><div class="v" id="txNet">₹0</div></div>
         </div>
-        <div class="subtabs" style="margin:14px 0 0">
-          <div class="stab on" id="st-sess" onclick="showSubTab('sess')"><span class="material-symbols-rounded" aria-hidden="true">history</span>Past Sessions</div>
-          <div class="stab" id="st-cal" onclick="showSubTab('cal')"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>Calendar View</div>
+        <div class="subtabs" role="tablist" aria-label="Transaction views" style="margin:14px 0 0">
+          <div class="stab on" id="st-sess" role="tab" tabindex="0" aria-selected="true"><span class="material-symbols-rounded" aria-hidden="true">history</span>Past Sessions</div>
+          <div class="stab" id="st-cal" role="tab" tabindex="-1" aria-selected="false"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span>Calendar View</div>
         </div>
       </div>
 
@@ -4699,11 +4718,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
     <main class="analysis-shell">
     <div class="analysis-panel insights-hero" style="margin-bottom:0">
 
-      <div class="insights-tabbar">
-        <button class="insights-tabchip active" data-insights-tab="overview" onclick="setInsightsTab('overview')"><span class="material-symbols-rounded" aria-hidden="true">dashboard</span>Overview</button>
-        <button class="insights-tabchip" data-insights-tab="spending" onclick="setInsightsTab('spending')"><span class="material-symbols-rounded" aria-hidden="true">payments</span>Spending</button>
-        <button class="insights-tabchip" data-insights-tab="accounts" onclick="setInsightsTab('accounts')"><span class="material-symbols-rounded" aria-hidden="true">account_balance</span>Accounts</button>
-        <button class="insights-tabchip" data-insights-tab="groceries" onclick="setInsightsTab('groceries')"><span class="material-symbols-rounded" aria-hidden="true">shopping_basket</span>Groceries</button>
+      <div class="insights-tabbar" role="tablist" aria-label="Report sections">
+        <button class="insights-tabchip active" role="tab" aria-selected="true" data-insights-tab="overview"><span class="material-symbols-rounded" aria-hidden="true">dashboard</span>Overview</button>
+        <button class="insights-tabchip" role="tab" aria-selected="false" data-insights-tab="spending"><span class="material-symbols-rounded" aria-hidden="true">payments</span>Spending</button>
+        <button class="insights-tabchip" role="tab" aria-selected="false" data-insights-tab="accounts"><span class="material-symbols-rounded" aria-hidden="true">account_balance</span>Accounts</button>
+        <button class="insights-tabchip" role="tab" aria-selected="false" data-insights-tab="groceries"><span class="material-symbols-rounded" aria-hidden="true">shopping_basket</span>Groceries</button>
       </div>
       <div class="insights-month-switch reports-month-switch" aria-label="Reports month switch">
         <button type="button" onclick="shiftBudgetMonth(-1)" aria-label="Previous month"><span class="material-symbols-rounded" aria-hidden="true">chevron_backward</span></button>
@@ -4871,7 +4890,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
               <span>A private offline money tracker for everyday expenses, income, budgets, and transaction insights.</span>
             </div>
           </div>
-          <div class="more-item settings-install-row"><span class="more-row-icon material-symbols-rounded" aria-hidden="true">download</span><div class="more-item-main"><strong>Install MoneyNest</strong><span>Add this app to this device for quick access.</span></div><button id="installBtn" class="obtn settings-install-button">Install App</button></div>
+          <div class="more-item settings-install-row"><span class="more-row-icon material-symbols-rounded" aria-hidden="true">download</span><div class="more-item-main"><strong>Install MoneyNest</strong><span>Add this app to this device for quick access.</span><span id="installHelp" class="settings-install-help" hidden>On iPhone or iPad, tap Share, then choose “Add to Home Screen.”</span></div><button id="installBtn" class="obtn settings-install-button">Install App</button></div>
           <div class="more-item">
             <span class="more-row-icon"><svg class="settings-symbol-svg" data-icon="mobile_2" viewBox="0 0 24 24" aria-hidden="true"></svg></span>
             <div class="more-item-main">
@@ -5028,9 +5047,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 <div id="toast"></div>
 <input type="file" id="restoreBackupInput" accept=".json,.bk" style="display:none"/>
+<div class="overlay restore-confirm-overlay" id="restoreConfirmModal" hidden onclick="if(event.target===this)resolveRestoreChoice('cancel')">
+  <section class="restore-confirm-card" role="dialog" aria-modal="true" aria-labelledby="restoreConfirmTitle" aria-describedby="restoreConfirmDescription">
+    <h2 id="restoreConfirmTitle">Replace current data?</h2>
+    <p id="restoreConfirmDescription">Restoring replaces your transactions, accounts, grocery items, budgets, reminders, favourites, and profile name. An undo snapshot will be saved first.</p>
+    <div class="restore-confirm-actions">
+      <button type="button" data-restore-choice="cancel" onclick="resolveRestoreChoice('cancel')">Cancel</button>
+      <button type="button" data-restore-choice="replace" onclick="resolveRestoreChoice('replace')">Replace</button>
+      <button type="button" data-restore-choice="backup" onclick="resolveRestoreChoice('backup')">Back up &amp; Replace</button>
+    </div>
+  </section>
+</div>
 
 <div class="overlay" id="catMgrMod" onclick="if(event.target===this)closeCategoriesManager()">
-  <div class="sheet category-manager-sheet">
+  <div class="sheet category-manager-sheet" role="dialog" aria-modal="true" aria-label="Categories &amp; Limits">
     <header class="category-manager-page-header"><button type="button" onclick="closeCategoriesManager()" aria-label="Back"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></button><strong>Categories &amp; Limits</strong></header>
     <section class="category-manager-intro"><div class="category-manager-intro-heading"><h2>Categories &amp; Limits</h2><button type="button" class="category-manager-back" onclick="closeCategoriesManager()"><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span>Back</button></div><p>Rename labels or set monthly caps per category and sub-category while keeping your saved data safe.</p><div class="category-manager-total"><span><strong>Total monthly limits</strong><small>Combined cap across categories</small></span><b id="categoryManagerTotal">₹0</b></div></section>
     <div id="catMgrFields" class="category-manager-groups"></div>
@@ -5039,22 +5069,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 </div>
 
 <div class="overlay" id="txDetailMod" onclick="if(event.target===this)closeTransactionDetails()">
-  <div class="sheet tx-detail-sheet">
+  <div class="sheet tx-detail-sheet" role="dialog" aria-modal="true" aria-label="Transaction details">
     <div id="txDetailContent"></div>
   </div>
 </div>
 
-<script src="money.js"></script>
-<script src="accounts.js"></script>
-<script src="reminder-utils.js"></script>
-<script src="report-utils.js"></script>
-<script src="price-utils.js"></script>
-<script src="grocery-catalog.js"></script>
-<script src="local-store.js"></script>
-<script src="ui-shell.js"></script>
-<script src="app-state.js"></script>
-<script src="backup-restore.js"></script>
-<script src="./fonts/icons.js"></script>
+<script src="money.js?v=moneynest-ae0b7026"></script>
+<script src="accounts.js?v=moneynest-ae0b7026"></script>
+<script src="reminder-utils.js?v=moneynest-ae0b7026"></script>
+<script src="report-utils.js?v=moneynest-ae0b7026"></script>
+<script src="price-utils.js?v=moneynest-ae0b7026"></script>
+<script src="grocery-catalog.js?v=moneynest-ae0b7026"></script>
+<script src="local-store.js?v=moneynest-ae0b7026"></script>
+<script src="ui-shell.js?v=moneynest-ae0b7026"></script>
+<script src="app-state.js?v=moneynest-ae0b7026"></script>
+<script src="backup-restore.js?v=moneynest-ae0b7026"></script>
+<script src="./fonts/icons.js?v=moneynest-ae0b7026"></script>
 <script>
 const APP_VERSION=window.MoneyNestPriceUtils.APP_VERSION;
 const STORES=['Dmart','RelianceMart','Local Shop','Other'];
@@ -5248,7 +5278,7 @@ const INCOME_ICONS=window.MoneyNestIcons.incomeIcons;
 
 let purchases=[],expenses=[],incomes=[],transfers=[],monthlyBudgets={},catBudgetsByMonth={},categoryLabels={},reminders=[],favorites=[],groceryItems=[];
 let accounts=[{id:'account-bank',name:'Account',type:'bank',openingPaise:0,archived:false}];
-let addMode='expense',expState={l1:null,l2:null,l3:null};
+let addMode='expense',expState={l1:null,l2:null,l3:null},addModeDrafts={};
 // Reference arrays for defaults so changes to STORES/PAYS propagate automatically
 let selSt=STORES[0],selPy=PAYS[1],groceryEntryMode='normal';
 let histSF='All',insightCategoryFilter=null,sessionCategoryFilter=null,sessionDateFilter=null;
@@ -5352,12 +5382,12 @@ function openGroceryDetail(id){
 }
 function closeGroceryDetail(){document.getElementById('groceryDetailOverlay')?.classList.remove('on');selectedGroceryItemId=null}
 function renameGroceryItem(id){const item=groceryItems.find(entry=>entry.id===id);if(!item)return;const name=prompt('Rename grocery item',item.name);if(name===null)return;const renamed=window.MoneyNestGrocery.renameItem(groceryItems,id,name);if(!renamed){toast('Enter a unique item name');return}if(!persistCatalogChange(renamed,purchases))return;renderGroceries();openGroceryDetail(id);toast('Item renamed')}
-function mergeGroceryPrompt(id){const source=groceryItems.find(item=>item.id===id);if(!source)return;const targets=groceryItems.filter(item=>item.id!==id);if(!targets.length){toast('There are no other items to merge');return}const variant=window.MoneyNestPriceUtils.normalizeItemVariant(source.name);const suggestions=targets.filter(item=>window.MoneyNestPriceUtils.normalizeItemVariant(item.name)===variant).map(item=>item.name);const targetName=prompt(`Merge “${source.name}” into which item? Enter its exact name.${suggestions.length?` Possible matches: ${suggestions.join(', ')}.`:''}`);if(targetName===null)return;const target=targets.find(item=>window.MoneyNestPriceUtils.normalizeName(item.name)===window.MoneyNestPriceUtils.normalizeName(targetName));if(!target){toast('No matching item found');return}if(!confirm(`Merge “${source.name}” into “${target.name}”? Purchase history will move to the selected item. This can be undone for a few seconds.`))return;const previous={catalog:groceryItems.map(item=>({...item,aliases:[...item.aliases]})),purchases:purchases.map(purchase=>({...purchase,items:(purchase.items||[]).map(line=>({...line}))}))};const merged=window.MoneyNestGrocery.mergeItems(groceryItems,purchases,target.id,id);if(!merged){toast('Items could not be merged');return}if(!persistCatalogChange(merged.groceryItems,merged.purchases))return;closeGroceryDetail();renderGroceries();toastWithAction(`${source.name} merged into ${target.name}`,'Undo',()=>{const restored=window.MoneyNestGrocery.undoMerge(previous);if(persistCatalogChange(restored.catalog,restored.purchases)){renderGroceries();toast('Merge undone')}})}
+function mergeGroceryPrompt(id){const source=groceryItems.find(item=>item.id===id);if(!source)return;const targets=groceryItems.filter(item=>item.id!==id);if(!targets.length){toast('There are no other items to merge');return}const variant=window.MoneyNestPriceUtils.normalizeItemVariant(source.name);const suggestions=targets.filter(item=>window.MoneyNestPriceUtils.normalizeItemVariant(item.name)===variant).map(item=>item.name);const targetName=prompt(`Merge “${source.name}” into which item? Enter its exact name.${suggestions.length?` Possible matches: ${suggestions.join(', ')}.`:''}`);if(targetName===null)return;const target=targets.find(item=>window.MoneyNestPriceUtils.normalizeItemVariant(item.name)===window.MoneyNestPriceUtils.normalizeItemVariant(targetName));if(!target){toast('No matching item found');return}if(!confirm(`Merge “${source.name}” into “${target.name}”? Purchase history will move to the selected item. This can be undone for a few seconds.`))return;const previous={catalog:groceryItems.map(item=>({...item,aliases:[...item.aliases]})),purchases:purchases.map(purchase=>({...purchase,items:(purchase.items||[]).map(line=>({...line}))}))};const merged=window.MoneyNestGrocery.mergeItems(groceryItems,purchases,target.id,id);if(!merged){toast('Items could not be merged');return}if(!persistCatalogChange(merged.groceryItems,merged.purchases))return;closeGroceryDetail();renderGroceries();toastWithAction(`${source.name} merged into ${target.name}`,'Undo',()=>{const restored=window.MoneyNestGrocery.undoMerge(previous);if(persistCatalogChange(restored.catalog,restored.purchases)){renderGroceries();toast('Merge undone')}})}
 function persistCatalogChange(items,updatedPurchases){const previousItems=groceryItems,previousPurchases=purchases;groceryItems=items;purchases=updatedPurchases;if(!persistLocalChange()){groceryItems=previousItems;purchases=previousPurchases;return false}_buildPriceCache();return true}
 function toastWithAction(message,label,action){const node=document.getElementById('toast');node.replaceChildren(document.createTextNode(message+' '));const button=document.createElement('button');button.type='button';button.className='toast-action';button.textContent=label;button.onclick=()=>{action();node.classList.remove('on')};node.appendChild(button);node.classList.add('on');setTimeout(()=>node.classList.remove('on'),6000)}
 function groceryCatalogSuggestions(){return [...new Set(groceryItems.flatMap(item=>[item.name,...item.aliases]))]}
 function latestGroceryPurchase(item){let latest=null;for(const purchase of purchases)for(const line of purchase.items||[])if(line.itemId===item.id&&(!latest||safeTime(purchase.datetime)>safeTime(latest.purchase.datetime)))latest={purchase,line};return latest}
-function onGroceryCatalogName(input){const item=groceryItems.find(entry=>window.MoneyNestPriceUtils.normalizeName(entry.name)===window.MoneyNestPriceUtils.normalizeName(input.value)||entry.aliases.some(alias=>window.MoneyNestPriceUtils.normalizeName(alias)===window.MoneyNestPriceUtils.normalizeName(input.value)));if(!item)return;const latest=latestGroceryPurchase(item);if(latest){const row=input.closest('[data-bulk-row]');if(row){const unit=row.querySelector('.bulk-unit');if(unit)unit.value=latest.line.unit}if(document.getElementById('ef_unit'))setFormValue('unit',latest.line.unit);if(document.getElementById('ef_store'))setFormValue('store',latest.purchase.store)}}
+function onGroceryCatalogName(input){const variant=window.MoneyNestPriceUtils.normalizeItemVariant(input.value);const item=groceryItems.find(entry=>window.MoneyNestPriceUtils.normalizeItemVariant(entry.name)===variant||entry.aliases.some(alias=>window.MoneyNestPriceUtils.normalizeItemVariant(alias)===variant));if(!item)return;const latest=latestGroceryPurchase(item);if(latest){const row=input.closest('[data-bulk-row]');if(row){const unit=row.querySelector('.bulk-unit');if(unit)unit.value=latest.line.unit}if(document.getElementById('ef_unit'))setFormValue('unit',latest.line.unit);if(document.getElementById('ef_store'))setFormValue('store',latest.purchase.store)}}
 function _buildPriceCache(){
   _priceCache=Object.create(null);
   purchases.filter(p=>safeTime(p.datetime)!==null).flatMap(p=>(p.items||[]).map(it=>({...it,datetime:p.datetime,store:p.store})))
@@ -5429,7 +5459,7 @@ const fmtT=d=>safeTime(d)===null?'Invalid time':new Date(safeTime(d)).toLocaleTi
 const mKey=d=>{const time=safeTime(d);if(time===null)return '';const dt=new Date(time);return`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`;};
 const curM=()=>mKey(new Date());
 // Fix #1: escape ALL HTML-significant characters, not just single quotes
-const safeText=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const safeText=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function iconHtml(name,filled=false,extraClass=''){
   if(!name||name==='•') return '';
   const cls=['material-symbols-rounded',filled?'fill':'',name==='edit'?'mn-filled-edit':'',extraClass].filter(Boolean).join(' ');
@@ -6050,6 +6080,80 @@ function bindStaticEventHandlers(){
       if(event.key==='Escape') closeProfileNameInline();
     });
   }
+  const addPanel=document.getElementById('addMainPanel');
+  if(addPanel&&addPanel.dataset.tabsBound!=='1'){
+    addPanel.dataset.tabsBound='1';
+    addPanel.addEventListener('click',event=>{
+      const tab=event.target.closest('[data-add-mode]');
+      if(tab&&addPanel.contains(tab)) setAddMode(tab.dataset.addMode);
+    });
+  }
+  const listTabs=document.querySelector('#v-list .subtabs[role="tablist"]');
+  if(listTabs&&listTabs.dataset.bound!=='1'){
+    listTabs.dataset.bound='1';
+    listTabs.addEventListener('click',event=>{
+      const tab=event.target.closest('[role="tab"]');
+      if(tab&&listTabs.contains(tab)) showSubTab(tab.id==='st-cal'?'cal':'sess');
+    });
+  }
+  const reportTabs=document.querySelector('.insights-tabbar[role="tablist"]');
+  if(reportTabs&&reportTabs.dataset.bound!=='1'){
+    reportTabs.dataset.bound='1';
+    reportTabs.addEventListener('click',event=>{
+      const tab=event.target.closest('[data-insights-tab]');
+      if(tab&&reportTabs.contains(tab)) setInsightsTab(tab.dataset.insightsTab);
+    });
+  }
+  if(document.documentElement.dataset.tabKeyboardBound!=='1'){
+    document.documentElement.dataset.tabKeyboardBound='1';
+    document.addEventListener('keydown',event=>{
+      const tab=event.target.closest('[role="tab"]');
+      const tablist=tab?.closest('[role="tablist"]');
+      if(!tab||!tablist||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      const tabs=[...tablist.querySelectorAll('[role="tab"]')];
+      const current=tabs.indexOf(tab);
+      if(current<0||tabs.length<2) return;
+      event.preventDefault();
+      const index=event.key==='Home'?0:event.key==='End'?tabs.length-1:(current+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+      tabs[index].focus();
+      tabs[index].click();
+    });
+  }
+  bindModalFocusTraps();
+}
+
+function bindModalFocusTraps(){
+  if(document.documentElement.dataset.modalFocusBound==='1') return;
+  document.documentElement.dataset.modalFocusBound='1';
+  let activeDialog=null;
+  let returnFocus=null;
+  const isVisible=dialog=>!dialog.hidden&&dialog.getClientRects().length>0;
+  const syncDialog=()=>{
+    const dialogs=[...document.querySelectorAll('[role="dialog"][aria-modal="true"]')];
+    const nextDialog=dialogs.reverse().find(isVisible)||null;
+    if(nextDialog===activeDialog) return;
+    if(activeDialog&&returnFocus?.isConnected) returnFocus.focus({preventScroll:true});
+    activeDialog=nextDialog;
+    returnFocus=nextDialog?document.activeElement:null;
+    if(!nextDialog) return;
+    if(!nextDialog.hasAttribute('tabindex')) nextDialog.setAttribute('tabindex','-1');
+    requestAnimationFrame(()=>{
+      if(activeDialog!==nextDialog) return;
+      const first=nextDialog.querySelector('button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])');
+      (first||nextDialog).focus({preventScroll:true});
+    });
+  };
+  document.addEventListener('keydown',event=>{
+    if(event.key!=='Tab'||!activeDialog) return;
+    const focusable=[...activeDialog.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])')]
+      .filter(element=>!element.hidden&&element.getClientRects().length>0);
+    if(!focusable.length){event.preventDefault();activeDialog.focus();return;}
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey&&(document.activeElement===first||!activeDialog.contains(document.activeElement))){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&(document.activeElement===last||!activeDialog.contains(document.activeElement))){event.preventDefault();first.focus();}
+  });
+  new MutationObserver(syncDialog).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','aria-modal']});
+  syncDialog();
 }
 function startFreshSetup(){
   if(!saveLocal()) return;
@@ -6128,7 +6232,9 @@ function goTab(id,btn){
     renderGroceries,
     renderSessions,
     setAddMode,
-    getAddMode:()=>addMode
+    getAddMode:()=>addMode,
+    captureAddDraft:captureAddDraftForNavigation,
+    hasAddDraft:hasPendingAddDraft
   });
   document.getElementById('wrap')?.classList.toggle('home-active',targetId==='dash');
   if(id==='groc') setInsightsTab('groceries');
@@ -6136,10 +6242,34 @@ function goTab(id,btn){
 }
 function setAddMode(mode){
   closeFavoritesList();
-  return window.MoneyNestUI.setAddMode(mode,{
+  if(mode===addMode) return;
+  if(document.getElementById('expForm')?.style.display==='block'||expState.l1||editingDraft){
+    if(document.getElementById('expForm')?.style.display==='block') captureEditingDraft();
+    addModeDrafts[addMode]={
+      expState:{...expState},
+      groceryEntryMode,
+      editingDraft:editingDraft?{...editingDraft,bulkRows:editingDraft.bulkRows?.map(row=>({...row}))}:null,
+      editingEntry:editingEntry?{...editingEntry}:null,
+      duplicatingEntry,
+      favoriteSourceRecord
+    };
+  }
+  const savedDraft=addModeDrafts[mode];
+  const result=window.MoneyNestUI.setAddMode(mode,{
     setAddModeState:(value)=>{addMode=value;},
     resetExpPath
   });
+  if(savedDraft){
+    expState={...savedDraft.expState};
+    groceryEntryMode=savedDraft.groceryEntryMode;
+    editingDraft=savedDraft.editingDraft;
+    editingEntry=savedDraft.editingEntry;
+    duplicatingEntry=savedDraft.duplicatingEntry;
+    favoriteSourceRecord=savedDraft.favoriteSourceRecord;
+    delete addModeDrafts[mode];
+    renderExpDrillDown();
+  }
+  return result;
 }
 function showSubTab(id){
   return window.MoneyNestUI.showSubTab(id,{renderSessions,renderCalendarView});
@@ -6615,6 +6745,29 @@ function showAccountRepairNotice(){
   notice.innerHTML='<span>Some entries point to an unknown account.</span> <button type="button" class="obtn" onclick="repairUnknownAccounts()">Repair</button>';
 }
 function hideAccountRepairNotice(){document.getElementById('accountIntegrityNotice')?.remove();}
+function totalMismatchNoticeSignature(){
+  const ids=new Set(window.__moneynestTotalMismatches||[]);
+  return JSON.stringify(purchases.filter(purchase=>ids.has(purchase.id)).map(purchase=>[purchase.id,purchase.total,(purchase.items||[]).map(item=>item.price)]));
+}
+function showTotalMismatchNotice(){
+  const noticeId='purchaseTotalMismatchNotice';
+  const oldNotice=document.getElementById(noticeId);
+  const mismatches=window.__moneynestTotalMismatches||[];
+  if(!mismatches.length){oldNotice?.remove();return;}
+  const signature=totalMismatchNoticeSignature();
+  try{if(localStorage.getItem('mn_dismissed_total_mismatches')===signature){oldNotice?.remove();return;}}catch(error){}
+  const notice=oldNotice||document.createElement('div');
+  notice.id=noticeId;
+  notice.className='info-surface warn';
+  notice.setAttribute('role','alert');
+  notice.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap';
+  notice.innerHTML=`<span>${mismatches.length} purchase total${mismatches.length===1?'':'s'} differ from line prices. Saved totals were preserved.</span><button type="button" class="obtn" onclick="dismissTotalMismatchNotice()">Dismiss</button>`;
+  if(!oldNotice)document.getElementById('wrap')?.prepend(notice);
+}
+function dismissTotalMismatchNotice(){
+  try{localStorage.setItem('mn_dismissed_total_mismatches',totalMismatchNoticeSignature());}catch(error){}
+  document.getElementById('purchaseTotalMismatchNotice')?.remove();
+}
 function repairUnknownAccounts(){
   if(!keepOriginalDataCopy()){toast('Could not preserve your original data. Nothing was changed.');return;}
   let unspecified=accounts.find(account=>account.id==='account-unspecified');
@@ -7716,6 +7869,14 @@ function captureEditingDraft(){
   editingDraft=draft;
 }
 
+function captureAddDraftForNavigation(){
+  if(document.getElementById('expForm')?.style.display==='block') captureEditingDraft();
+}
+
+function hasPendingAddDraft(){
+  return !!expState.l1||!!(editingDraft&&Object.keys(editingDraft).length);
+}
+
 function changeEntryCategory(){
   if(addMode!=='expense'||!expState.l1) return;
   captureEditingDraft();
@@ -8160,6 +8321,7 @@ async function saveUnifiedEntry(){
   }
   pendingRecurringReminderId=null;
   try{localStorage.setItem('gt_last_account',kind==='own'?getFormValue('fromAccountId'):selectedAccount.id);}catch(error){}
+  delete addModeDrafts[addMode];
   editingDraft=null;
   resetExpPath();
   document.getElementById('expTotal').textContent='₹0';
@@ -8209,6 +8371,7 @@ function cancelEdit(){
   toast('Edit cancelled');
 }
 function startEdit(id,type='purchase',duplicate=false,templateRecord=null){
+  addModeDrafts={};
   editingDraft=null;
   duplicatingEntry=false;
   favoriteSourceRecord=null;
@@ -8699,8 +8862,10 @@ function setInsightsTab(tab,preserveDetailFilter=false){
   reportsView=tab==='categories'?'spending':['overview','spending','groceries','accounts'].includes(tab)?tab:'overview';
   document.getElementById('v-hist').dataset.reportsView=reportsView;
   document.querySelectorAll('[data-insights-tab]').forEach((button)=>{
-    button.classList.toggle('active', button.dataset.insightsTab===reportsView);
-    button.setAttribute('aria-pressed',String(button.dataset.insightsTab===reportsView));
+    const selected=button.dataset.insightsTab===reportsView;
+    button.classList.toggle('active',selected);
+    button.setAttribute('aria-selected',String(selected));
+    button.tabIndex=selected?0:-1;
   });
   if(reportsView!=='spending') histSF='All';
   document.getElementById('reportsOverviewPanel').hidden=reportsView!=='overview';
@@ -9599,7 +9764,7 @@ function categoryManagerLimitField(path,budgets){
 }
 
 function updateCategoryManagerTotal(){
-  const total=[...document.querySelectorAll('#catMgrFields input[data-budget-path]')].reduce((sum,input)=>{let value;try{value=window.MoneyNestMoney.parseMoneyInput(input.value);}catch(error){return sum;}return sum+(value>0?toPaise(value):0);},0);
+  const total=[...document.querySelectorAll('#catMgrFields input[data-budget-path]')].reduce((sum,input)=>{let value;try{value=window.MoneyNestMoney.parseMoneyInput(input.value);}catch(error){return sum;}return sum+(value>0?toPaise(input.value):0);},0);
   const totalEl=document.getElementById('categoryManagerTotal');
   if(totalEl) totalEl.textContent=fmt(total);
 }
@@ -9655,7 +9820,7 @@ async function saveCategoryLabels(){
     let value;try{value=window.MoneyNestMoney.parseMoneyInput(input.value);}catch(error){value=NaN;}
     const path=input.getAttribute('data-budget-path');
     if(path) delete nextBudgets[path];
-    if(Number.isFinite(value)&&value>0&&path) nextBudgets[path]=toPaise(value);
+    if(Number.isFinite(value)&&value>0&&path) nextBudgets[path]=toPaise(input.value);
   });
   categoryLabels=next;
   setCategoryBudgetsForMonth(budgetCursor,nextBudgets);
@@ -9838,7 +10003,7 @@ function renderCalendarView(){
 function openSett(){return goTab('ins',document.getElementById('navIns'));}
 function resetApp(){
   if(!confirm('Clear all local MoneyNest data on this device? This cannot be undone. Download a backup first if you need one.'))return;
-  ['gt_state_v1','gt_p','gt_e','gt_i','gt_t','gt_b','gt_cb','gt_bm','gt_cbm','gt_del','gt_cl','gt_state_prerepair','gt_profile_name','gt_app_lock_ui','gt_last_account',DEFAULT_PAYER_KEY,LAST_BACKUP_AT_KEY,ONBOARDED_KEY].forEach(k=>localStorage.removeItem(k));
+  ['gt_state_v1','gt_p','gt_e','gt_i','gt_t','gt_b','gt_cb','gt_bm','gt_cbm','gt_del','gt_cl','gt_state_prerepair','gt_profile_name','gt_app_lock_ui','gt_last_account','mn_restore_undo_v1','mn_storage_persistence_requested',DEFAULT_PAYER_KEY,LAST_BACKUP_AT_KEY,ONBOARDED_KEY].forEach(k=>localStorage.removeItem(k));
   location.reload();
 }
 
@@ -9924,8 +10089,8 @@ document.addEventListener('click',event=>{
       initApp();
       refreshAllViews();
       updateHdr();
-      if(window.__moneynestTotalMismatches?.length) toast(`${window.__moneynestTotalMismatches.length} purchase total${window.__moneynestTotalMismatches.length===1?'':'s'} differ from line prices. Totals were preserved.`,7000);
-      else if(window.__moneynestInvalidDates) toast(`${window.__moneynestInvalidDates} entries have an invalid date. Export a backup.`,7000);
+      showTotalMismatchNotice();
+      if(window.__moneynestInvalidDates) toast(`${window.__moneynestInvalidDates} entries have an invalid date. Export a backup.`,7000);
       else if(window.__moneynestRepairs) toast(`Repaired ${window.__moneynestRepairs} damaged item${window.__moneynestRepairs!==1?'s':''}. A copy of your original data is kept on this device. Download a backup now.`,7000);
     }catch(error){
       console.error('Unable to start MoneyNest',error);
@@ -9949,6 +10114,6 @@ document.addEventListener('click',event=>{
   }
 })();
 </script>
-<script src="pwa.js"></script>
+<script src="pwa.js?v=moneynest-ae0b7026"></script>
 </body>
 </html>

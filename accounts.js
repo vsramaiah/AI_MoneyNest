@@ -30,7 +30,7 @@
     const accounts = [];
     const lookup = channel => {
       const text = String(channel || '').trim().toLowerCase();
-      const key = channels[text] || 'unspecified';
+      const key = Object.prototype.hasOwnProperty.call(channels, text) ? channels[text] : 'unspecified';
       const template = templates[key];
       if (!accounts.some(account => account.id === template.id)) accounts.push({ ...template, openingPaise: 0, archived: false });
       return template.id;

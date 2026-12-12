@@ -29,7 +29,17 @@
 
   function toPaise(rupees) {
     const number = parseMoneyInput(rupees);
-    const paise = Math.round(number * 100);
+    let paise;
+    if (typeof rupees === 'string') {
+      const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(rupees.trim().replace(/,/g, ''));
+      if (!match) throw new TypeError('Money strings may contain at most two decimal places');
+      const absolute = BigInt(match[2]) * 100n + BigInt((match[3] || '').padEnd(2, '0') || '0');
+      const signed = match[1] ? -absolute : absolute;
+      if (signed > BigInt(Number.MAX_SAFE_INTEGER) || signed < BigInt(Number.MIN_SAFE_INTEGER)) throw new RangeError('Money amount is outside the safe range');
+      paise = Number(signed);
+    } else {
+      paise = Math.round(number * 100);
+    }
     if (!Number.isSafeInteger(paise)) throw new RangeError('Money amount is outside the safe range');
     return paise;
   }
@@ -99,11 +109,11 @@
     return sign + '₹' + formatCompactAmount(Math.abs(fromPaise(paise)));
   }
 
-  function migrateMoneyState(source) {
+  function migrateMoneyState(source, supportedSchema = root?.MoneyNestLocalStore?.SUPPORTED_SCHEMA) {
     if (!source || typeof source !== 'object' || Array.isArray(source)) throw new TypeError('Invalid state');
-    const version = source.schema ?? source.schemaVersion ?? 4;
+    const version = source.schemaVersion ?? source.schema ?? 4;
     if (source.schema !== undefined && source.schemaVersion !== undefined && source.schema !== source.schemaVersion) throw new RangeError('Conflicting state formats');
-    if (!Number.isInteger(version) || version < 1 || version > 10) throw new RangeError('Unsupported state format');
+    if (!Number.isInteger(supportedSchema) || !Number.isInteger(version) || version < 1 || version > supportedSchema) throw new RangeError('Unsupported state format');
     const convert = value => {
       if (version < 5) return toPaise(value);
       if (!Number.isSafeInteger(value)) throw new TypeError('Invalid paise amount');

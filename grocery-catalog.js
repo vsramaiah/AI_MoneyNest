@@ -4,7 +4,7 @@
   if (root) root.MoneyNestGrocery = api;
 })(typeof window !== 'undefined' ? window : null, function (root) {
   const priceUtils = root?.MoneyNestPriceUtils || (typeof require === 'function' ? require('./price-utils.js') : null);
-  const VALID_BASE_UNITS = new Set(['kg', 'litre', 'piece']);
+  const VALID_BASE_UNITS = new Set(['kg', 'litre', 'piece', 'box', 'bottle', 'pack']);
 
   function normalizeName(name) {
     return priceUtils.normalizeName(name);
@@ -17,9 +17,9 @@
   function measureGroup(unit) {
     const normalized = priceUtils.normalizePrice(1, 1, unit);
     if (!normalized) return null;
-    if (normalized.baseUnit === 'kg') return 'kg';
     if (normalized.baseUnit === 'ltr') return 'litre';
-    return 'piece';
+    if (normalized.baseUnit === 'pcs') return 'piece';
+    return normalized.baseUnit;
   }
 
   function uniqueId(idFactory, used) {
@@ -49,9 +49,9 @@
   }
 
   function catalogItemForName(items, name) {
-    const key = normalizeName(name);
+    const key = priceUtils.normalizeItemVariant(name);
     if (!key) return null;
-    return items.find(item => normalizeName(item.name) === key || item.aliases.some(alias => normalizeName(alias) === key)) || null;
+    return items.find(item => priceUtils.normalizeItemVariant(item.name) === key || item.aliases.some(alias => priceUtils.normalizeItemVariant(alias) === key)) || null;
   }
 
   function migrateCatalog(state, idFactory) {
@@ -62,7 +62,7 @@
     for (const purchase of state.purchases) {
       for (const line of purchase.items || []) {
         const itemName = catalogName(line.name);
-        const key = normalizeName(itemName);
+        const key = priceUtils.normalizeItemVariant(itemName);
         if (!byName.has(key)) byName.set(key, itemName);
         const type = measureGroup(line.unit || 'pcs');
         if (type) {
@@ -77,11 +77,11 @@
       const baseUnit = [...counts].sort((first, second) => second[1] - first[1])[0]?.[0] || 'piece';
       items.push({ id: uniqueId(idFactory, usedIds), name, baseUnit, aliases: [] });
     }
-    const index = new Map(items.map(item => [normalizeName(item.name), item.id]));
+    const index = new Map(items.map(item => [priceUtils.normalizeItemVariant(item.name), item.id]));
     const purchases = state.purchases.map(purchase => ({
       ...purchase,
       items: (purchase.items || []).map(line => {
-        const key = normalizeName(catalogName(line.name));
+        const key = priceUtils.normalizeItemVariant(catalogName(line.name));
         return { ...line, name: catalogName(line.name), ...(index.has(key) ? { itemId: index.get(key) } : {}) };
       })
     }));
@@ -95,7 +95,7 @@
       const name = catalogName(line.name);
       let entry = catalogItemForName(items, name);
       if (!entry) {
-        const key = normalizeName(name);
+        const key = priceUtils.normalizeItemVariant(name);
         const baseUnit = measureGroup(line.unit || 'pcs') || 'piece';
         entry = { id: uniqueId(idFactory, usedIds), name, baseUnit, aliases: [] };
         items.push(entry);
@@ -108,12 +108,12 @@
   function renameItem(items, id, nextName) {
     const name = String(nextName || '').trim().replace(/\s+/g, ' ');
     if (!name || name.length > 120 || !items.some(item => item.id === id)) return null;
-    const targetKey = normalizeName(name);
-    if (items.some(item => item.id !== id && (normalizeName(item.name) === targetKey || item.aliases.some(alias => normalizeName(alias) === targetKey)))) return null;
+    const targetKey = priceUtils.normalizeItemVariant(name);
+    if (items.some(item => item.id !== id && (priceUtils.normalizeItemVariant(item.name) === targetKey || item.aliases.some(alias => priceUtils.normalizeItemVariant(alias) === targetKey)))) return null;
     return items.map(item => {
       if (item.id !== id) return item;
       const aliases = [...item.aliases];
-      if (normalizeName(item.name) !== targetKey && !aliases.some(alias => normalizeName(alias) === normalizeName(item.name))) aliases.push(item.name);
+      if (priceUtils.normalizeItemVariant(item.name) !== targetKey && !aliases.some(alias => priceUtils.normalizeItemVariant(alias) === priceUtils.normalizeItemVariant(item.name))) aliases.push(item.name);
       return { ...item, name, aliases };
     });
   }
@@ -123,9 +123,10 @@
     const keep = catalog.find(item => item.id === keepId);
     const merge = catalog.find(item => item.id === mergeId);
     if (!keep || !merge) return null;
+    if (!measureGroup(keep.baseUnit) || measureGroup(keep.baseUnit) !== measureGroup(merge.baseUnit)) return null;
     const aliases = [...keep.aliases];
     for (const name of [merge.name, ...merge.aliases]) {
-      if (normalizeName(name) !== normalizeName(keep.name) && !aliases.some(alias => normalizeName(alias) === normalizeName(name))) aliases.push(name);
+      if (priceUtils.normalizeItemVariant(name) !== priceUtils.normalizeItemVariant(keep.name) && !aliases.some(alias => priceUtils.normalizeItemVariant(alias) === priceUtils.normalizeItemVariant(name))) aliases.push(name);
     }
     return {
       groceryItems: catalog.filter(item => item.id !== mergeId).map(item => item.id === keepId ? { ...item, aliases } : item),
@@ -153,10 +154,18 @@
       (purchase.items || []).forEach((line, itemIndex) => {
         if (line.itemId !== item.id) return;
         const price = priceUtils.normalizePrice(line.price, line.qty, line.unit || 'pcs');
-        if (price) all.push({ ...line, purchasePrice: line.price, store: purchase.store || '', datetime: purchase.datetime || '', purchaseId: purchase.id, itemIndex, purchaseIndex, price });
+        if (price) {
+          const timestamp = Date.parse(purchase.datetime || '');
+          all.push({ ...line, purchasePrice: line.price, store: purchase.store || '', datetime: purchase.datetime || '', purchaseId: purchase.id, itemIndex, purchaseIndex, timestamp: Number.isFinite(timestamp) ? timestamp : null, price });
+        }
       });
     });
-    all.sort((first, second) => (Date.parse(first.datetime) || 0) - (Date.parse(second.datetime) || 0) || first.purchaseIndex - second.purchaseIndex || first.itemIndex - second.itemIndex);
+    all.sort((first, second) => {
+      if (first.timestamp === null && second.timestamp !== null) return -1;
+      if (first.timestamp !== null && second.timestamp === null) return 1;
+      if (first.timestamp !== null && second.timestamp !== null && first.timestamp !== second.timestamp) return first.timestamp - second.timestamp;
+      return first.purchaseIndex - second.purchaseIndex || first.itemIndex - second.itemIndex;
+    });
     all.forEach((line, index) => { line.position = index; });
     const expectedUnit = item.baseUnit === 'litre' ? 'ltr' : item.baseUnit === 'piece' ? 'pcs' : item.baseUnit;
     const compatible = all.filter(line => line.price.baseUnit === expectedUnit);

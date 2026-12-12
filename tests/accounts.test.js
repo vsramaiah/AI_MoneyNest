@@ -51,6 +51,11 @@ test('keeps unknown payment methods in an unspecified account', () => {
   assert.equal(state.accounts[0].name, 'Unspecified payment');
 });
 
+test('prototype property names fall back to the unspecified account', () => {
+  const state = migrateAccounts({ purchases: [], expenses: [{ amount: 10, payMode: 'constructor' }, { amount: 20, payMode: '__proto__' }, { amount: 30, payMode: 'toString' }], incomes: [], transfers: [] });
+  assert.deepEqual(state.expenses.map(record => record.accountId), ['account-unspecified', 'account-unspecified', 'account-unspecified']);
+});
+
 test('maps debit cards and RuPay UPI using their legacy channels', () => {
   const state = migrateAccounts({ purchases: [], expenses: [{ amount: 10, payMode: 'Debit Card' }, { amount: 20, payMode: 'Rupay Credit UPI' }], incomes: [], transfers: [] });
   assert.equal(state.expenses[0].accountId, 'account-bank');
