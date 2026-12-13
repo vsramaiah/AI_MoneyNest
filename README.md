@@ -1,230 +1,328 @@
-# MoneyNest Expense and Smart Grocery Tracker
+# MoneyNest — User Guide
 
-MoneyNest is a local-first Progressive Web App for tracking groceries, household expenses, income, transfers, shopping activity, budgets, and price history. It is designed for one device first: the app stores data in the browser on that device and works offline after the app shell is cached.
+**MoneyNest Expense and Smart Grocery Tracker** is a private, local-first money tracker for everyday spending, income, transfers, household purchases, budgets, and grocery price history. This guide explains the app screen by screen and describes what its totals mean.
 
-## Install Or Run
+> **Your records are stored on this device.** MoneyNest does not sync them to an online account. Download backups regularly so you can recover your data if browser storage is cleared or the device is replaced.
 
-Open the app in Chrome, Edge, or Safari and use the browser's install option:
+## Contents
+
+1. [Getting started](#getting-started)
+2. [Home](#home)
+3. [Add entries](#add-entries)
+4. [List and Calendar View](#list-and-calendar-view)
+5. [Reports](#reports)
+6. [Settings](#settings)
+7. [How totals work](#how-totals-work)
+8. [Privacy, backup, and restore](#privacy-backup-and-restore)
+9. [Troubleshooting](#troubleshooting)
+10. [Install, run, and publish](#install-run-and-publish)
+11. [Project notes](#project-notes)
+
+## Getting started
+
+### First launch
+
+On the welcome screen, choose one of these actions:
+
+- **Start fresh** creates a new private tracker on this device.
+- **Restore a backup** loads a JSON backup previously exported from MoneyNest. Restore replaces the current data after you confirm; see [Restore a backup](#restore-a-backup).
+
+MoneyNest does not require an account or sign-in. Choose a name in Settings if you want it shown in the Home greeting.
+
+### Main navigation
+
+The bottom navigation has five screens:
+
+| Tab | Use it for |
+|---|---|
+| **Home** | Monthly cashflow, account activity, scheduled reminders, and frequently purchased grocery items. |
+| **Reports** | Overview, spending, account, and grocery reports for a selected month. |
+| **Add** | Enter an expense, income, or transfer; open Favourites and Categories & Limits. |
+| **List** | Search, filter, edit, and review transactions in Past Sessions or Calendar View. |
+| **Settings** | Manage accounts, reminders, category labels and limits, backup, CSV export, and app preferences. |
+
+The month controls on Home, Reports, and List share the selected month. Changing the month in one of these views updates the others.
+
+### Install and offline use
+
+MoneyNest is a Progressive Web App (PWA). Open the hosted site in a supported browser and use its **Install app** option. On iPhone or iPad, open the site in Safari, tap **Share**, then choose **Add to Home Screen**. After the app shell has loaded successfully, the PWA can reopen offline; features that depend on browser file access may still require browser support and permission.
+
+## Home
+
+### Monthly Net Cashflow
+
+The hero card shows the selected month and its net cashflow, with income and expense summaries. Use the month arrows to move between months. **How is this calculated?** explains the summary in the app.
+
+This is a monthly flow summary, **not** the amount currently held in your accounts.
+
+### Quick actions
+
+- **Add Income** opens the Add tab in Income mode.
+- **Add Expense** opens the Add tab in Expense mode.
+- **Transfer** opens the Add tab in Transfer mode.
+
+### Account Activity
+
+This section summarizes Cash and bank activity and Credit Card activity for the selected month, then lists the accounts. Use the month shown in the heading to understand which month's activity is displayed. Opening and prior-month balances are not carried into the selected month's Account Balances report; carry-forward balances are a separate concept.
+
+### Scheduled Reminders
+
+Home shows up to three upcoming reminders. **Mark paid** advances a plain reminder. For a typed recurring entry, the action asks you to confirm and save the prefilled transaction. **Skip** advances the reminder without recording a transaction. The reminder actions do not send push notifications.
+
+### Top Items and grocery alerts
+
+**Top Items** highlights frequently purchased grocery items; choose **Details** to open Groceries. Grocery alerts can appear when recorded prices meet the app's comparison rules.
+
+## Add entries
+
+The Add screen has **Expense**, **Income**, and **Transfer** modes. Choose the category or direction first, then complete the fields shown for that entry. The total and amount are shown before saving.
+
+### Expense
+
+1. Choose a category and, where offered, a sub-category.
+2. Enter the date and time, account/payment option, and **Paid By** name.
+3. Complete the fields shown for the selected category and choose **Save Entry**.
+
+Common fields include amount, notes, date and time, and payment method. The saved built-in payment/account labels are **Cash**, **Account**, and **Credit Card**; payment options such as UPI or Debit Card may also be available where applicable.
+
+For grocery-style categories, choose a store (**Dmart**, **RelianceMart**, **Local Shop**, or **Other**) and an entry mode:
+
+- **Single Item** records one item with its name, quantity, unit, and price.
+- **Bulk Entry** records multiple item rows and updates the bill total as you enter them.
+
+Available grocery units include g, kg, ml, litre, box, bottle, dozen, piece, and pack. Some categories show specialized fields—for example, Vehicle → Fuel can include litres and odometer; Health entries may include hospital/clinic or medicine details. The fields depend on the selected category.
+
+### Income
+
+Choose an income category, then enter the amount, date and time, account, and any optional details shown. Built-in income categories include Salary, Business, Interest, Dividends, Gifts, Refunds, Rewards, and Coupons.
+
+### Transfer
+
+Choose the transfer kind:
+
+- **With a person** records a transfer to or from a person. Enter the person and whether the money was **Sent** or **Receive**.
+- **Between my accounts** moves money between your own accounts. Choose the **From** and **To** accounts. UPI is not an account destination.
+
+Own-account transfers do not count as income or spending. A sent person transfer counts as spending; a received person transfer counts as income.
+
+### Favourites
+
+Use **Favourites** at the top of Add to reopen a saved transaction template. Review its values before saving; a favourite is a shortcut, not a new transaction by itself.
+
+### Editing an entry
+
+Open a transaction from List or a report to edit it. The editing banner offers **Change Category** when relevant and **Cancel** to abandon the edit. Saving applies the change to the existing entry rather than adding a duplicate.
+
+## List and Calendar View
+
+### Past Sessions
+
+Past Sessions groups transactions by date. Use search to find a title, category, note, or person. Open the filter button to narrow the list by **Paid by**, **Transaction type**, and **Account**. The summary shows Income, Expense, and Net for the filtered results.
+
+Use the month navigation to move through transaction history. A selected calendar date can filter Past Sessions to that day. **Clear date** removes that day filter and returns to the month's full transaction list; it does not delete data.
+
+### Calendar View
+
+Calendar View displays the selected month's transactions on a calendar. Amounts are shown with a plus or minus sign and the rupee symbol. Tap a date to open Past Sessions filtered to that day.
+
+- **Delete Day** removes all transactions for the selected date. It is shown only while a date is selected.
+- **Delete Month** removes all transactions in the displayed month.
+
+Both delete actions are destructive. Check the selected date or month before confirming.
+
+## Reports
+
+Use the month control at the top of Reports. The report sections are **Overview**, **Spending**, **Accounts**, and **Groceries**.
+
+### Overview
+
+- **This Month Overview** compares spending with the monthly budget limit, when one is set.
+- **Income vs expense · 6 months** compares monthly inflows and expenses.
+- **Net worth · 12 months** shows month-end account position over time; the month-end balances detail is available below the chart.
+- **Recent Transactions** provides a shortcut to the List.
+
+### Spending
+
+Spending reports organize expense activity by category and account. **Spending by Person** groups expenses by the Paid By name. It is an expense breakdown; income and transfers are not included in that calculation. Choose **View expense categories** to open the category breakdown.
+
+### Accounts
+
+The **Account Balances** report is for the selected month. It shows account activity and In/Out totals for that month, including flow bars where there is activity. It is not a carry-forward balance sheet: a month with no account transactions can show zero activity even when the account had money before that month.
+
+**Spending by Account** answers how expenses were allocated across accounts. It is separate from the Accounts report's monthly In/Out view.
+
+### Groceries
+
+Groceries reports and the Groceries tab use saved grocery purchases to show item price history, store comparisons, and trends where enough comparable purchases exist. Purchases count as expenses once; linking an item to the catalog does not create a second expense.
+
+## Settings
+
+### Accounts
+
+The default accounts appear in this order: **Cash**, **Account**, **Credit Card**. You can add custom accounts and choose a type. Set each opening balance to the balance from **before** the transactions you have entered, not today's balance. For a credit card, a negative opening balance represents money owed.
+
+Saved Accounts shows the opening balance. Use the row controls to edit, archive, reorder, or delete an eligible unused account. Archived accounts remain in historical records and totals but are not offered for new entries. Accounts with linked records may not be deletable until those links are resolved.
+
+### Recurring Reminders
+
+Create a reminder with a name, next due date, and frequency: weekly, monthly, half-yearly, or yearly. The type can be **Reminder only**, **Expense**, **Income**, or **Transfer**. An amount is optional for a plain reminder and can be included for a typed recurring entry; typed entries can also store the applicable account and category details.
+
+- **Reminder only:** Mark paid to advance the next due date; it does not create a transaction.
+- **Expense, Income, or Transfer:** Confirm and save the prefilled entry; this creates the transaction and advances the schedule.
+- **Skip:** Advance to the next scheduled occurrence without creating a transaction.
+- **Edit / Delete:** Change or remove the saved reminder.
+
+Reminders are shown in the app; they do not trigger operating-system notifications. Monthly/yearly dates near the end of a month adjust to the last valid day when necessary.
+
+### Categories & Limits
+
+Expand only the categories you want to edit. Rename a category or sub-category, set its monthly limit, and save. The page shows the combined monthly limit and lets you apply one limit across categories. Renaming labels changes their display while retaining saved entry data. Built-in expense categories include:
 
 ```text
-https://<github-username>.github.io/<repo-name>/
+Bills
+Entertainment
+Essentials
+Finance
+Food & Drinks
+Gifts
+Health
+Home
+Insurance
+Others
+Rent
+Shopping
+Transport
+Vehicle
 ```
 
-For local testing:
+Available sub-categories depend on the category and can be managed in this screen.
+
+### Device Backup
+
+- **Choose folder** selects a folder for backup files on browsers that support folder access. MoneyNest remembers the folder handle on this device; the browser may ask for permission again later. **Forget** removes the saved folder selection.
+- **Download** creates a JSON snapshot of MoneyNest data. If folder access is unavailable, the browser uses its normal download location.
+- **Import** selects a JSON backup to restore.
+
+Automatic scheduled backups are **not available**. You must choose **Download** to create a backup. The **Last backup** status shows the most recently completed download.
+
+Restore replaces the current saved data. Before replacement, MoneyNest offers **Cancel**, **Replace**, or **Back up & Replace**. It stores a temporary undo snapshot; after a successful restore, use **Undo restore** promptly if you need to return to the previous data. Keep a separate downloaded backup as your durable copy.
+
+### Export CSV
+
+CSV export is for spreadsheet use, not a full restore backup. Choose a period—**All**, **This Month**, **Last Month**, **3 Months**, or **Custom**—and optionally select a custom date range. Filter by **Paid By** and **Accounts**, then choose which transaction types to include: **Expense**, **Income**, and/or **Transfer**. Select **Export CSV** to download the matching rows.
+
+### Other settings
+
+- **Default Payer** prefills the Paid By field on new expenses; it can be changed per entry.
+- **Transfer review** lists person transfers whose direction needs review.
+- **App Lock Reminder** is only a reminder setting. It does not provide a PIN, biometrics, encryption, or app access control.
+- **Install MoneyNest** offers the browser install action when available, and iOS installation guidance otherwise.
+- **Clear Local Data** permanently removes MoneyNest data stored on this device. Download a backup first if you want to keep a copy.
+- The About area displays the app version and VISIRA credit.
+
+## How totals work
+
+| Name | Meaning |
+|---|---|
+| **Monthly Net Cashflow** | Selected-month income minus selected-month expenses. Person transfers count as income when received and expenses when sent; own-account transfers are excluded. |
+| **Monthly budget remaining** | The monthly budget limit minus spending counted against that budget. A budget must be set before a remaining amount is available. |
+| **Home Account Activity** | Selected-month activity summarized as Cash and bank and Credit Card, with account rows below. It is not the same as net cashflow. |
+| **Reports → Accounts** | Per-account In/Out activity for the selected month. It does not include balances carried forward from earlier months. |
+| **Spending by Person** | Expenses attributed to the Paid By field; it does not group income or transfers. |
+| **Grocery price history** | Comparable unit prices from saved purchase lines. Units must be compatible for meaningful price comparisons. |
+
+Amounts are stored as integer paise and displayed as Indian rupees with Indian-style digit grouping. For example, `₹1,00,000.00` is one lakh rupees.
+
+## Privacy, backup, and restore
+
+- MoneyNest has no login, cloud user account, server sync, ads, or analytics. Records are stored in browser storage on the current device. The selected backup-folder handle is stored locally in IndexedDB.
+- The app shell, fonts, and icon assets are bundled for offline use. The service worker caches the application files; it is not a cloud backup of your records.
+- Data leaves the device only when you export/download/share it or otherwise choose a file operation.
+- Clearing browser site data, resetting MoneyNest, or uninstalling the app may remove local records. Export a JSON backup regularly and keep it somewhere separate from the device.
+- Restoring an older backup replaces the current data with the contents of that backup. Review the confirmation and make a safety backup first if you want to preserve the current state.
+
+### Recommended backup routine
+
+1. Open **Settings**, then select **Device Backup**.
+2. Optionally choose a backup folder if your browser offers folder access.
+3. Select **Download** after important changes or on a regular schedule you choose.
+4. Confirm the Last backup time updates and keep the JSON file in a safe location.
+5. Periodically verify that you can locate the saved file; restore only when you intend to replace the current tracker.
+
+## Troubleshooting
+
+### My data is missing
+
+Check that you opened MoneyNest in the same browser profile and on the same device. Browser storage is device- and profile-specific; it does not automatically move with the app installation. If you have a JSON backup, use **Settings → Device Backup → Import**.
+
+### The app will not start
+
+The recovery screen can download raw local data, restore a backup, or reset local data. Download raw data first if you need a copy. Reset is permanent.
+
+### Backup folder or file access is unavailable
+
+Folder selection depends on browser support and permission. If unavailable, use the browser's standard download location and select a JSON file using the normal file picker when restoring.
+
+### The app appears not to update
+
+Connect to the internet, reopen the hosted app, and allow the service worker to install the latest version. Close and reopen the installed PWA if it still shows an older shell. The app's Update action may appear when a new version is ready.
+
+## Install, run, and publish
+
+### Run locally on Windows
+
+From the project folder, run:
 
 ```powershell
 .\serve-moneynest.ps1
 ```
 
-Or:
+Or use Python:
 
 ```bash
 python -m http.server 8080
 ```
 
-Then open:
+Then open `http://localhost:8080`. A local HTTP server is needed for service workers and PWA testing; opening the HTML file directly is not an equivalent test.
 
-```text
-http://localhost:8080
+### Run the automated tests
+
+```bash
+node --test
 ```
 
-## Features
+### Publish with GitHub Pages
 
-| Feature | Description |
+1. Put the contents of the project folder at the root of a GitHub repository.
+2. Push the files to the `main` branch.
+3. In repository **Settings → Pages**, choose **Deploy from a branch**.
+4. Select `main` and `/(root)`, then save.
+5. Open the published URL and test the app online and offline.
+
+The URL format is `https://<github-username>.github.io/<repo-name>/`.
+
+Before a release, run `node scripts/bump-version.mjs`, run the tests, verify backup/restore, and confirm `manifest.json`, `service-worker.js`, local fonts, and icon assets are included in the published files.
+
+For Android packaging, PWABuilder can use the live HTTPS URL. iPhone and iPad users can install from Safari using **Add to Home Screen**.
+
+## Project notes
+
+| File / folder | Purpose |
 |---|---|
-| Transactions | Add expense, income, and transfer entries |
-| Accounts | Track cash, bank and credit-card balances |
-| Grocery Tracking | Record grocery items with store, payment mode, quantity, unit, and price |
-| Bulk Grocery Entry | Add multiple grocery rows quickly |
-| Monthly Budgets | Save budgets month by month |
-| Category Limits | Track category-level budget limits per month |
-| Cashflow Summary | Show monthly income minus spending, including received and sent transfers |
-| Transactions | Review entries by date, month, and type |
-| Calendar | Browse entries by day or month and delete selected ranges |
-| Reports | View spending, account, grocery, and cashflow summaries |
-| Device Backup | Export or restore a local JSON backup |
-| Offline PWA | Cache the app shell with a service worker |
-| CSV Export | Export purchases, expenses, incomes, and transfers |
-| Scheduled Reminders | Manage recurring entries in Settings and review upcoming reminders on Home |
-| Quick-add Favourites | Open saved transaction templates using View Favourites in the Add tab |
+| `index.html` | PWA entry point. |
+| `moneynest-app.html` | Main interface, styles, and app event logic. |
+| `money.js`, `accounts.js` | Currency and account calculations/migrations. |
+| `reminder-utils.js`, `report-utils.js` | Reminder recurrence and report calculations. |
+| `price-utils.js`, `grocery-catalog.js` | Grocery price normalization, catalog, and comparisons. |
+| `local-store.js`, `app-state.js` | Local data loading, saving, and app state. |
+| `backup-restore.js` | Backup validation, export, and restore. |
+| `ui-shell.js`, `pwa.js` | Navigation, install/update flow, and browser lifecycle behavior. |
+| `fonts/` | Locally bundled fonts, icon registry, and licenses. |
+| `manifest.json`, `service-worker.js`, `offline.html` | PWA metadata, offline cache, and fallback page. |
+| `tests/` | Node.js automated tests. |
 
-Monthly net cashflow is income minus expenses for the selected month; it is not an account balance. Monthly budget remaining is the selected month's budget minus spending. Transfers with people count as income when received and spending when sent. Transfers between your own accounts are excluded from both.
-
-## Offline And Privacy Model
-
-- MoneyNest has no login, cloud user account, server sync, analytics, ads, or third-party tracking.
-- Data is saved in browser `localStorage` on the current device.
-- Instrument Sans, Alata, Spline Sans Mono, and `MaterialSymbolsRounded-MoneyNest-v2.woff2` are bundled locally for offline use. Keep their license texts in `fonts/`.
-- App icon names are restricted to the local registry in `fonts/icons.js`; supplied Material SVGs override ligatures where available, and unknown names use a generic SVG rather than rendering raw icon-name text.
-- Several open windows stay in sync: when one window saves, the others reload the data automatically.
-- Data leaves the device only when you export a backup file or manually share files.
-- A Content-Security-Policy in `moneynest-app.html` blocks requests to other sites. Update `connect-src` if you add a backend.
-- Clearing browser site data, resetting the app, or uninstalling the PWA can remove local data.
-- Export a JSON backup regularly if the data matters.
-
-## App Lock
-
-The current App Lock setting is only a reminder flag in the UI. It does not add a PIN, biometric lock, encryption, or operating-system-level protection. Use your device lock and browser profile protection for real access control.
-
-## Backup And Restore
-
-Backups are JSON files exported from the app, including accounts, account links, the grocery item catalog, recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
-
-In **Settings → Device Backup**, choose a backup folder to save future backups there and restrict Restore to backup files in that folder. The folder handle is stored locally in IndexedDB and may require permission again later. Folder access depends on browser support and may not be available on some mobile browsers; when unsupported, MoneyNest uses the browser's standard download and file picker.
-
-Existing income is assigned to Account during migration. Cash, UPI, debit cards and credit cards are mapped from their saved payment methods; unknown methods are placed in an Unspecified payment account. Opening balances start at zero and should be reviewed in Settings → Accounts. Enter each balance from before its recorded transactions, not its current balance, to avoid counting transactions twice. Earlier transfers between UPI and Account may map to the same bank account; inspect these in Settings → Transfer review and correct them where needed. A negative credit-card balance means money owed. Archived accounts remain included in the totals but cannot be used for new entries.
-
-Grocery purchases are stored once as purchases and already count toward expenses; the item catalog links purchase lines for price history without creating duplicate expenses. Item price comparisons only include compatible units, and price alerts use the latest price versus the median of up to five earlier comparable purchases.
-
-UPI is a bank payment method, not a separate account type. Previously created UPI-type accounts retain their balances, names and transaction links as separate Bank accounts; they are not merged automatically. Review these accounts if they represent the same real bank balance. Person transfers with an unrecognized direction are listed for review and are not assigned a sent/received effect.
-
-Reminders appear while the app is open; they do not send device notifications. A plain reminder’s **Mark paid** action advances its next due date and does not create a transaction. A recurring entry’s **Confirm** opens the Add form with details prefilled; saving creates the transaction and advances the due date. **Skip** advances without creating a transaction. For monthly and yearly reminders, dates such as the 31st or 29 February use the last available day of shorter months and return to the original day when possible.
-
-Recommended backup flow:
-
-1. Open **Settings**.
-2. Open **Device Backup**, optionally choose a backup folder, then choose **Download**.
-3. Store the downloaded JSON file somewhere safe.
-4. Use **Restore Backup** only with files exported from MoneyNest.
-
-## Expense Categories
-
-Top-level categories in the Add tab:
-
-```text
-Bills
-Finance
-Food & Drinks
-Essentials
-Health
-Home
-Entertainment
-Gifts
-Insurance
-Shopping
-Others
-Rent
-Transport
-Vehicle
-```
-
-Older backups may contain legacy category names such as `Groceries`, `Food & Dining`, `Cleaning Supplies`, or `Personal`. The app normalizes supported legacy names when loading older data.
-
-## Income Categories
-
-```text
-Salary
-Business
-Interest
-Dividends
-Gifts
-Refunds
-Rewards
-Coupons
-```
-
-## Transfer Logic
-
-- Transfers are stored as transaction records.
-- Person transfers count as income when received and spending when sent.
-- Transfers between your own accounts are neutral, but remain visible in activity and the calendar.
-- RuPay credit-card entries and accounts are consolidated into Credit Card. Historical transfers between the merged cards remain visible and have no effect on the combined balance.
-- Backups from this version use schema 10 and cannot be read by app versions that do not support schema 10.
-
-## Project Structure
-
-```text
-AI_MoneyNest/
-|-- index.html              # PWA entry redirect
-|-- moneynest-app.html      # Main app layout, styles, and remaining feature logic
-|-- money.js               # Paise conversion and transfer accounting
-|-- accounts.js            # Account migration and balance calculations
-|-- reminder-utils.js      # Reminder recurrence date calculations
-|-- report-utils.js        # Reporting calculations
-|-- grocery-catalog.js     # Grocery item catalog and unit price metrics
-|-- app-state.js            # Local state, profile, and backup status helpers
-|-- backup-restore.js       # Backup validation, export, and restore logic
-|-- local-store.js          # localStorage load/save/normalize helpers
-|-- ui-shell.js             # Tab navigation and modal open/close UI logic
-|-- pwa.js                  # Install prompt, online/offline events, and SW update flow
-|-- manifest.json           # PWA manifest, icons, screenshots, and shortcuts
-|-- service-worker.js       # Offline app-shell and runtime caching
-|-- offline.html            # Offline fallback page
-|-- serve-moneynest.ps1     # Local dev server for Windows PowerShell
-|-- fonts/                  # Instrument Sans, Alata, Spline Sans Mono, Material Symbols subset (.woff2) and licenses
-|-- screenshot-wide.svg     # PWA wide screenshot preview
-|-- screenshot-narrow.svg   # PWA mobile screenshot preview
-|-- icon-192.png            # 192px app icon
-|-- icon-512.png            # 512px app icon
-|-- icon-maskable.png       # Maskable PNG icon
-|-- apple-touch-icon.png    # iOS home screen icon
-`-- .nojekyll               # Disables Jekyll on GitHub Pages
-```
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | Vanilla HTML, CSS, and JavaScript |
-| Storage | Browser `localStorage` |
-| Offline | Service Worker and Cache API |
-| PWA | Web App Manifest and install prompt |
-| Packaging | GitHub Pages and optional PWABuilder |
-
-## Deploy To GitHub Pages
-
-MoneyNest works with GitHub Pages using **Deploy from a branch**.
-
-1. Create a GitHub repository.
-2. Upload the contents of this folder to the repository root.
-3. Commit the files to the `main` branch.
-4. Open GitHub **Settings > Pages**.
-5. Set **Source** to **Deploy from a branch**.
-6. Select branch `main` and folder `/ (root)`.
-7. Save and wait for the site to publish.
-
-Live URL format:
-
-```text
-https://<github-username>.github.io/<repo-name>/
-```
-
-## Release Checklist
-
-Before sharing a new version:
-
-1. Run `node scripts/bump-version.mjs` before every deploy.
-2. Open the app online and refresh twice so the latest service worker installs.
-3. Confirm the app still opens after going offline.
-4. Add a test expense, income, and transfer.
-5. Export a backup and restore it.
-6. Confirm the app install prompt and icons still work.
-7. Confirm `manifest.json`, `service-worker.js` and the `fonts/` folder are included in the deployed root.
-
-## PWABuilder Android Packaging
-
-After the GitHub Pages URL is live:
-
-1. Open the live MoneyNest URL.
-2. Confirm the app loads and works offline after refresh.
-3. Go to `https://www.pwabuilder.com/`.
-4. Paste the live URL.
-5. Review the PWA checks.
-6. Generate the Android package.
-7. Follow PWABuilder's signing and export steps.
-
-Notes:
-
-- PWABuilder needs a live `https://` URL, not localhost.
-- Android users can install either the PWA or the packaged app.
-- iPhone users install from Safari using **Add to Home Screen**.
-
-## License
-
-Personal and family use. Not for redistribution.
+App version: 2.3.4
 
 ## Credits
 
 Built by VISIRA.
-
-App version: 2.3.4
