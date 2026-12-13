@@ -246,6 +246,7 @@ test('Home update action replaces the floating update banner', () => {
   assert.match(headerActions, /class="home-update-button" type="button" id="updateReloadBtn"[^>]*hidden/);
   assert(headerActions.indexOf('id="updateReloadBtn"') < headerActions.indexOf('onclick="openHeaderSearch()"'));
   assert.doesNotMatch(app, /id="updateBanner"/);
+  assert.match(app, /\.home-update-button svg\{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1\.5/);
   const pwa = fs.readFileSync(require.resolve('../pwa.js'), 'utf8');
   assert.match(pwa, /if\(updateReloadBtn\) updateReloadBtn\.hidden=false/);
 });
@@ -410,9 +411,54 @@ test('Saved Accounts heading uses the same tinted divided card header as reminde
   assert.match(app, /class="accounts-saved-card"><div class="accounts-saved-head"/);
 });
 
+test('Saved Accounts show the opening balance instead of the current balance', () => {
+  assert.match(app, /const openingBalance=Number\.isSafeInteger\(account\.openingPaise\)\?account\.openingPaise:0/);
+  assert.match(app, /class="account-manage-balance\$\{openingBalance<0\?' negative':''\}"\>\$\{fmt\(openingBalance\)\}/);
+  assert.doesNotMatch(app, /account-manage-opening/);
+});
+
+test('Saved Accounts deletion uses the MoneyNest confirmation dialog', () => {
+  assert.match(app, /id="accountDeleteConfirmModal"[\s\S]*?role="dialog" aria-modal="true"[\s\S]*?Delete account\?[\s\S]*?data-account-delete-choice="cancel"[\s\S]*?data-account-delete-choice="delete"/);
+  const start = app.indexOf('let accountDeleteChoiceResolver=null;');
+  const end = app.indexOf('function renderDash(', start);
+  const accountDelete = app.slice(start, end);
+  assert.match(accountDelete, /async function deleteAccount\(id\)/);
+  assert.match(accountDelete, /requestAccountDeleteChoice\(\)/);
+  assert.doesNotMatch(accountDelete, /confirm\(/);
+});
+
 test('Backup & Restore header icon is centered without inline baseline offset', () => {
   assert.match(app, /\.backup-section-header-badge\{[^}]*display:grid;place-items:center/);
   assert.match(app, /\.backup-section-header-badge \.material-symbols-rounded\{display:block;font-size:18px;line-height:1\}/);
+});
+
+test('Clear Local Data uses the branded backup-first confirmation dialog', () => {
+  assert.match(app, /id="clearDataConfirmModal"[\s\S]*?role="dialog" aria-modal="true"[\s\S]*?Clear local data\?[\s\S]*?data-clear-choice="cancel"[\s\S]*?data-clear-choice="clear"[\s\S]*?data-clear-choice="backup"[^>]*>Back up &amp; Clear/);
+  const reset = app.slice(app.indexOf('async function resetApp()'), app.indexOf('const ORIGINAL_DATA_KEYS', app.indexOf('async function resetApp()')));
+  assert.match(reset, /requestClearDataChoice\(\)/);
+  assert.match(reset, /choice==='backup'&&!await downloadBackupFile\(\{silent:true\}\)/);
+  assert.doesNotMatch(reset, /confirm\(/);
+});
+
+test('Clear Local Data backs up before clearing when that action is selected', async () => {
+  const start = app.indexOf('async function resetApp()');
+  const end = app.indexOf('const ORIGINAL_DATA_KEYS', start);
+  const events = [];
+  const context = {
+    DEFAULT_PAYER_KEY: 'default-payer',
+    LAST_BACKUP_AT_KEY: 'backup-time',
+    ONBOARDED_KEY: 'onboarded',
+    requestClearDataChoice: async () => 'backup',
+    downloadBackupFile: async options => { events.push(['backup', options.silent]); return true; },
+    clearBackupDirectoryHandle: async () => events.push('clear-folder'),
+    localStorage: { removeItem: key => events.push(['remove', key]) },
+    location: { reload: () => events.push('reload') },
+    console
+  };
+  vm.runInNewContext(app.slice(start, end), context);
+  await context.resetApp();
+  assert.deepEqual(events.slice(0, 2), [['backup', true], 'clear-folder']);
+  assert.equal(events.at(-1), 'reload');
 });
 
 test('Expense category and sub-category picker uses compact three-column tiles', () => {
@@ -491,11 +537,16 @@ test('Home dashboard follows the mobile-first section order and keeps repeat-ite
   assert.match(app, /#v-dash \.home-reminders-card\{background:#fff;border-color:#D5D4CE\}/);
   assert.match(app, /#v-dash \.home-reminders-card>\.section-title\{background:#EEF1F8/);
   assert.match(app, /#v-dash \.home-reminders-card>\.section-title h2\{color:#102359\}/);
-  assert.match(app, /#v-dash \.home-reminders-card \.reminder-row-actions button\{white-space:nowrap/);
-  assert.match(app, /const homeActions=!allowDelete&&controls/);
+  assert.match(app, /#v-dash \.home-reminder-actions\{grid-column:1\/-1;display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(app, /#v-dash \.home-reminder-actions button\{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:40px;padding:0 5px;border:0;border-bottom:1px solid #D5D4CE;border-radius:0;background:#fff;color:#102359/);
+  assert.match(app, /#v-dash \.home-reminder-row\{grid-template-columns:36px minmax\(0,1fr\) auto;align-items:center/);
+  assert.match(app, /#v-dash \.home-reminder-date\{overflow:hidden;color:#5B6577/);
+  assert.match(app, /#v-dash \.home-reminder-summary\{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end/);
+  assert.match(app, /#v-dash \.home-reminder-actions button:first-child\{background:#E8F5EE;color:#005229\}/);
   const reminderRenderer = app.slice(app.indexOf('function renderReminders(){'), app.indexOf('\nfunction saveFavorite', app.indexOf('function renderReminders(){')));
   assert.match(reminderRenderer, /const homeDue=sorted\.slice\(0,3\)/);
   assert.match(reminderRenderer, /markReminderPaid\('\$\{reminder\.id\}'\)[\s\S]*skipRecurringReminder\('\$\{reminder\.id\}'\)[\s\S]*Skip/);
+  assert.match(reminderRenderer, /class="home-reminder-heading"[\s\S]*class="home-reminder-date"[\s\S]*class="home-reminder-summary">\$\{Number\.isSafeInteger\(reminder\.amountPaise\)[\s\S]*class="reminder-status-pill[\s\S]*class="home-reminder-actions"/);
   const actions = home.slice(home.indexOf('class="home-actions"'), home.indexOf('class="home-top-items-card"'));
   assert(actions.indexOf('Add Income') < actions.indexOf('Add Expense'));
   assert(actions.indexOf('Add Expense') < actions.indexOf('Transfer'));

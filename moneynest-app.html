@@ -476,6 +476,18 @@ strong{font-weight:900}
 .backup-status-strip{display:flex;align-items:flex-start;gap:8px;margin:0;padding:10px 14px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);border-radius:12px;background:var(--gold-soft);color:var(--gold-foreground);font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .backup-status-strip .material-symbols-rounded{flex:0 0 16px;font-size:16px;color:var(--gold-foreground)}
 .backup-status-strip .backup-status-text{font-variant-numeric:tabular-nums}
+.backup-folder-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface-soft)}
+.backup-folder-row strong{display:block;overflow:hidden;color:var(--text-primary);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.backup-folder-actions{display:flex;align-items:center;gap:6px;flex:none}
+.backup-folder-actions button{min-height:34px;padding:6px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--primary);font:inherit;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.backup-folder-actions button[hidden]{display:none}
+.backup-folder-picker{width:min(100%,420px);padding:18px;border:1px solid var(--border);border-radius:20px;background:var(--surface);box-shadow:var(--shadow-lg)}
+.backup-folder-picker h2{margin:0 0 6px;color:var(--primary);font-size:18px}
+.backup-folder-picker p{margin:0 0 14px;color:var(--text-secondary);font-size:13px;line-height:1.4}
+.backup-folder-picker select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-primary);font:inherit;font-size:13px}
+.backup-folder-picker-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.backup-folder-picker-actions button{min-height:38px;padding:8px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--primary);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.backup-folder-picker-actions button.primary{border-color:var(--primary);background:var(--primary);color:#fff}
 .backup-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px}
 .backup-action-card{display:flex;min-width:0;flex-direction:column;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--surface);box-shadow:var(--shadow)}
 .backup-action-copy{display:grid;align-content:start;gap:7px;min-width:0}
@@ -846,6 +858,9 @@ strong{font-weight:900}
 .restore-confirm-actions button{min-height:44px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:700}
 .restore-confirm-actions button[data-restore-choice="backup"]{grid-column:1/-1;border-color:var(--accent);background:var(--accent);color:#fff}
 .restore-confirm-actions button[data-restore-choice="replace"]{background:var(--primary);color:#fff}
+.restore-confirm-actions button[data-clear-choice="clear"]{border-color:var(--expense);background:var(--expense);color:#fff}
+.restore-confirm-actions button[data-clear-choice="backup"]{grid-column:1/-1;border-color:var(--accent);background:var(--accent);color:#fff}
+.restore-confirm-actions button[data-account-delete-choice="delete"]{border-color:var(--expense);background:var(--expense);color:#fff}
 .update-banner{
   position:fixed;left:16px;right:16px;bottom:92px;z-index:9998;display:none;
   align-items:center;justify-content:space-between;gap:12px;
@@ -3825,7 +3840,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  #wrap>.topbar.home-header .topbar-actions{flex:0 0 auto;gap:8px;margin-left:auto}
  #wrap>.topbar.home-header .home-update-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:36px;min-height:36px;padding:0 10px;border:0;border-radius:999px;background:#72DC93;color:#102359;font:700 12px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
  #wrap>.topbar.home-header .home-update-button[hidden]{display:none!important}
- #wrap>.topbar.home-header .home-update-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #wrap>.topbar.home-header .home-update-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
  #wrap>.topbar.home-header .topbar-actions .icon-btn{flex:0 0 36px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border:0!important;border-radius:50%;background:#fff!important;color:#102359!important;box-shadow:none!important}
  #wrap>.topbar.home-header .topbar-actions .icon-btn .material-symbols-rounded{color:#102359;font-size:19px}
  #wrap>.topbar.home-header .icon-btn:hover{filter:brightness(.92)}
@@ -4069,11 +4084,20 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 #v-dash .hero-metric-card:nth-child(2) .value{color:#FFB4A2!important}
 #v-dash .home-reminders-card .reminder-row-actions{flex-wrap:nowrap;justify-content:flex-start;margin-top:6px}
 #v-dash .home-reminders-card .reminder-row-actions button{white-space:nowrap;flex:0 0 auto}
-#v-dash .home-reminder-row .reminder-row-main strong{flex-wrap:wrap}
-#v-dash .home-reminder-inline-actions{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
-#v-dash .home-reminder-inline-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 8px;border:1px solid #C6E7D2;border-radius:6px;background:#E8F5EE;color:#005229;font:600 11px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
-#v-dash .home-reminder-inline-actions button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#v-dash .home-reminder-inline-actions .skip-reminder{border-color:#D5D4CE;background:#fff;color:#102359}
+#v-dash .home-reminder-row{grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:14px 0}
+#v-dash .home-reminder-main{display:grid;gap:4px;min-width:0}
+#v-dash .home-reminder-heading{min-width:0}
+#v-dash .home-reminder-title{overflow:hidden;color:#000E3A;font-size:14px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+#v-dash .home-reminder-summary{display:flex;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:3px}
+#v-dash .home-reminder-amount{color:#45464F;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+#v-dash .home-reminder-summary .reminder-status-pill{flex:0 0 auto}
+#v-dash .home-reminder-date{overflow:hidden;color:#5B6577;font-size:11px;font-variant-numeric:tabular-nums;text-overflow:ellipsis;white-space:nowrap}
+#v-dash .home-reminder-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;width:100%;height:40px;margin-top:2px;overflow:hidden;border:1px solid #D5D4CE;border-radius:8px}
+#v-dash .home-reminder-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:40px;padding:0 5px;border:0;border-bottom:1px solid #D5D4CE;border-radius:0;background:#fff;color:#102359;font:600 11px 'Instrument Sans',Inter,sans-serif;white-space:nowrap;cursor:pointer}
+#v-dash .home-reminder-actions button+button{border-left:1px solid #D5D4CE}
+#v-dash .home-reminder-actions button:first-child{background:#E8F5EE;color:#005229}
+#v-dash .home-reminder-actions button svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#v-dash .home-reminder-actions .skip-reminder{background:#fff;color:#102359}
 .reminder-row-main>span{color:#5B6577;font-size:11px;font-variant-numeric:tabular-nums}
 .reminder-row-actions{grid-column:2;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:8px}
 .reminder-row-actions button{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:0 8px;border:1px solid #D5D4CE;border-radius:6px;background:#F2F0EB;color:#1B1B1F;font:600 11px 'Instrument Sans',Inter,sans-serif;cursor:pointer}
@@ -4911,7 +4935,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
               <strong>Clear Local Data</strong>
               <span>Remove MoneyNest data stored on this device. This cannot be undone.</span>
             </div>
-            <button type="button" class="rbtn" onclick="resetApp()">Clear</button>
+            <button type="button" class="rbtn" id="clearDataButton" onclick="resetApp()">Clear</button>
           </div>
         </div>
       </div>
@@ -4926,6 +4950,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
         <div class="settings-subpage-body device-backup-layout">
           <div class="backup-section-header"><span class="backup-section-header-badge"><span class="settings-symbol-svg material-symbols-rounded" aria-hidden="true">cloud_sync</span></span><strong>Backup &amp; Restore</strong></div>
           <div class="backup-status-strip" id="backupInfo" role="status" aria-live="polite"><strong>Last backup:</strong><span class="backup-status-text">No backup downloaded yet. Download one to protect your data.</span></div>
+          <div class="backup-folder-row"><strong id="backupFolderName">Backup folder: Not selected</strong><span class="backup-folder-actions"><button type="button" id="backupFolderForget" onclick="forgetBackupDirectory()" hidden>Forget</button><button type="button" id="backupFolderChoose" onclick="chooseBackupDirectory()">Choose folder</button></span></div>
           <div class="backup-action-grid">
             <article class="backup-action-card">
               <div class="backup-action-copy"><span class="backup-action-icon"><svg class="settings-symbol-svg" data-icon="database" viewBox="0 0 24 24" aria-hidden="true"></svg></span><h3>Backup</h3><p>Download a complete snapshot of your MoneyNest data.</p></div>
@@ -5058,6 +5083,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
     </div>
   </section>
 </div>
+<div class="overlay restore-confirm-overlay" id="clearDataConfirmModal" hidden onclick="if(event.target===this)resolveClearDataChoice('cancel')">
+  <section class="restore-confirm-card" role="dialog" aria-modal="true" aria-labelledby="clearDataConfirmTitle" aria-describedby="clearDataConfirmDescription">
+    <h2 id="clearDataConfirmTitle">Clear local data?</h2>
+    <p id="clearDataConfirmDescription">This permanently removes MoneyNest data stored on this device. Download a backup first if you want to keep your records.</p>
+    <div class="restore-confirm-actions">
+      <button type="button" data-clear-choice="cancel" onclick="resolveClearDataChoice('cancel')">Cancel</button>
+      <button type="button" data-clear-choice="clear" onclick="resolveClearDataChoice('clear')">Clear data</button>
+      <button type="button" data-clear-choice="backup" onclick="resolveClearDataChoice('backup')">Back up &amp; Clear</button>
+    </div>
+  </section>
+</div>
+<div class="overlay restore-confirm-overlay" id="accountDeleteConfirmModal" hidden onclick="if(event.target===this)resolveAccountDeleteChoice(false)">
+  <section class="restore-confirm-card" role="dialog" aria-modal="true" aria-labelledby="accountDeleteConfirmTitle" aria-describedby="accountDeleteConfirmDescription">
+    <h2 id="accountDeleteConfirmTitle">Delete account?</h2>
+    <p id="accountDeleteConfirmDescription">Delete this unused account and its opening balance? This cannot be undone.</p>
+    <div class="restore-confirm-actions">
+      <button type="button" data-account-delete-choice="cancel" onclick="resolveAccountDeleteChoice(false)">Cancel</button>
+      <button type="button" data-account-delete-choice="delete" onclick="resolveAccountDeleteChoice(true)">Delete account</button>
+    </div>
+  </section>
+</div>
+<div class="overlay" id="backupFolderRestoreModal" hidden onclick="if(event.target===this)closeBackupFolderRestorePicker()">
+  <section class="backup-folder-picker" role="dialog" aria-modal="true" aria-labelledby="backupFolderRestoreTitle">
+    <h2 id="backupFolderRestoreTitle">Choose a backup</h2>
+    <p>Select a backup file from your saved MoneyNest backup folder.</p>
+    <label for="backupFolderRestoreSelect">Backup file</label>
+    <select id="backupFolderRestoreSelect"></select>
+    <div class="backup-folder-picker-actions"><button type="button" onclick="closeBackupFolderRestorePicker()">Cancel</button><button type="button" class="primary" onclick="restoreSelectedFolderBackup()">Restore</button></div>
+  </section>
+</div>
 
 <div class="overlay" id="catMgrMod" onclick="if(event.target===this)closeCategoriesManager()">
   <div class="sheet category-manager-sheet" role="dialog" aria-modal="true" aria-label="Categories &amp; Limits">
@@ -5074,17 +5129,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
   </div>
 </div>
 
-<script src="money.js?v=moneynest-ae0b7026"></script>
-<script src="accounts.js?v=moneynest-ae0b7026"></script>
-<script src="reminder-utils.js?v=moneynest-ae0b7026"></script>
-<script src="report-utils.js?v=moneynest-ae0b7026"></script>
-<script src="price-utils.js?v=moneynest-ae0b7026"></script>
-<script src="grocery-catalog.js?v=moneynest-ae0b7026"></script>
-<script src="local-store.js?v=moneynest-ae0b7026"></script>
-<script src="ui-shell.js?v=moneynest-ae0b7026"></script>
-<script src="app-state.js?v=moneynest-ae0b7026"></script>
-<script src="backup-restore.js?v=moneynest-ae0b7026"></script>
-<script src="./fonts/icons.js?v=moneynest-ae0b7026"></script>
+<script src="money.js?v=moneynest-5af6edcf"></script>
+<script src="accounts.js?v=moneynest-5af6edcf"></script>
+<script src="reminder-utils.js?v=moneynest-5af6edcf"></script>
+<script src="report-utils.js?v=moneynest-5af6edcf"></script>
+<script src="price-utils.js?v=moneynest-5af6edcf"></script>
+<script src="grocery-catalog.js?v=moneynest-5af6edcf"></script>
+<script src="local-store.js?v=moneynest-5af6edcf"></script>
+<script src="ui-shell.js?v=moneynest-5af6edcf"></script>
+<script src="app-state.js?v=moneynest-5af6edcf"></script>
+<script src="backup-restore.js?v=moneynest-5af6edcf"></script>
+<script src="./fonts/icons.js?v=moneynest-5af6edcf"></script>
 <script>
 const APP_VERSION=window.MoneyNestPriceUtils.APP_VERSION;
 const STORES=['Dmart','RelianceMart','Local Shop','Other'];
@@ -6169,6 +6224,8 @@ function triggerWelcomeRestore(){
 function initApp(){
   document.getElementById('wrap')?.classList.add('home-active');
   updateBackupInfo();
+  getBackupDirectoryHandle();
+  updateBackupFolderInfo();
   const reportsGroceries=document.getElementById('reportsGroceriesPanel');
   const groceryShell=document.querySelector('#v-groc .grocery-shell');
   if(reportsGroceries&&groceryShell) reportsGroceries.appendChild(groceryShell);
@@ -6598,12 +6655,11 @@ function renderReminders(){
     const action=reminder.kind?`<button type="button" onclick="confirmRecurringReminder('${reminder.id}')">${iconHtml('check_circle')}Confirm</button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}Skip</button>`:`<button type="button" onclick="markReminderPaid('${reminder.id}')">${iconHtml('check_circle')}Mark paid</button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}Skip</button>`;
     const manage=allowDelete?`${action}<button type="button" onclick="editReminder('${reminder.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="deleteReminder('${reminder.id}')">${iconHtml('delete')}Delete</button>`:'';
     const controls=allowDelete?manage:action;
-    const homeActions=!allowDelete&&controls?`<span class="home-reminder-inline-actions">${controls}</span>`:'';
     if(allowDelete){
       const paid=reminder.kind?`onclick="confirmRecurringReminder('${reminder.id}')"`:`onclick="markReminderPaid('${reminder.id}')"`;
       return `<article class="settings-reminder-item"><div class="settings-reminder-content"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="reminder-row-main"><strong class="settings-reminder-title">${safeText(reminder.title)}</strong><span class="settings-reminder-schedule">${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div><div class="settings-reminder-summary">${Number.isSafeInteger(reminder.amountPaise)?`<strong class="settings-reminder-amount">${fmt(reminder.amountPaise)}</strong>`:''}<span class="settings-reminder-status${overdue?' overdue':''}">${status}</span></div></div><div class="settings-reminder-actions"><button type="button" class="mark-paid" ${paid}>${iconHtml('check_circle')}<span>Mark paid</span></button><button type="button" class="skip-reminder" onclick="skipRecurringReminder('${reminder.id}')">${iconHtml('skip_next')}<span>Skip</span></button><button type="button" class="edit-reminder" onclick="editReminder('${reminder.id}')">${iconHtml('edit')}<span>Edit</span></button><button type="button" class="delete-reminder" onclick="deleteReminder('${reminder.id}')">${iconHtml('delete')}<span>Delete</span></button></div></article>`;
     }
-    return `<div class="reminder-row${allowDelete?'':' home-reminder-row'}"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="reminder-row-main"><strong>${safeText(reminder.title)}${Number.isSafeInteger(reminder.amountPaise)?` · <span class="inline-money-value">${fmt(reminder.amountPaise)}</span>`:''}<span class="reminder-status-pill${overdue?' overdue':''}">${status}</span>${homeActions}</strong><span>${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div>${allowDelete&&controls?`<div class="reminder-row-actions">${controls}</div>`:''}</div>`;
+    return `<div class="reminder-row home-reminder-row"><span class="reminder-status-icon${overdue?' overdue':''}">${statusIcon}</span><div class="home-reminder-main"><div class="home-reminder-heading"><strong class="home-reminder-title">${safeText(reminder.title)}</strong></div><span class="home-reminder-date">${safeText(reminder.dueDate)} · ${safeText(reminder.frequency)}</span></div><span class="home-reminder-summary">${Number.isSafeInteger(reminder.amountPaise)?`<span class="home-reminder-amount">${fmt(reminder.amountPaise)}</span>`:''}<span class="reminder-status-pill${overdue?' overdue':''}">${status}</span></span><div class="home-reminder-actions">${controls}</div></div>`;
   }).join('');
   if(homeList) homeList.innerHTML=rows(false,homeDue);
   if(settingsList) settingsList.innerHTML=sorted.length?rows(true):'<div class="settings-reminder-empty">No reminders yet. Add one for rent, salary or a bill.</div>';
@@ -6733,10 +6789,11 @@ function renderAccountsManager(){
   const movableAccounts=accounts.filter(account=>!fixedIds.has(account.id));
   list.innerHTML=accounts.map(account=>{
     const movableIndex=movableAccounts.findIndex(item=>item.id===account.id),fixed=fixedIds.has(account.id);
-    const balance=balances[account.id],kind=account.type==='credit_card'?'credit-card':account.type;
+    const kind=account.type==='credit_card'?'credit-card':account.type;
     const displayName=account.id==='account-bank'?'Account':account.name,displayType=account.type==='bank'?'Account':account.type.replace('_',' ');
     const badgeIcon=`<span class="material-symbols-rounded" aria-hidden="true">${ACCOUNT_STYLE[account.type]?.icon||'account_balance_wallet'}</span>`;
-    return `<div class="account-manage-row"><span class="account-manage-icon ${kind}">${badgeIcon}</span><div class="account-manage-info"><strong>${safeText(displayName)}${account.archived?' · Archived':''}</strong><small>${safeText(displayType)}</small></div><strong class="account-manage-balance${balance<0?' negative':''}">${balances[account.id]===undefined?'—':fmt(balance)}</strong><div class="account-manage-actions"><button type="button" onclick="editAccount('${account.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="toggleAccountArchive('${account.id}')">${iconHtml('archive')}${account.archived?'Unarchive':'Archive'}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',-1)" ${fixed||movableIndex===0?'disabled':''} aria-label="Move ${safeText(account.name)} up">${iconHtml('keyboard_arrow_up')}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',1)" ${fixed||movableIndex===movableAccounts.length-1?'disabled':''} aria-label="Move ${safeText(account.name)} down">${iconHtml('keyboard_arrow_down')}</button>${window.MoneyNestAccounts.canDeleteAccount(accountState(),account.id)?`<button type="button" class="rbtn" onclick="deleteAccount('${account.id}')">${iconHtml('delete')}Delete</button>`:''}</div></div>`;
+    const openingBalance=Number.isSafeInteger(account.openingPaise)?account.openingPaise:0;
+    return `<div class="account-manage-row"><span class="account-manage-icon ${kind}">${badgeIcon}</span><div class="account-manage-info"><strong>${safeText(displayName)}${account.archived?' · Archived':''}</strong><small>${safeText(displayType)}</small></div><strong class="account-manage-balance${openingBalance<0?' negative':''}">${fmt(openingBalance)}</strong><div class="account-manage-actions"><button type="button" onclick="editAccount('${account.id}')">${iconHtml('edit')}Edit</button><button type="button" onclick="toggleAccountArchive('${account.id}')">${iconHtml('archive')}${account.archived?'Unarchive':'Archive'}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',-1)" ${fixed||movableIndex===0?'disabled':''} aria-label="Move ${safeText(account.name)} up">${iconHtml('keyboard_arrow_up')}</button><button type="button" class="account-order-button" onclick="moveAccount('${account.id}',1)" ${fixed||movableIndex===movableAccounts.length-1?'disabled':''} aria-label="Move ${safeText(account.name)} down">${iconHtml('keyboard_arrow_down')}</button>${window.MoneyNestAccounts.canDeleteAccount(accountState(),account.id)?`<button type="button" class="rbtn" onclick="deleteAccount('${account.id}')">${iconHtml('delete')}Delete</button>`:''}</div></div>`;
   }).join('');
 }
 function showAccountRepairNotice(){
@@ -6832,7 +6889,36 @@ function resetAccountEditor(){
 }
 function toggleAccountArchive(id){const account=accountById(id);if(!account)return;if(persistAccounts(accounts.map(item=>item.id===id?{...item,archived:!item.archived}:item)))toast(account.archived?'Account restored':'Account archived');}
 function moveAccount(id,delta){const fixedIds=new Set(['account-cash','account-bank','account-credit']);if(fixedIds.has(id))return;const movable=accounts.filter(account=>!fixedIds.has(account.id)),index=movable.findIndex(account=>account.id===id),target=index+delta;if(index<0||target<0||target>=movable.length)return;[movable[index],movable[target]]=[movable[target],movable[index]];persistAccounts([...accounts.filter(account=>fixedIds.has(account.id)),...movable]);}
-function deleteAccount(id){if(!window.MoneyNestAccounts.canDeleteAccount(accountState(),id)){toast('This account cannot be deleted');return;}if(confirm('Delete this unused account and its opening balance?'))persistAccounts(accounts.filter(account=>account.id!==id));}
+let accountDeleteChoiceResolver=null;
+function requestAccountDeleteChoice(){
+  const modal=document.getElementById('accountDeleteConfirmModal');
+  if(!modal)return Promise.resolve(false);
+  return new Promise(resolve=>{
+    accountDeleteChoiceResolver=resolve;
+    modal.hidden=false;
+    modal.classList.add('on');
+    modal.querySelector('[data-account-delete-choice="cancel"]')?.focus();
+    modal.addEventListener('click',event=>{if(event.target===modal)resolveAccountDeleteChoice(false);},{once:true});
+    document.addEventListener('keydown',handleAccountDeleteModalKeydown);
+  });
+}
+function handleAccountDeleteModalKeydown(event){
+  if(event.key==='Escape'){event.preventDefault();resolveAccountDeleteChoice(false);}
+}
+function resolveAccountDeleteChoice(accepted){
+  if(!accountDeleteChoiceResolver)return;
+  const resolve=accountDeleteChoiceResolver;
+  accountDeleteChoiceResolver=null;
+  const modal=document.getElementById('accountDeleteConfirmModal');
+  modal?.classList.remove('on');
+  if(modal)modal.hidden=true;
+  document.removeEventListener('keydown',handleAccountDeleteModalKeydown);
+  resolve(accepted);
+}
+async function deleteAccount(id){
+  if(!window.MoneyNestAccounts.canDeleteAccount(accountState(),id)){toast('This account cannot be deleted');return;}
+  if(await requestAccountDeleteChoice())persistAccounts(accounts.filter(account=>account.id!==id));
+}
 
 function renderDash(){
   renderAccountCards();
@@ -10001,8 +10087,38 @@ function renderCalendarView(){
 }
 
 function openSett(){return goTab('ins',document.getElementById('navIns'));}
-function resetApp(){
-  if(!confirm('Clear all local MoneyNest data on this device? This cannot be undone. Download a backup first if you need one.'))return;
+let clearDataChoiceResolver=null;
+function requestClearDataChoice(){
+  const modal=document.getElementById('clearDataConfirmModal');
+  if(!modal)return Promise.resolve('cancel');
+  return new Promise(resolve=>{
+    clearDataChoiceResolver=resolve;
+    modal.hidden=false;
+    modal.classList.add('on');
+    modal.querySelector('[data-clear-choice="cancel"]')?.focus();
+    modal.addEventListener('click',event=>{if(event.target===modal)resolveClearDataChoice('cancel');},{once:true});
+    document.addEventListener('keydown',handleClearDataModalKeydown);
+  });
+}
+function handleClearDataModalKeydown(event){
+  if(event.key==='Escape'){event.preventDefault();resolveClearDataChoice('cancel');}
+}
+function resolveClearDataChoice(choice){
+  if(!clearDataChoiceResolver)return;
+  const resolve=clearDataChoiceResolver;
+  clearDataChoiceResolver=null;
+  const modal=document.getElementById('clearDataConfirmModal');
+  modal?.classList.remove('on');
+  if(modal)modal.hidden=true;
+  document.removeEventListener('keydown',handleClearDataModalKeydown);
+  document.getElementById('clearDataButton')?.focus({preventScroll:true});
+  resolve(choice);
+}
+async function resetApp(){
+  const choice=await requestClearDataChoice();
+  if(choice==='cancel')return;
+  if(choice==='backup'&&!await downloadBackupFile({silent:true}))return;
+  try{await clearBackupDirectoryHandle();}catch(error){console.warn('Could not clear the saved backup folder preference',error);}
   ['gt_state_v1','gt_p','gt_e','gt_i','gt_t','gt_b','gt_cb','gt_bm','gt_cbm','gt_del','gt_cl','gt_state_prerepair','gt_profile_name','gt_app_lock_ui','gt_last_account','mn_restore_undo_v1','mn_storage_persistence_requested',DEFAULT_PAYER_KEY,LAST_BACKUP_AT_KEY,ONBOARDED_KEY].forEach(k=>localStorage.removeItem(k));
   location.reload();
 }
@@ -10114,6 +10230,6 @@ document.addEventListener('click',event=>{
   }
 })();
 </script>
-<script src="pwa.js?v=moneynest-ae0b7026"></script>
+<script src="pwa.js?v=moneynest-5af6edcf"></script>
 </body>
 </html>

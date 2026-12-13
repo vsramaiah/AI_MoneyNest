@@ -1,7 +1,7 @@
 // App shell (HTML + JS) is fetched from the network first, so a new deploy shows up on the next online
 // launch; the copy in the cache is only used when offline or on a very slow connection.
 // The release script derives VERSION from the app-shell contents.
-const VERSION = "moneynest-ae0b7026";
+const VERSION = "moneynest-5af6edcf";
 const NETWORK_TIMEOUT_MS = 4000;
 const STATIC_CACHE = `${VERSION}-static`;
 const RUNTIME_CACHE = `${VERSION}-runtime`;
@@ -17,18 +17,18 @@ const APP_SHELL = [
   "./",
   "./index.html",
   "./moneynest-app.html",
-  "./fonts/icons.js?v=moneynest-ae0b7026",
-  "./money.js?v=moneynest-ae0b7026",
-  "./accounts.js?v=moneynest-ae0b7026",
-  "./reminder-utils.js?v=moneynest-ae0b7026",
-  "./report-utils.js?v=moneynest-ae0b7026",
-  "./local-store.js?v=moneynest-ae0b7026",
-  "./ui-shell.js?v=moneynest-ae0b7026",
-  "./app-state.js?v=moneynest-ae0b7026",
-  "./backup-restore.js?v=moneynest-ae0b7026",
-  "./price-utils.js?v=moneynest-ae0b7026",
-  "./grocery-catalog.js?v=moneynest-ae0b7026",
-  "./pwa.js?v=moneynest-ae0b7026",
+  "./fonts/icons.js?v=moneynest-5af6edcf",
+  "./money.js?v=moneynest-5af6edcf",
+  "./accounts.js?v=moneynest-5af6edcf",
+  "./reminder-utils.js?v=moneynest-5af6edcf",
+  "./report-utils.js?v=moneynest-5af6edcf",
+  "./local-store.js?v=moneynest-5af6edcf",
+  "./ui-shell.js?v=moneynest-5af6edcf",
+  "./app-state.js?v=moneynest-5af6edcf",
+  "./backup-restore.js?v=moneynest-5af6edcf",
+  "./price-utils.js?v=moneynest-5af6edcf",
+  "./grocery-catalog.js?v=moneynest-5af6edcf",
+  "./pwa.js?v=moneynest-5af6edcf",
   "./fonts/Alata-Regular.ttf",
   "./fonts/InstrumentSans-Variable.ttf",
   "./fonts/SplineSansMono-Variable.ttf",

@@ -1,8 +1,111 @@
 const BACKUP_SCHEMA_VERSION=window.MoneyNestLocalStore.SUPPORTED_SCHEMA;
 const BACKUP_APP_VERSION=window.MoneyNestPriceUtils?.APP_VERSION||'0.0.0';
 const RESTORE_UNDO_KEY='mn_restore_undo_v1';
+const BACKUP_LOCATION_DB='moneynest-backup-location';
+const BACKUP_LOCATION_STORE='settings';
+const BACKUP_LOCATION_KEY='directory-handle';
 const MAX_BACKUP_FILE_BYTES=50*1024*1024;
 let restoreChoiceResolver=null;
+let folderRestoreFiles=[];
+let backupDirectoryLookup=null;
+let restoreUndoDismissTimer=null;
+function openBackupLocationDb(){
+  if(typeof indexedDB==='undefined') return Promise.resolve(null);
+  return new Promise(resolve=>{
+    let request;
+    try{request=indexedDB.open(BACKUP_LOCATION_DB,1);}catch(error){resolve(null);return;}
+    request.onupgradeneeded=()=>request.result.createObjectStore(BACKUP_LOCATION_STORE);
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>resolve(null);
+  });
+}
+async function getBackupDirectoryHandle(){
+  if(backupDirectoryLookup) return backupDirectoryLookup;
+  backupDirectoryLookup=(async()=>{
+    const db=await openBackupLocationDb();
+    if(!db) return null;
+    return new Promise(resolve=>{
+      const request=db.transaction(BACKUP_LOCATION_STORE,'readonly').objectStore(BACKUP_LOCATION_STORE).get(BACKUP_LOCATION_KEY);
+      request.onsuccess=()=>resolve(request.result||null);
+      request.onerror=()=>resolve(null);
+    });
+  })();
+  return backupDirectoryLookup;
+}
+async function saveBackupDirectoryHandle(handle){
+  const db=await openBackupLocationDb();
+  if(!db) throw new Error('Folder selection cannot be saved in this browser.');
+  await new Promise((resolve,reject)=>{
+    const transaction=db.transaction(BACKUP_LOCATION_STORE,'readwrite');
+    transaction.objectStore(BACKUP_LOCATION_STORE).put(handle,BACKUP_LOCATION_KEY);
+    transaction.oncomplete=resolve;
+    transaction.onerror=()=>reject(transaction.error||new Error('Folder selection could not be saved.'));
+    transaction.onabort=()=>reject(transaction.error||new Error('Folder selection could not be saved.'));
+  });
+  backupDirectoryLookup=Promise.resolve(handle);
+}
+async function clearBackupDirectoryHandle(){
+  const db=await openBackupLocationDb();
+  if(db) await new Promise((resolve,reject)=>{
+    const transaction=db.transaction(BACKUP_LOCATION_STORE,'readwrite');
+    transaction.objectStore(BACKUP_LOCATION_STORE).delete(BACKUP_LOCATION_KEY);
+    transaction.oncomplete=resolve;
+    transaction.onerror=()=>reject(transaction.error||new Error('Folder selection could not be cleared.'));
+  });
+  backupDirectoryLookup=Promise.resolve(null);
+}
+async function requestBackupDirectoryPermission(handle,mode='readwrite'){
+  if(!handle) return false;
+  if(typeof handle.queryPermission!=='function') return true;
+  let permission=await handle.queryPermission({mode});
+  if(permission!=='granted'&&typeof handle.requestPermission==='function') permission=await handle.requestPermission({mode});
+  return permission==='granted';
+}
+async function chooseBackupDirectory(){
+  if(typeof window.showDirectoryPicker!=='function'){
+    toast('Choosing a backup folder is not supported by this browser. Downloads will use the browser’s normal location.',6000);
+    return false;
+  }
+  try{
+    const handle=await window.showDirectoryPicker({mode:'readwrite'});
+    await saveBackupDirectoryHandle(handle);
+    updateBackupFolderInfo();
+    toast(`Backup folder set to “${handle.name}”.`);
+    return true;
+  }catch(error){
+    if(error?.name!=='AbortError') toast('Could not save the selected backup folder.');
+    return false;
+  }
+}
+async function forgetBackupDirectory(){
+  try{
+    await clearBackupDirectoryHandle();
+    updateBackupFolderInfo();
+    toast('Saved backup folder cleared.');
+    return true;
+  }catch(error){
+    toast('Could not clear the saved backup folder.');
+    return false;
+  }
+}
+async function updateBackupFolderInfo(){
+  const label=document.getElementById('backupFolderName');
+  const change=document.getElementById('backupFolderChoose');
+  const forget=document.getElementById('backupFolderForget');
+  if(!label) return;
+  const handle=await getBackupDirectoryHandle();
+  label.textContent=handle?`Backups saved in: ${handle.name}`:'Backup folder: Not selected';
+  if(change) change.textContent=handle?'Change folder':'Choose folder';
+  if(forget) forget.hidden=!handle;
+}
+async function listFolderBackupFiles(handle){
+  if(!handle||typeof handle.entries!=='function') return [];
+  const files=[];
+  for await(const [name,entry] of handle.entries()){
+    if(entry.kind==='file'&&/\.(json|bk)$/i.test(name)) files.push({name,handle:entry});
+  }
+  return files.sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true,sensitivity:'base'}));
+}
 function validateBackupFile(file){
   if(!file||!Number.isFinite(file.size)||file.size<=0) return 'The selected backup file is empty or unreadable.';
   if(file.size>MAX_BACKUP_FILE_BYTES) return 'Backup files must be 50 MB or smaller.';
@@ -67,8 +170,17 @@ function showRestoreUndoNotice(){
     document.body.appendChild(notice);
   }
   notice.hidden=false;
+  if(restoreUndoDismissTimer!==null) clearTimeout(restoreUndoDismissTimer);
+  restoreUndoDismissTimer=setTimeout(()=>{
+    restoreUndoDismissTimer=null;
+    hideRestoreUndoNotice();
+    try{localStorage.removeItem(RESTORE_UNDO_KEY);}catch(error){console.warn('Could not clear the expired restore undo snapshot',error);}
+  },5000);
 }
-function hideRestoreUndoNotice(){document.getElementById('restoreUndoNotice')?.remove();}
+function hideRestoreUndoNotice(){
+  if(restoreUndoDismissTimer!==null){clearTimeout(restoreUndoDismissTimer);restoreUndoDismissTimer=null;}
+  document.getElementById('restoreUndoNotice')?.remove();
+}
 function restoreBackupPreferences(data){
   if(typeof data.profileName==='string'){
     if(data.profileName.trim()) localStorage.setItem(PROFILE_NAME_KEY,data.profileName.trim());
@@ -158,34 +270,44 @@ async function downloadBackupFile({timestamp=new Date(),silent=false}={}){
   try{
     const blob=new Blob([JSON.stringify(buildBackupSnapshot(timestamp),null,2)],{type:'application/json;charset=utf-8'});
     const filename=`moneynest-backup-${getBackupStamp(timestamp)}.json`;
-    let file=null;
-    try{file=typeof File==='function'?new File([blob],filename,{type:'application/json'}):null;}catch(error){console.warn('Backup file sharing is unavailable',error);}
-    let canShare=false;
-    if(file&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
-      try{canShare=navigator.canShare({files:[file]});}catch(error){canShare=false;}
-    }
-    let shared=false;
-    if(canShare){
-      try{
-        await navigator.share({files:[file],title:'MoneyNest backup'});
-        shared=true;
-      }catch(error){
-        if(error?.name==='AbortError') return false;
-        console.warn('Backup sharing failed; trying download',error);
+    const directoryHandle=await getBackupDirectoryHandle();
+    let savedToFolder=false;
+    if(directoryHandle){
+      if(!await requestBackupDirectoryPermission(directoryHandle,'readwrite')){
+        toast('Allow access to your saved backup folder, or choose the folder again in Settings.');
+        return false;
       }
+      const fileHandle=await directoryHandle.getFileHandle(filename,{create:true});
+      const writable=await fileHandle.createWritable();
+      try{await writable.write(blob);await writable.close();}
+      catch(error){try{await writable.abort();}catch(abortError){}throw error;}
+      savedToFolder=true;
     }
-    if(!shared){
-      url=URL.createObjectURL(blob);
-      anchor=document.createElement('a');
-      anchor.href=url;
-      anchor.download=filename;
-      document.body.appendChild(anchor);
-      anchor.click();
+    let file=null;
+    let shared=false;
+    if(!savedToFolder){
+      try{file=typeof File==='function'?new File([blob],filename,{type:'application/json'}):null;}catch(error){console.warn('Backup file sharing is unavailable',error);}
+      let canShare=false;
+      if(file&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
+        try{canShare=navigator.canShare({files:[file]});}catch(error){canShare=false;}
+      }
+      if(canShare){
+        try{await navigator.share({files:[file],title:'MoneyNest backup'});shared=true;}
+        catch(error){if(error?.name==='AbortError')return false;console.warn('Backup sharing failed; trying download',error);}
+      }
+      if(!shared){
+        url=URL.createObjectURL(blob);
+        anchor=document.createElement('a');
+        anchor.href=url;
+        anchor.download=filename;
+        document.body.appendChild(anchor);
+        anchor.click();
+      }
     }
     const saved=setLastBackupAt(timestamp.getTime());
     if(saved!==false){
       updateBackupInfo();
-      if(!silent) toast(shared?'Backup shared. Verify it was saved.':'Backup download started. Check your downloads.');
+      if(!silent) toast(savedToFolder?`Backup saved in “${directoryHandle.name}”.`:shared?'Backup shared. Verify it was saved.':'Backup download started. Check your downloads.');
     }
     return true;
   }catch(error){
@@ -200,8 +322,50 @@ async function downloadBackupFile({timestamp=new Date(),silent=false}={}){
 function exportBackupJson(){
   return downloadBackupFile({timestamp:new Date()});
 }
-function triggerRestoreBackup(){
-  document.getElementById('restoreBackupInput')?.click();
+async function triggerRestoreBackup(){
+  const directoryHandle=await getBackupDirectoryHandle();
+  if(!directoryHandle){document.getElementById('restoreBackupInput')?.click();return;}
+  if(!await requestBackupDirectoryPermission(directoryHandle,'read')){
+    toast('Allow access to your saved backup folder, or choose the folder again in Settings.');
+    return;
+  }
+  try{
+    folderRestoreFiles=await listFolderBackupFiles(directoryHandle);
+    if(!folderRestoreFiles.length){toast(`No .json or .bk backup files found in “${directoryHandle.name}”.`);return;}
+    const select=document.getElementById('backupFolderRestoreSelect');
+    if(select){
+      select.replaceChildren(...folderRestoreFiles.map((file,index)=>{
+        const option=document.createElement('option');
+        option.value=String(index);
+        option.textContent=file.name;
+        return option;
+      }));
+    }
+    const modal=document.getElementById('backupFolderRestoreModal');
+    if(modal){modal.hidden=false;modal.classList.add('on');modal.querySelector('select')?.focus();}
+  }catch(error){
+    console.warn('Could not list backups in the saved folder',error);
+    toast('Could not read the saved backup folder. Choose it again in Settings.');
+  }
+}
+function closeBackupFolderRestorePicker(){
+  const modal=document.getElementById('backupFolderRestoreModal');
+  if(modal){modal.classList.remove('on');modal.hidden=true;}
+}
+async function restoreSelectedFolderBackup(){
+  const index=Number(document.getElementById('backupFolderRestoreSelect')?.value);
+  const selected=folderRestoreFiles[index];
+  if(!selected){toast('Choose a backup file from the saved folder.');return false;}
+  try{
+    const file=await selected.handle.getFile();
+    closeBackupFolderRestorePicker();
+    await handleRestoreBackup({target:{files:[file],value:''}});
+    return true;
+  }catch(error){
+    console.warn('Could not open backup from the saved folder',error);
+    toast('Could not open that backup file.');
+    return false;
+  }
 }
 function showRestoredTransactions(){
   const entries=[...purchases,...expenses,...incomes,...transfers];

@@ -70,6 +70,8 @@ The current App Lock setting is only a reminder flag in the UI. It does not add 
 
 Backups are JSON files exported from the app, including accounts, account links, the grocery item catalog, recurring reminders and favourites. Restore validates the backup before applying it, repairs fixable problems (unsafe or duplicate IDs, numbers stored as text) and rejects malformed files. If saved data cannot be read at startup, the recovery screen can download the raw data, restore a backup, or reset the app. Restoring an older backup without reminders or favourites replaces those lists with empty ones.
 
+In **Settings → Device Backup**, choose a backup folder to save future backups there and restrict Restore to backup files in that folder. The folder handle is stored locally in IndexedDB and may require permission again later. Folder access depends on browser support and may not be available on some mobile browsers; when unsupported, MoneyNest uses the browser's standard download and file picker.
+
 Existing income is assigned to Account during migration. Cash, UPI, debit cards and credit cards are mapped from their saved payment methods; unknown methods are placed in an Unspecified payment account. Opening balances start at zero and should be reviewed in Settings → Accounts. Enter each balance from before its recorded transactions, not its current balance, to avoid counting transactions twice. Earlier transfers between UPI and Account may map to the same bank account; inspect these in Settings → Transfer review and correct them where needed. A negative credit-card balance means money owed. Archived accounts remain included in the totals but cannot be used for new entries.
 
 Grocery purchases are stored once as purchases and already count toward expenses; the item catalog links purchase lines for price history without creating duplicate expenses. Item price comparisons only include compatible units, and price alerts use the latest price versus the median of up to five earlier comparable purchases.
@@ -81,7 +83,7 @@ Reminders appear while the app is open; they do not send device notifications. A
 Recommended backup flow:
 
 1. Open **Settings**.
-2. Open **Device Backup** and choose **Backup Now**.
+2. Open **Device Backup**, optionally choose a backup folder, then choose **Download**.
 3. Store the downloaded JSON file somewhere safe.
 4. Use **Restore Backup** only with files exported from MoneyNest.
 

@@ -71,6 +71,23 @@ test('undo snapshot includes current profile and state before replacement', () =
   assert.equal(snapshot.expenses[0].id, 'existing');
 });
 
+test('restore undo notice dismisses after five seconds and expires its snapshot', () => {
+  const { context, stored } = backupContext({});
+  let dismiss;
+  let delay;
+  const notice = { hidden: true, remove(){this.removed=true;} };
+  context.document = { getElementById: id => id==='restoreUndoNotice'?notice:null };
+  context.setTimeout = (callback, milliseconds) => { dismiss=callback; delay=milliseconds; return 7; };
+  context.clearTimeout = () => {};
+  stored.set('mn_restore_undo_v1', JSON.stringify({ app:'MoneyNest' }));
+  context.showRestoreUndoNotice();
+  assert.equal(notice.hidden, false);
+  assert.equal(delay, 5000);
+  dismiss();
+  assert.equal(notice.removed, true);
+  assert.equal(stored.has('mn_restore_undo_v1'), false);
+});
+
 test('undo restore reapplies the snapshot and restores profile preferences', () => {
   const { context, stored, events } = backupContext({});
   const snapshot = { app: 'MoneyNest', appVersion: '2.3.4', schemaVersion: 10, profileName: 'Asha', defaultPayer: 'Ram' };
@@ -143,6 +160,73 @@ test('download attaches and removes the link, and failure does not record time',
   assert.equal(await failed.context.downloadBackupFile(), false);
   assert(!failed.events.includes('timestamp'));
   assert(failed.events.includes('remove'));
+});
+
+test('a selected backup folder receives the JSON snapshot instead of a browser download', async () => {
+  const backup = backupContext({ share: () => { throw new Error('folder save should not share'); } });
+  const writes = [];
+  const directory = {
+    name: 'MoneyNest Backups',
+    getFileHandle: async (name, options) => {
+      assert.match(name, /^moneynest-backup-/);
+      assert.equal(options.create, true);
+      return { createWritable: async () => ({ write: async blob => writes.push(await blob.text()), close: async () => writes.push('closed') }) };
+    }
+  };
+  backup.context.getBackupDirectoryHandle = async () => directory;
+  backup.context.requestBackupDirectoryPermission = async () => true;
+  assert.equal(await backup.context.downloadBackupFile(), true);
+  assert.equal(writes.at(-1), 'closed');
+  assert.equal(JSON.parse(writes[0]).app, 'MoneyNest');
+  assert(!backup.events.includes('append'));
+  assert(backup.events.includes('Backup saved in “MoneyNest Backups”.'));
+});
+
+test('restore selection lists only JSON and BK files from the saved folder', async () => {
+  const backup = backupContext({});
+  const folderFiles = [
+    ['moneynest-backup-2026-12-12.json', { kind: 'file' }],
+    ['old-backup.bk', { kind: 'file' }],
+    ['notes.txt', { kind: 'file' }],
+    ['subfolder', { kind: 'directory' }]
+  ];
+  const directory = { name: 'MoneyNest Backups', async *entries(){ yield* folderFiles; } };
+  let options = [];
+  let opened = false;
+  const select = { replaceChildren(...items){ options=items; }, focus(){} };
+  const modal = { hidden: true, classList: { add(){opened=true;} }, querySelector(){return select;} };
+  backup.context.document = { getElementById(id){ return id==='backupFolderRestoreSelect'?select:id==='backupFolderRestoreModal'?modal:null; }, createElement(){return {}} };
+  backup.context.getBackupDirectoryHandle = async () => directory;
+  backup.context.requestBackupDirectoryPermission = async () => true;
+  await backup.context.triggerRestoreBackup();
+  assert.equal(opened, true);
+  assert.deepEqual(options.map(option=>option.textContent).sort(), ['moneynest-backup-2026-12-12.json','old-backup.bk'].sort());
+});
+
+test('restore opens the selected file handle from the saved folder only', async () => {
+  const backup = backupContext({});
+  const expectedFile = { name: 'inside-folder.json', type: 'application/json', size: 20 };
+  let restoredFile = null;
+  let closed = false;
+  const picker = { classList: { add(){}, remove(){closed=true;} }, hidden: false, querySelector(){return select;} };
+  const select = { value: '0', replaceChildren(...options){this.value=options[0]?.value||'0';}, focus(){} };
+  backup.context.document = { getElementById(id){ return id==='backupFolderRestoreSelect'?select:id==='backupFolderRestoreModal'?picker:null; }, createElement(){return {}} };
+  backup.context.getBackupDirectoryHandle = async()=>({async *entries(){yield ['inside-folder.json',{kind:'file',getFile:async()=>expectedFile}];}});
+  backup.context.requestBackupDirectoryPermission = async()=>true;
+  backup.context.handleRestoreBackup = async event=>{restoredFile=event.target.files[0];};
+  await backup.context.triggerRestoreBackup();
+  assert.equal(await backup.context.restoreSelectedFolderBackup(), true);
+  assert.equal(restoredFile, expectedFile);
+  assert.equal(closed, true);
+});
+
+test('Device Backup UI exposes remembered-folder controls and a folder-only restore selector', () => {
+  const html = fs.readFileSync(require.resolve('../moneynest-app.html'), 'utf8');
+  assert.match(html, /id="backupFolderName"/);
+  assert.match(html, /id="backupFolderChoose" onclick="chooseBackupDirectory\(\)"/);
+  assert.match(html, /id="backupFolderForget" onclick="forgetBackupDirectory\(\)"/);
+  assert.match(html, /id="backupFolderRestoreSelect"/);
+  assert.match(html, /onclick="restoreSelectedFolderBackup\(\)"/);
 });
 
 test('backup version validation accepts older dotted versions', () => {
